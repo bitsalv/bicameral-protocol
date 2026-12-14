@@ -1,0 +1,11 @@
+id = "bicameral"
+version = "0.12.0"
+capabilities = []
+permissions = ["filesystem"]
+[protocol]
+major = 0
+minor = 3
+[[commands]]
+name = "bicameral"
+description = "Operate a bicameral swarm and run experiments."
+interactive = false

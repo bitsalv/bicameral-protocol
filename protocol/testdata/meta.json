@@ -1,0 +1,221 @@
+{
+  "Manifest": {
+    "Version": "bicameral/0.1",
+    "Seed": 42,
+    "EpochUnixMS": 1800000000000,
+    "PeriodMS": 4500,
+    "Members": [
+      {
+        "ID": "anna",
+        "Key": "43562a0b4b43128596fdcd7fcf35c856f18c621ba13943d32e87e5cee610c67e"
+      },
+      {
+        "ID": "bruno",
+        "Key": "47ae5b5a0819a6ed53556db389f300f99da7db01095be25f0f8c1d1c600aa13f"
+      },
+      {
+        "ID": "carla",
+        "Key": "f671770cf5b8ebc5dbfa40d03ea96572792915970c0fc8a72d547dee5e7fa8be"
+      },
+      {
+        "ID": "dario",
+        "Key": "a31c1f68752a6c78d374acdca07a145e17850376072c63c30717084d185ea13f"
+      }
+    ],
+    "Edges": [
+      [
+        "anna",
+        "bruno"
+      ],
+      [
+        "anna",
+        "carla"
+      ],
+      [
+        "carla",
+        "dario"
+      ]
+    ]
+  },
+  "Events": [
+    {
+      "Mind": "4f672de3be2ea0b5d050a50281f61051a5fdf4086605db98726d821b27d94e05",
+      "Actor": "anna",
+      "Kind": "decision",
+      "Seq": 3,
+      "Beat": 7,
+      "Prev": "66e2fb0a6f4cf5439206e6948d1243c67f22de00d377d7f156be161fe43c8a8e",
+      "To": "",
+      "Label": "",
+      "Learned": "",
+      "Cut": [
+        "2bbce04f12262cdb3f4b86fac67329f702fbaaac9db5e82deaccb6e4e5dbe28a"
+      ],
+      "Meta": {
+        "Inventory": [
+          "2bbce04f12262cdb3f4b86fac67329f702fbaaac9db5e82deaccb6e4e5dbe28a",
+          "5ec7c0fc50145fec04e026e75744c149b391190389d056b8a553240d3514ca68",
+          "66e2fb0a6f4cf5439206e6948d1243c67f22de00d377d7f156be161fe43c8a8e"
+        ],
+        "Proposal": ""
+      },
+      "ID": "47f5c25c91409e60688896026898bf093ec949db76f4abb83b3e6fdac4fe3811",
+      "Signature": "addf8b877517c20c7d1b922fecc639f6dec19fe35d1cc14ffb7d76b6a78ca0676cf2cf12231658d59397204e59beed687ede8b958a7d64f7edc32206a1982002"
+    },
+    {
+      "Mind": "4f672de3be2ea0b5d050a50281f61051a5fdf4086605db98726d821b27d94e05",
+      "Actor": "carla",
+      "Kind": "decision",
+      "Seq": 6,
+      "Beat": 6,
+      "Prev": "3e027e40c083bd4baf18386205ec144febb48161ac18d762ecdfe2a3fe90f49a",
+      "To": "anna",
+      "Label": "west-path",
+      "Learned": "",
+      "Cut": [
+        "66e2fb0a6f4cf5439206e6948d1243c67f22de00d377d7f156be161fe43c8a8e"
+      ],
+      "Meta": {
+        "Inventory": [
+          "755fa2734b995e3dbcf309978e208048f533488ca0f40bd689ec538d4cc4bdae"
+        ],
+        "Proposal": "755fa2734b995e3dbcf309978e208048f533488ca0f40bd689ec538d4cc4bdae"
+      },
+      "ID": "2bbce04f12262cdb3f4b86fac67329f702fbaaac9db5e82deaccb6e4e5dbe28a",
+      "Signature": "ea388c0507fc68cb1a102026e1a5d16957ceac73cd2ad882a665ab7fa127956ed65b022e2a96290cdffd6d73f94e3d2d0ace4666553080c57acc7afe5ba48b02"
+    },
+    {
+      "Mind": "4f672de3be2ea0b5d050a50281f61051a5fdf4086605db98726d821b27d94e05",
+      "Actor": "carla",
+      "Kind": "decision",
+      "Seq": 5,
+      "Beat": 5,
+      "Prev": "805e356dfd233761b4f3d01c19113083aced67fe59b40613539413d1b1ed5225",
+      "To": "",
+      "Label": "",
+      "Learned": "",
+      "Cut": [
+        "66e2fb0a6f4cf5439206e6948d1243c67f22de00d377d7f156be161fe43c8a8e"
+      ],
+      "Meta": {
+        "Inventory": [
+          "755fa2734b995e3dbcf309978e208048f533488ca0f40bd689ec538d4cc4bdae"
+        ],
+        "Proposal": "755fa2734b995e3dbcf309978e208048f533488ca0f40bd689ec538d4cc4bdae"
+      },
+      "ID": "3e027e40c083bd4baf18386205ec144febb48161ac18d762ecdfe2a3fe90f49a",
+      "Signature": "bb2cd17cf5c3efa89c8844cb7f88de09ffe0c01dc3e95c81ed46d5ade77b14fcc164facf2a3c0c05af25dc08f421511d070933678fc78c04c2e28278be6e620b"
+    },
+    {
+      "Mind": "4f672de3be2ea0b5d050a50281f61051a5fdf4086605db98726d821b27d94e05",
+      "Actor": "carla",
+      "Kind": "decision",
+      "Seq": 4,
+      "Beat": 4,
+      "Prev": "21e54cd8226f868548ddc14d1b1ef99c6b8d61f32cdc413c1ec4f4e116e7c28b",
+      "To": "",
+      "Label": "",
+      "Learned": "",
+      "Cut": [
+        "66e2fb0a6f4cf5439206e6948d1243c67f22de00d377d7f156be161fe43c8a8e"
+      ],
+      "Meta": {
+        "Inventory": [
+          "755fa2734b995e3dbcf309978e208048f533488ca0f40bd689ec538d4cc4bdae"
+        ],
+        "Proposal": "755fa2734b995e3dbcf309978e208048f533488ca0f40bd689ec538d4cc4bdae"
+      },
+      "ID": "805e356dfd233761b4f3d01c19113083aced67fe59b40613539413d1b1ed5225",
+      "Signature": "cc82e3a38623d25dff549109ec17841e3eb8704e632196b92202d054494cd1b2b6ba89a91274a52eb43ffe664caaeb9c0dd6a5b00836856b7138efdd9b098302"
+    },
+    {
+      "Mind": "4f672de3be2ea0b5d050a50281f61051a5fdf4086605db98726d821b27d94e05",
+      "Actor": "carla",
+      "Kind": "decision",
+      "Seq": 3,
+      "Beat": 3,
+      "Prev": "e2cf12611857a3e9f3152c5b8964985d93b23cfeb5e0e2f99fbfce1247b62234",
+      "To": "",
+      "Label": "",
+      "Learned": "",
+      "Cut": [
+        "66e2fb0a6f4cf5439206e6948d1243c67f22de00d377d7f156be161fe43c8a8e",
+        "755fa2734b995e3dbcf309978e208048f533488ca0f40bd689ec538d4cc4bdae"
+      ],
+      "ID": "21e54cd8226f868548ddc14d1b1ef99c6b8d61f32cdc413c1ec4f4e116e7c28b",
+      "Signature": "8ddaaf281800e282dbe3a4e42cb144a964819658ebb56455867a9c8be78d32011a8a240ca4118710a1e839df4031ca162b410152a040877ff3024352a6ba030f"
+    },
+    {
+      "Mind": "4f672de3be2ea0b5d050a50281f61051a5fdf4086605db98726d821b27d94e05",
+      "Actor": "dario",
+      "Kind": "decision",
+      "Seq": 1,
+      "Beat": 1,
+      "Prev": "",
+      "To": "carla",
+      "Label": "west",
+      "Learned": "",
+      "Cut": [],
+      "ID": "755fa2734b995e3dbcf309978e208048f533488ca0f40bd689ec538d4cc4bdae",
+      "Signature": "2352a100382a744929f1f044bd9374c2fb96d82e1ed3963e6671ba6db12a95fe81d4674cacc183e4c7bf9f7a0a8b39e9f486bae6715760a7a9c9e2addb474f06"
+    },
+    {
+      "Mind": "4f672de3be2ea0b5d050a50281f61051a5fdf4086605db98726d821b27d94e05",
+      "Actor": "carla",
+      "Kind": "decision",
+      "Seq": 2,
+      "Beat": 2,
+      "Prev": "1a55a5a300b50527b7d7161dff2fa47aa6ad85323dd5c24eab0e978b69e78534",
+      "To": "",
+      "Label": "",
+      "Learned": "",
+      "Cut": [
+        "66e2fb0a6f4cf5439206e6948d1243c67f22de00d377d7f156be161fe43c8a8e"
+      ],
+      "ID": "e2cf12611857a3e9f3152c5b8964985d93b23cfeb5e0e2f99fbfce1247b62234",
+      "Signature": "c0408d78bc0ab81bad960e0f87c85f1dd4b75f0f86ca605649fe3e1048335b21957272ed899fbb0545a9402d9e6b4f03faf39848dbfa6873e87d353535b63704"
+    },
+    {
+      "Mind": "4f672de3be2ea0b5d050a50281f61051a5fdf4086605db98726d821b27d94e05",
+      "Actor": "anna",
+      "Kind": "decision",
+      "Seq": 2,
+      "Beat": 1,
+      "Prev": "5ec7c0fc50145fec04e026e75744c149b391190389d056b8a553240d3514ca68",
+      "To": "bruno",
+      "Label": "",
+      "Learned": "5ec7c0fc50145fec04e026e75744c149b391190389d056b8a553240d3514ca68",
+      "Cut": [],
+      "ID": "66e2fb0a6f4cf5439206e6948d1243c67f22de00d377d7f156be161fe43c8a8e",
+      "Signature": "bd280267f33f9ea9273b50f0da6ef9affe022865223ccb76a3d20a0dbe1bd7005182e0b167942a3d049a110bbe584b44521700cf36701aa5740da23daba1ea00"
+    },
+    {
+      "Mind": "4f672de3be2ea0b5d050a50281f61051a5fdf4086605db98726d821b27d94e05",
+      "Actor": "carla",
+      "Kind": "decision",
+      "Seq": 1,
+      "Beat": 1,
+      "Prev": "",
+      "To": "",
+      "Label": "",
+      "Learned": "",
+      "Cut": [],
+      "ID": "1a55a5a300b50527b7d7161dff2fa47aa6ad85323dd5c24eab0e978b69e78534",
+      "Signature": "f62180dc1c2e1b374979e4c663dc26f72fec6427932b0bc51ed6884722f18ca6f935d27a089a392a0c38b66548e641b3217477b7bf1c29980dec310dee8fe502"
+    },
+    {
+      "Mind": "4f672de3be2ea0b5d050a50281f61051a5fdf4086605db98726d821b27d94e05",
+      "Actor": "anna",
+      "Kind": "signal",
+      "Seq": 1,
+      "Beat": 0,
+      "Prev": "",
+      "To": "bruno",
+      "Label": "east",
+      "Learned": "",
+      "Cut": [],
+      "ID": "5ec7c0fc50145fec04e026e75744c149b391190389d056b8a553240d3514ca68",
+      "Signature": "0cb9f10e849e81697ace5a8f383bec9b4487aab6179690ee94e366bb1b9136917cfa64b9d4e03c87deef54ade5871aa55dc85b62a02ed2b42f12a37dd5f4c607"
+    }
+  ]
+}

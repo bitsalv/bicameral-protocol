@@ -1,0 +1,15 @@
+bin/
+runs/
+*.wasm
+
+minds/
+
+meshes/
+mesh-keys/
+
+.docker-runtime/
+
+*.seed
+*.pem
+*.key
+PEER_STOP

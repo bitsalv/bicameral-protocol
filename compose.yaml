@@ -1,0 +1,27 @@
+x-node: &node
+  image: bicameral-peer:local
+  user: "${BICAMERAL_UID:-65534}:${BICAMERAL_GID:-65534}"
+  command: ["serve", "--network", "/conf/network.json"]
+  read_only: true
+  tmpfs:
+    - /tmp:mode=1777
+  cap_drop: [ALL]
+  security_opt: [no-new-privileges:true]
+  networks: [mesh]
+
+services:
+  left:
+    <<: *node
+    build: .
+    volumes:
+      - ${BICAMERAL_DEMO_DIR:?Set BICAMERAL_DEMO_DIR}/left/conf:/conf:ro
+      - ${BICAMERAL_DEMO_DIR:?Set BICAMERAL_DEMO_DIR}/left/data:/data
+  right:
+    <<: *node
+    volumes:
+      - ${BICAMERAL_DEMO_DIR:?Set BICAMERAL_DEMO_DIR}/right/conf:/conf:ro
+      - ${BICAMERAL_DEMO_DIR:?Set BICAMERAL_DEMO_DIR}/right/data:/data
+
+networks:
+  mesh:
+    internal: true

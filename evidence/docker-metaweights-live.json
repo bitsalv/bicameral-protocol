@@ -1,0 +1,25 @@
+{
+  "Image": "bicameral-peer:local",
+  "NetworkDisconnection": true,
+  "SignedWhileDisconnected": [
+    "f9aa277dc20ac919ebacf18e23ccc7406f12034dcb274c3dc28986e98f17f7d3",
+    "9992cc50b234d8d9214b9c9ec6540915da247f2eb21a5bc0e0f507be6593ac01"
+  ],
+  "ReconciledAfterReconnect": true,
+  "UncredentialedProbeRejected": true,
+  "StateAfterRestart": true,
+  "LeftOnly": "9c56a5c676ab911496368cd0dfe1e11e57e915389c5aa77fe9395c41a6aa33d3",
+  "RightOnly": "b4e7cb976e9dfe5a7465bfa23b7c55134e51ff9b4674b3a161bb206a3a6e15bb",
+  "SharedVoice": {
+    "ID": "36234501b334e43d936a5a1523e759c4f311722844f198d20a8687864f96393c",
+    "Scores": [
+      {
+        "Symbol": "4ed995e760cc6555ed223cddd59bf6fd6c8c41a452b196212f16e9a82db0b4fe",
+        "Count": 1
+      }
+    ]
+  },
+  "MetaweightOnBothPeers": 3000,
+  "ReceiverSensitivityBP": 5250,
+  "SignedReflectiveBirth": "f3a78837aa8bfe8a747d38ba81f51b71eb707816a1bbcecd8b983ba39b8a5fc5"
+}

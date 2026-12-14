@@ -1,0 +1,86 @@
+{
+  "Manifest": {
+    "Version": "bicameral/0.1",
+    "Seed": 42,
+    "EpochUnixMS": 1800000000000,
+    "PeriodMS": 4500,
+    "Members": [
+      {
+        "ID": "anna",
+        "Key": "43562a0b4b43128596fdcd7fcf35c856f18c621ba13943d32e87e5cee610c67e"
+      },
+      {
+        "ID": "bruno",
+        "Key": "47ae5b5a0819a6ed53556db389f300f99da7db01095be25f0f8c1d1c600aa13f"
+      },
+      {
+        "ID": "carla",
+        "Key": "f671770cf5b8ebc5dbfa40d03ea96572792915970c0fc8a72d547dee5e7fa8be"
+      },
+      {
+        "ID": "dario",
+        "Key": "a31c1f68752a6c78d374acdca07a145e17850376072c63c30717084d185ea13f"
+      }
+    ],
+    "Edges": [
+      [
+        "anna",
+        "bruno"
+      ],
+      [
+        "anna",
+        "carla"
+      ],
+      [
+        "carla",
+        "dario"
+      ]
+    ]
+  },
+  "Events": [
+    {
+      "Mind": "4f672de3be2ea0b5d050a50281f61051a5fdf4086605db98726d821b27d94e05",
+      "Actor": "anna",
+      "Kind": "signal",
+      "Seq": 1,
+      "Beat": 0,
+      "Prev": "",
+      "To": "bruno",
+      "Label": "east",
+      "Learned": "",
+      "Cut": [],
+      "ID": "5ec7c0fc50145fec04e026e75744c149b391190389d056b8a553240d3514ca68",
+      "Signature": "0cb9f10e849e81697ace5a8f383bec9b4487aab6179690ee94e366bb1b9136917cfa64b9d4e03c87deef54ade5871aa55dc85b62a02ed2b42f12a37dd5f4c607"
+    },
+    {
+      "Mind": "4f672de3be2ea0b5d050a50281f61051a5fdf4086605db98726d821b27d94e05",
+      "Actor": "anna",
+      "Kind": "decision",
+      "Seq": 2,
+      "Beat": 1,
+      "Prev": "5ec7c0fc50145fec04e026e75744c149b391190389d056b8a553240d3514ca68",
+      "To": "bruno",
+      "Label": "",
+      "Learned": "5ec7c0fc50145fec04e026e75744c149b391190389d056b8a553240d3514ca68",
+      "Cut": [],
+      "ID": "66e2fb0a6f4cf5439206e6948d1243c67f22de00d377d7f156be161fe43c8a8e",
+      "Signature": "bd280267f33f9ea9273b50f0da6ef9affe022865223ccb76a3d20a0dbe1bd7005182e0b167942a3d049a110bbe584b44521700cf36701aa5740da23daba1ea00"
+    },
+    {
+      "Mind": "4f672de3be2ea0b5d050a50281f61051a5fdf4086605db98726d821b27d94e05",
+      "Actor": "carla",
+      "Kind": "decision",
+      "Seq": 1,
+      "Beat": 1,
+      "Prev": "",
+      "To": "",
+      "Label": "",
+      "Learned": "",
+      "Cut": [
+        "66e2fb0a6f4cf5439206e6948d1243c67f22de00d377d7f156be161fe43c8a8e"
+      ],
+      "ID": "c5dcab028fdd86dd762250362e2d319de9beb1125c497e78b3d245b0a2b66170",
+      "Signature": "d2c1ce4a4be4562bf5ae72e4634a86f0aa49e9b00ff9ac8ab071e9d0264afec4d3deffbf31722c136dab077201a2ed31b88e6a1104e9bb4e97cf94d5d84bb20a"
+    }
+  ]
+}

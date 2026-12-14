@@ -1,0 +1,88 @@
+package main
+
+import (
+	"bicameral-protocol/local"
+	"bicameral-protocol/peernet"
+	"bicameral-protocol/protocol"
+	"context"
+	"fmt"
+	"os"
+	"os/signal"
+	"sync"
+	"syscall"
+	"time"
+)
+
+// Both the Unix control plane and the network transfer use the same local
+// critical section so independent requests never replace one another's log.
+type node struct {
+	sync.Mutex
+	ctx   context.Context
+	store protocol.Store
+}
+
+func (n *node) paused() bool {
+	_, err := os.Lstat("PEER_STOP")
+	return n.ctx.Err() != nil || !os.IsNotExist(err)
+}
+func (n *node) Dispatch(args []string) (any, error) {
+	n.Lock()
+	defer n.Unlock()
+	return n.store.Dispatch(args, n.paused(), time.Now())
+}
+func (n *node) ApplyShared(mesh string, batch []protocol.Event, actors []string) (int, error) {
+	n.Lock()
+	defer n.Unlock()
+	return n.store.ApplyShared(mesh, batch, actors, n.paused(), time.Now())
+}
+
+func serve(networkConfig string) error {
+	path, err := local.PeerSocket()
+	if err != nil {
+		return err
+	}
+	ctx, cancel := signal.NotifyContext(context.Background(), os.Interrupt, syscall.SIGTERM)
+	defer cancel()
+	n := node{ctx: ctx, store: protocol.Store{Dir: "meshes", KeyDir: "mesh-keys"}}
+	if networkConfig == "" {
+		return local.Serve(ctx, path, n.Dispatch)
+	}
+	cfg, err := peernet.Load(networkConfig)
+	if err != nil {
+		return err
+	}
+	networkDone := make(chan error, 1)
+	go func() {
+		networkDone <- peernet.Run(ctx, cfg, &n)
+		cancel()
+	}()
+	localErr := local.Serve(ctx, path, n.Dispatch)
+	cancel()
+	if networkErr := <-networkDone; networkErr != nil {
+		return networkErr
+	}
+	return localErr
+}
+func run(args []string) error {
+	if len(args) == 1 && args[0] == "serve" {
+		return serve("")
+	}
+	if len(args) == 3 && args[0] == "serve" && args[1] == "--network" {
+		return serve(args[2])
+	}
+	if len(args) == 2 && args[0] == "keygen" {
+		key, err := protocol.GenerateKey(args[1])
+		if err == nil {
+			fmt.Println(key)
+		}
+		return err
+	}
+	return fmt.Errorf("usage: bicameral-peer serve [--network CONFIG] | keygen FILE")
+}
+
+func main() {
+	if err := run(os.Args[1:]); err != nil {
+		fmt.Fprintln(os.Stderr, err)
+		os.Exit(1)
+	}
+}
