@@ -1,0 +1,15 @@
+{
+  "BaseCommit": "5b582164fb542845f10ce8fc462e4f795aed4642",
+  "Go": "go version go1.27.4 darwin/arm64",
+  "Model": [
+    {
+      "name": "gemma4:latest",
+      "digest": "c6eb396dbd5992bbe3f5cdb947e8bbc0ee413d7c17e2beaae69f5d569cf982eb"
+    }
+  ],
+  "Checks": [
+    "make test (race and vet)",
+    "sh scripts/protocol_conformance.sh",
+    "python3 scripts/krabb_llm_live.py"
+  ]
+}

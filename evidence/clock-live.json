@@ -1,0 +1,123 @@
+{
+  "Mind": "clock-29a425d976ec",
+  "Clock": {
+    "EpochUnixMS": 1797237527406,
+    "PeriodMS": 4500,
+    "Seed": 42
+  },
+  "Decisions": [
+    {
+      "Actor": "bruno",
+      "Beat": 1,
+      "Input": "new:east",
+      "Kind": "decide",
+      "Proposal": "-",
+      "Request": "beat-1",
+      "Step": 1,
+      "Symbol": "s-1",
+      "Target": "carla"
+    },
+    {
+      "Actor": "carla",
+      "Beat": 1,
+      "Input": "new:south",
+      "Kind": "decide",
+      "Proposal": "-",
+      "Request": "beat-1",
+      "Step": 2,
+      "Symbol": "s-2",
+      "Target": "anna"
+    },
+    {
+      "Actor": "anna",
+      "Beat": 1,
+      "Input": "new:north",
+      "Kind": "decide",
+      "Proposal": "-",
+      "Request": "beat-1",
+      "Step": 3,
+      "Symbol": "s-3",
+      "Target": "bruno"
+    },
+    {
+      "Actor": "anna",
+      "Beat": 2,
+      "Input": "s-2",
+      "Kind": "decide",
+      "Proposal": "s-2",
+      "Request": "beat-2",
+      "Step": 4,
+      "Symbol": "s-2",
+      "Target": "bruno"
+    },
+    {
+      "Actor": "bruno",
+      "Beat": 2,
+      "Input": "s-3",
+      "Kind": "decide",
+      "Proposal": "s-3",
+      "Request": "beat-2",
+      "Step": 5,
+      "Symbol": "s-3",
+      "Target": "carla"
+    },
+    {
+      "Actor": "carla",
+      "Beat": 2,
+      "Input": "",
+      "Kind": "decide",
+      "Request": "beat-2",
+      "Step": 6,
+      "Symbol": "",
+      "Target": ""
+    },
+    {
+      "Actor": "anna",
+      "Beat": 3,
+      "Input": "s-3",
+      "Kind": "decide",
+      "Proposal": "s-3",
+      "Request": "beat-3",
+      "Step": 7,
+      "Symbol": "s-3",
+      "Target": "bruno"
+    },
+    {
+      "Actor": "bruno",
+      "Beat": 3,
+      "Input": "s-2",
+      "Kind": "decide",
+      "Proposal": "s-2",
+      "Request": "beat-3",
+      "Step": 8,
+      "Symbol": "s-2",
+      "Target": "carla"
+    },
+    {
+      "Actor": "carla",
+      "Beat": 3,
+      "Input": "s-3",
+      "Kind": "decide",
+      "Proposal": "s-3",
+      "Request": "beat-3",
+      "Step": 9,
+      "Symbol": "s-3",
+      "Target": "anna"
+    }
+  ],
+  "SymbolsByBeat": {
+    "1": [
+      "s-1",
+      "s-2",
+      "s-3"
+    ],
+    "2": [
+      "s-2",
+      "s-3"
+    ],
+    "3": [
+      "s-2",
+      "s-3"
+    ]
+  }
+}

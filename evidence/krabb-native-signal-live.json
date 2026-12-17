@@ -1,0 +1,80 @@
+{
+  "tool_dispatch_verified": true,
+  "signed_fixture": {
+    "Manifest": {
+      "Version": "bicameral/0.1-slow",
+      "Seed": 42,
+      "PeriodMS": 45000,
+      "EpochUnixMS": 1797460515941,
+      "Members": [
+        {
+          "ID": "anna",
+          "Key": "719f0393c5c5cdbdbd01c4e3229f5946c5a8dcd00ae9c8b74d98e938b3903d8c"
+        },
+        {
+          "ID": "bruno",
+          "Key": "0dbb9f9a5e2f2632c931d2dc1fca1fbad0a465d9df437c20f09d9ed1a47d0c95"
+        }
+      ],
+      "Edges": [
+        [
+          "anna",
+          "bruno"
+        ]
+      ]
+    },
+    "Event": {
+      "Actor": "anna",
+      "Beat": 0,
+      "Cut": [],
+      "ID": "12c196c294c3ac062d1771d9d6acd8ffe3d08972abb1924d673eb37912e04d9c",
+      "Kind": "decision",
+      "Label": "east",
+      "Learned": "",
+      "Meta": {
+        "Inventory": [],
+        "Proposal": ""
+      },
+      "Mind": "734c895e9596fa0a231392d96f3f5bce2b997f8f52b0f18f7f9cf12054a5f95c",
+      "Prev": "",
+      "Seq": 1,
+      "Signature": "fe0029cc491aeb3eb9bfd6990cb6cf2bedd9cc4b343f2d9894af992e212a45f716ec76f0053cd11eea914f225aab6be5b8fe2c82ee07350e08f1534ec7f63007",
+      "To": "bruno"
+    }
+  },
+  "conversation_seconds": 23.014528792,
+  "receipt_seconds": 18.123329,
+  "listen_seconds": 8.664234,
+  "peer_commit_round_trip_seconds": 0.015138,
+  "reply_mentions_id": true,
+  "retry_after_peer_restart": true,
+  "changed_choice_rejected": true,
+  "foreign_context_rejected": true,
+  "choice": "A",
+  "signature_verified": true,
+  "signature_mutation_rejected": true,
+  "private_judgment": null,
+  "voice_label": "",
+  "frame": {
+    "DissonanceBP": 0,
+    "Reflective": false,
+    "SensitivityBP": 6000,
+    "VoiceWeightBP": 6000
+  },
+  "replay_dependencies": [],
+  "post_decision_signal": {
+    "Actor": "anna",
+    "Beat": 0,
+    "Cut": [],
+    "ID": "de437ec4d75248c369209a640de080b1452794ac414c1ea297e97be2b99d9a86",
+    "Kind": "signal",
+    "Label": "",
+    "Learned": "12c196c294c3ac062d1771d9d6acd8ffe3d08972abb1924d673eb37912e04d9c",
+    "Mind": "734c895e9596fa0a231392d96f3f5bce2b997f8f52b0f18f7f9cf12054a5f95c",
+    "Prev": "12c196c294c3ac062d1771d9d6acd8ffe3d08972abb1924d673eb37912e04d9c",
+    "Seq": 2,
+    "Signature": "42e7297f42a538928854f1d8cb808365ca1ccfd77030119e0aa528f64def93aec99f8c53bee4d110ec07a1c063cd00f0c38d6667b503ef7f654f00d68f31730a",
+    "To": "bruno"
+  },
+  "verification_receipt": null
+}

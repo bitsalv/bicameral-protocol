@@ -1,0 +1,36 @@
+{
+  "seed": 71103,
+  "order_seed": 14918103449030077955,
+  "requested_arms": [
+    "G",
+    "F"
+  ],
+  "beats": 6,
+  "actors": [
+    "anna",
+    "bruno"
+  ],
+  "noise_bp": 2500,
+  "clock_seed": 5,
+  "period_ms": 50000,
+  "scenario": "reversal",
+  "measured_model_digest": "c6eb396dbd5992bbe3f5cdb947e8bbc0ee413d7c17e2beaae69f5d569cf982eb",
+  "revision": "5b582164fb542845f10ce8fc462e4f795aed4642",
+  "dirty_worktree": true,
+  "artifact_sha256": {
+    "scripts/run_native_campaign.py": "aa332f1b8bf1ca64ce292eaaf18b6d43b983a9be55749046c11baf19b29f7a84",
+    "scripts/run_paired_pilot.py": "b13365916fa0bb44e2915aeab87fa26967015a50fdb3938a054bf7cba0985060",
+    "scripts/krabb_turn_timing.py": "a20cf9cbc6455902f935531f5d3862e8cf2f560a8b33a3a80aeb5f8e8f4e031e",
+    "scripts/mesh_live.py": "a99d84948aac165057197c01efd1513e2c5f9d4888dbf00e7743fb0157c99208",
+    "scripts/sensor_attestation.py": "cf6d09c304793243b960fe1efa5cb8de452586bf2ca3f91e7a86dba292ccd543",
+    "scripts/native_trial_inputs.py": "8a7e63d9311313fb3877d6e44a7ababa09e806810b7990efebe6755a754aeb01",
+    "plugin/krabb-plugin.toml": "26dd63dca54c708e805287e222ec8ff32bbf2eb0f541eb63b745524a01410daf",
+    "scripts/krabb_direct_baselines.py": "e2677e286c8cb1bfef269562758978c4f0086a92f0ab4e3b6f3cb974d771179c",
+    "scripts/krabb_native_swarm.py": "5eff3f030ddeda86e0ef1fac507ae929830044e7cf5d29181c4aaa14ad48dbf5",
+    "scripts/krabb_native_commit.py": "cdba3a9a7a150cb32af33064a4ae5dea2bde2a6c62cb7ddbba423969af8b3d61",
+    "scripts/score_native_trial.py": "6095c2adb61d7f098fd573b7bf7cd389ca87790c016fc3ff5a5691753a1948dd",
+    "bin/bicameral-peer": "0838bf374cd7998ffa6c73c286bf1ea67358dfa3f4fd0aadad22dfdd01f9f426",
+    "plugin/bin/krabb-plugin-bicameral": "ddb34f0e26ae9fac222b182e49a8d7c240436ed8c963bd4a5ca5fbd83fbefd09"
+  },
+  "purpose": "excluded feasibility pilot"
+}

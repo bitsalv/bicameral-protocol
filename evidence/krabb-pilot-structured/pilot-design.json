@@ -1,0 +1,24 @@
+{
+  "seed": 42,
+  "requested_arms": [
+    "F",
+    "A",
+    "C",
+    "B",
+    "D",
+    "E"
+  ],
+  "beats": 2,
+  "actors": [
+    "anna",
+    "bruno"
+  ],
+  "noise_bp": 2500,
+  "clock_seed": 5,
+  "period_ms": 50000,
+  "scenario": "reversal",
+  "measured_model_digest": "c6eb396dbd5992bbe3f5cdb947e8bbc0ee413d7c17e2beaae69f5d569cf982eb",
+  "revision": "5b582164fb542845f10ce8fc462e4f795aed4642",
+  "dirty_worktree": true,
+  "purpose": "excluded feasibility pilot"
+}

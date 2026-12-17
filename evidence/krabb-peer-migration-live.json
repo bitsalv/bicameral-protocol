@@ -1,0 +1,11 @@
+{
+  "old_peer_sha256": "c811133867c1d49f6e1ae6028417f61f6ec5575bb901cf4096a9079cf2330cda",
+  "current_peer_sha256": "a5fb6e2b241e9da7ff1da5348ec86c2f89f935417fa0a05e6278d88e87f46ebd",
+  "legacy_projection_preserved": true,
+  "pause_preserved_snapshot": true,
+  "independent_signatures": 3,
+  "legacy_rollback_wrote_event": true,
+  "incompatible_snapshot_rejected": true,
+  "legacy_rejection": "json: unknown field \"StorageVersion\"",
+  "incompatible_snapshot_preserved": true
+}

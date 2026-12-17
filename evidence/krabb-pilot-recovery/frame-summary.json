@@ -1,0 +1,110 @@
+[
+  {
+    "actor": "anna",
+    "beat": 0,
+    "event": "941c0d083c03ca3dd8c98124e17f864509e3002fb294c1ac9b083a3d4b40b3dd",
+    "dissonance_bp": 0,
+    "reflective": false,
+    "chosen": "east",
+    "leading": null
+  },
+  {
+    "actor": "anna",
+    "beat": 1,
+    "event": "39ed41765bf0b314d36ed8d6c571fba9933e417fc2bd79e0defe33656517d34d",
+    "dissonance_bp": 0,
+    "reflective": false,
+    "chosen": "east",
+    "leading": "east"
+  },
+  {
+    "actor": "anna",
+    "beat": 2,
+    "event": "755a13f814d99f6c73b000aa525e95b28f4ce0b406e17dc6132825ea1004c52c",
+    "dissonance_bp": 0,
+    "reflective": false,
+    "chosen": "east",
+    "leading": "west"
+  },
+  {
+    "actor": "anna",
+    "beat": 3,
+    "event": "aff9e2408547ce3cb5850c1c0d2d10b966919e15dc5a8155538f7bb959167065",
+    "dissonance_bp": 0,
+    "reflective": false,
+    "chosen": "west",
+    "leading": "west"
+  },
+  {
+    "actor": "anna",
+    "beat": 4,
+    "event": "64051e749dcac1922a458b409afeaf79b7c6b3443fc03a709d4fa91f3ff25b3b",
+    "dissonance_bp": 3000,
+    "reflective": false,
+    "chosen": "east",
+    "leading": "west"
+  },
+  {
+    "actor": "anna",
+    "beat": 5,
+    "event": "925acfc958dbcc941e9993ce84d3691df1d7b17904e6ff470a0efe0f49abc0ae",
+    "dissonance_bp": 2100,
+    "reflective": false,
+    "chosen": "west",
+    "leading": "west"
+  },
+  {
+    "actor": "bruno",
+    "beat": 0,
+    "event": "b7ac4fea559971a66e8bee95e9e000483c1e9e50c30baaebf329e73c723ae7a3",
+    "dissonance_bp": 0,
+    "reflective": false,
+    "chosen": "east",
+    "leading": null
+  },
+  {
+    "actor": "bruno",
+    "beat": 1,
+    "event": "00dddbd7880fbdd34736d4b7ce0d798bdc7a11155d18fe79e3e5063eb2109e78",
+    "dissonance_bp": 0,
+    "reflective": false,
+    "chosen": "west",
+    "leading": "east"
+  },
+  {
+    "actor": "bruno",
+    "beat": 2,
+    "event": "91855bca92817630a49699094b4f8a35b68ca8469e4253b39b9bc5445f9fd9f3",
+    "dissonance_bp": 0,
+    "reflective": false,
+    "chosen": "east",
+    "leading": "east"
+  },
+  {
+    "actor": "bruno",
+    "beat": 3,
+    "event": "71c8913457ee81f6cd8b3223848447b32062722bc0f7c489c34a4910d469fe07",
+    "dissonance_bp": 3000,
+    "reflective": false,
+    "chosen": "west",
+    "leading": "east"
+  },
+  {
+    "actor": "bruno",
+    "beat": 4,
+    "event": "b02161ce1263db42be3ff30504d4507fa07ca7e343889e582e11832d9005753d",
+    "dissonance_bp": 5100,
+    "reflective": false,
+    "chosen": "west",
+    "leading": "east"
+  },
+  {
+    "actor": "bruno",
+    "beat": 5,
+    "event": "398b82a33f56de984b26c1138a969d97bb94a9b174ee86b9ab59079961b97623",
+    "dissonance_bp": 6570,
+    "reflective": true,
+    "chosen": "west",
+    "leading": "east"
+  }
+]

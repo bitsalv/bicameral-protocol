@@ -1,0 +1,69 @@
+{
+  "Mind": "async-947cd28b88f5",
+  "FirstDirect": {
+    "Actor": "anna",
+    "Input": "new:east",
+    "Kind": "signal",
+    "Request": "direct-1",
+    "Step": 1,
+    "Symbol": "s-1",
+    "Target": "bruno"
+  },
+  "Published": {
+    "Actor": "anna",
+    "Input": "s-1",
+    "Kind": "decide",
+    "Proposal": "-",
+    "Request": "publish",
+    "Step": 2,
+    "Symbol": "s-1",
+    "Target": "bruno"
+  },
+  "SecondDirect": {
+    "Actor": "anna",
+    "Input": "new:west",
+    "Kind": "signal",
+    "Request": "direct-2",
+    "Step": 3,
+    "Symbol": "s-3",
+    "Target": "bruno"
+  },
+  "VoiceBefore": {
+    "Agent": "carla",
+    "Dissonance": 0,
+    "Phase": "bicameral",
+    "Sensitivity": 0.6,
+    "Signals": [
+      {
+        "Score": 1,
+        "Symbol": {
+          "Founder": "anna",
+          "ID": "s-1",
+          "Label": "east",
+          "Metaweight": 0.6
+        }
+      }
+    ],
+    "Step": 2,
+    "VoiceWeight": 0.6
+  },
+  "VoiceAfter": {
+    "Agent": "carla",
+    "Dissonance": 0,
+    "Phase": "bicameral",
+    "Sensitivity": 0.6,
+    "Signals": [
+      {
+        "Score": 1,
+        "Symbol": {
+          "Founder": "anna",
+          "ID": "s-1",
+          "Label": "east",
+          "Metaweight": 0.6
+        }
+      }
+    ],
+    "Step": 3,
+    "VoiceWeight": 0.6
+  }
+}

@@ -1,0 +1,119 @@
+{
+  "arm": "G",
+  "manifest": {
+    "PeriodMS": 50000,
+    "EpochUnixMS": 1797503654442,
+    "Members": [
+      {
+        "ID": "anna"
+      },
+      {
+        "ID": "bruno"
+      }
+    ]
+  },
+  "rows": [
+    {
+      "actor": "anna",
+      "beat": 0,
+      "deadline_ms": 1797503704442,
+      "disposition": "published",
+      "elapsed_seconds": 33.390755,
+      "receipt_seconds": 29.212481,
+      "answer": "east"
+    },
+    {
+      "actor": "bruno",
+      "beat": 0,
+      "deadline_ms": 1797503704442,
+      "disposition": "published",
+      "elapsed_seconds": 31.104327040999998,
+      "receipt_seconds": 27.157039,
+      "answer": "west"
+    }
+  ],
+  "inference_usage": {
+    "anna": [
+      {
+        "route": "/api/chat",
+        "started_unix_ns": 1797503655512515000,
+        "http_status": 200,
+        "prompt_eval_count": 4065,
+        "eval_count": 24,
+        "load_duration": 1096458,
+        "prompt_eval_duration": 441659000,
+        "eval_duration": 1182173000,
+        "total_duration": 13214100583,
+        "stream_finished": true,
+        "finished_unix_ns": 1797503668727975000
+      },
+      {
+        "route": "/api/chat",
+        "started_unix_ns": 1797503669173341000,
+        "http_status": 200,
+        "prompt_eval_count": 4257,
+        "eval_count": 25,
+        "load_duration": 3099125,
+        "prompt_eval_duration": 561974000,
+        "eval_duration": 1226006000,
+        "total_duration": 14261701333,
+        "stream_finished": true,
+        "finished_unix_ns": 1797503683437618000
+      },
+      {
+        "route": "/api/chat",
+        "started_unix_ns": 1797503683845404000,
+        "http_status": 200,
+        "prompt_eval_count": 4297,
+        "eval_count": 28,
+        "load_duration": 6815291,
+        "prompt_eval_duration": 729247000,
+        "eval_duration": 1435464000,
+        "total_duration": 3700943750,
+        "stream_finished": true,
+        "finished_unix_ns": 1797503687548136000
+      }
+    ],
+    "bruno": [
+      {
+        "route": "/api/chat",
+        "started_unix_ns": 1797503655296239000,
+        "http_status": 200,
+        "prompt_eval_count": 4065,
+        "eval_count": 25,
+        "load_duration": 3264458,
+        "prompt_eval_duration": 9874605000,
+        "eval_duration": 1300880000,
+        "total_duration": 11717248000,
+        "stream_finished": true,
+        "finished_unix_ns": 1797503667015170000
+      },
+      {
+        "route": "/api/chat",
+        "started_unix_ns": 1797503667448390000,
+        "http_status": 200,
+        "prompt_eval_count": 4257,
+        "eval_count": 34,
+        "load_duration": 3697500,
+        "prompt_eval_duration": 10686238000,
+        "eval_duration": 1833973000,
+        "total_duration": 13889992666,
+        "stream_finished": true,
+        "finished_unix_ns": 1797503681342961000
+      },
+      {
+        "route": "/api/chat",
+        "started_unix_ns": 1797503681761334000,
+        "http_status": 200,
+        "prompt_eval_count": 4306,
+        "eval_count": 20,
+        "load_duration": 3098459,
+        "prompt_eval_duration": 751809000,
+        "eval_duration": 970138000,
+        "total_duration": 3527941834,
+        "stream_finished": true,
+        "finished_unix_ns": 1797503685291446000
+      }
+    ]
+  }
+}

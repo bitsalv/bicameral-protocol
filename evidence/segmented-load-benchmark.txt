@@ -1,0 +1,8 @@
+goos: darwin
+goarch: arm64
+pkg: bicameral-protocol/protocol
+cpu: Apple M5
+BenchmarkSegmentedSnapshotLoad/verified-reopen         	       3	 408652444 ns/op	60566186 B/op	  730270 allocs/op
+BenchmarkSegmentedSnapshotLoad/warm                    	       3	    168403 ns/op	   13120 B/op	      66 allocs/op
+PASS
+ok  	bicameral-protocol/protocol	3.254s

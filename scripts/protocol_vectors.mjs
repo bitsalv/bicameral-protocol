@@ -17,24 +17,34 @@ const keys = new Map(actors.map((name) => {
 }));
 
 const Manifest = {
-  Version: version, Seed: 42, EpochUnixMS: 1_800_000_000_000, PeriodMS: 4500,
+  Version: version, Seed: 42, EpochUnixMS: Number(process.env.BICAMERAL_VECTOR_EPOCH_MS ?? 1_800_000_000_000), PeriodMS: 4500,
   Members: actors.map((ID) => ({
     ID, Key: createPublicKey(keys.get(ID)).export({ format: "der", type: "spki" }).subarray(-32).toString("hex"),
   })),
   Edges: [["anna", "bruno"], ["anna", "carla"], ["carla", "dario"]],
 };
-const Mind = hash(bytes([
-  Manifest.Version, Manifest.Seed, Manifest.EpochUnixMS, Manifest.PeriodMS,
-  Manifest.Members.map(({ ID, Key }) => [ID, Key]), Manifest.Edges,
-]));
+function mindID(manifest) {
+  const values = [manifest.Version, manifest.Seed, manifest.EpochUnixMS, manifest.PeriodMS,
+    manifest.Members.map(({ ID, Key }) => [ID, Key]), manifest.Edges];
+  if (manifest.VoicePolicy || manifest.EvaluatorKey) values.push(manifest.VoicePolicy || "");
+  if (manifest.EvaluatorKey) values.push(manifest.EvaluatorKey);
+  return hash(bytes(values));
+}
+const Mind = mindID(Manifest);
 
-function event({ Actor, Kind, Seq, Beat, Prev = "", To = "", Label = "", Learned = "", Cut = [], Meta }) {
-  const fields = [version, Mind, Actor, Kind, Seq, Beat, Prev, To, Label, Learned, Cut];
+function event({ Actor, Kind, Seq, Beat, Prev = "", To = "", Label = "", Learned = "", Cut = [], Meta, Outcome }, mind = Mind) {
+  const fields = [version, mind, Actor, Kind, Seq, Beat, Prev, To, Label, Learned, Cut];
   if (Meta) fields.push(["meta/0.1", Meta.Inventory, Meta.Proposal]);
+  if (Outcome) {
+    const { Decision, Task, Attestation: a } = Outcome;
+    fields.push(["outcome-evidence/0.1", Decision, Task, a.Action, a.Label,
+                 a.ConfidenceBP, a.MeasuredUnixMS, a.Signature]);
+  }
   const body = bytes(fields);
   return {
-    Mind, Actor, Kind, Seq, Beat, Prev, To, Label, Learned, Cut,
+    Mind: mind, Actor, Kind, Seq, Beat, Prev, To, Label, Learned, Cut,
     ...(Meta ? { Meta } : {}),
+    ...(Outcome ? { Outcome } : {}),
     ID: hash(body), Signature: sign(null, body, keys.get(Actor)).toString("hex"),
   };
 }
@@ -75,6 +85,16 @@ for (let n = 0; n < 3; n++) {
   previous = vote.ID;
 }
 const sprout = dissent[2];
+const agreement = [];
+for (let n = 0; n < 3; n++) {
+  const vote = event({
+    Actor: "carla", Kind: "decision", Seq: 7 + n, Beat: 7 + n, Prev: previous,
+    Cut: [late.ID], Meta: { Inventory: [late.ID], Proposal: late.ID },
+  });
+  agreement.push(vote);
+  previous = vote.ID;
+}
+
 const adopt = event({
   Actor: "anna", Kind: "decision", Seq: 3, Beat: 7, Prev: published.ID, Cut: [sprout.ID],
   Meta: { Inventory: [signal.ID, published.ID, sprout.ID].sort(), Proposal: "" },
@@ -83,6 +103,7 @@ const base = [signal, before, published, after];
 const status = {
   Signal: signal.ID, Before: before.ID, Published: published.ID, After: after.ID,
   Late: late.ID, Newer: newer.ID, Sprout: sprout.ID, Adopt: adopt.ID,
+  Dissent: dissent.map(vote => vote.ID), Agreement: agreement.map(vote => vote.ID),
 };
 const dir = process.argv[2] ?? "protocol/testdata";
 mkdirSync(dir, { recursive: true });
@@ -94,9 +115,80 @@ for (const [name, Events] of Object.entries({
   base, reordered: [after, published, before, signal, published, signal],
   late: [...base, late, newer],
   meta: [...base, late, newer, ...dissent, adopt].reverse(),
+  "meta-recovery": [...base, late, newer, ...dissent, adopt, ...agreement].reverse(),
   tampered: [{ ...signal, Label: "south" }, ...base.slice(1)],
   missing: base.slice(1),
   conflict: [...base, late, conflict],
   "private-cut": [signal, privateCut],
   "future-cut": [signal, published, futureCut],
 })) write(name, { Manifest, Events });
+
+
+for (const [name, profile, policy] of [
+  ["clock-slow", "bicameral/0.1-slow"],
+  ["clock-staggered", "bicameral/0.1-staggered"],
+  ["clock-segmented", "bicameral/0.1-segmented"],
+  ["voice-recent", "bicameral/0.1-segmented", "recent"],
+  ["voice-origin", "bicameral/0.1-segmented", "origin"],
+]) {
+  const manifest = { ...Manifest, Version: profile, PeriodMS: Manifest.PeriodMS * 10 };
+  if (policy) manifest.VoicePolicy = policy;
+  const signed = event({ Actor: "anna", Kind: "decision", Seq: 1, Beat: 0,
+    To: "bruno", Label: "east" }, mindID(manifest));
+  write(name, { Manifest: manifest, Events: [signed] });
+}
+
+
+const evaluator = createPrivateKey({
+  key: Buffer.from("302e020100300506032b657004220420" + hash(Buffer.from("public-conformance-evaluator")), "hex"),
+  format: "der", type: "pkcs8",
+});
+const calibrationManifest = { ...Manifest, Version: "bicameral/0.1-segmented",
+  PeriodMS: Manifest.PeriodMS * 10,
+  EvaluatorKey: createPublicKey(evaluator).export({format:"der",type:"spki"}).subarray(-32).toString("hex"),
+};
+const calibrationMind = mindID(calibrationManifest);
+const emitted = event({ Actor:"bruno", Kind:"decision", Seq:1, Beat:0, To:"anna", Label:"west" }, calibrationMind);
+const dependent = event({ Actor:"anna", Kind:"decision", Seq:1, Beat:1, Cut:[emitted.ID] }, calibrationMind);
+const task = hash(Buffer.from("fixture-task"));
+const attestation = { Action: dependent.ID+":"+task, Label:"east", ConfidenceBP:10000,
+                      MeasuredUnixMS:calibrationManifest.EpochUnixMS + calibrationManifest.PeriodMS };
+attestation.Signature = sign(null, bytes(["sensor-outcome/0.1", attestation.Action, attestation.Label,
+  attestation.ConfidenceBP, attestation.MeasuredUnixMS]), evaluator).toString("hex");
+const outcome = { Decision:dependent.ID, Task:task, Attestation:attestation };
+const calibrated = event({ Actor:"anna", Kind:"decision", Seq:2, Beat:2, Prev:dependent.ID,
+  To:"bruno", Label:"east", Outcome:outcome }, calibrationMind);
+const invalidOutcome = event({ Actor:"anna", Kind:"decision", Seq:2, Beat:2, Prev:dependent.ID,
+  Outcome:{...outcome, Attestation:{...attestation, Label:"west"}} }, calibrationMind);
+const duplicateOutcome = event({ Actor:"anna", Kind:"decision", Seq:3, Beat:3, Prev:calibrated.ID,
+  Outcome:outcome }, calibrationMind);
+write("calibration", {Manifest:calibrationManifest,Events:[calibrated,dependent,emitted]});
+write("calibration-invalid", {Manifest:calibrationManifest,Events:[invalidOutcome,emitted,dependent]});
+write("calibration-duplicate", {Manifest:calibrationManifest,Events:[duplicateOutcome,calibrated,dependent,emitted]});
+
+const wideManifest = { ...Manifest, Version: "bicameral/0.1-segmented", PeriodMS: Manifest.PeriodMS * 10 };
+const wideMind = mindID(wideManifest);
+const wideEvents = [];
+for (let n = 0; n < 65; n++) {
+  wideEvents.push(event({ Actor: "anna", Kind: "signal", Seq: n + 1, Beat: 0,
+    Prev: wideEvents.at(-1)?.ID ?? "", To: "carla", Label: "east" }, wideMind));
+}
+wideEvents.push(event({ Actor: "anna", Kind: "decision", Seq: 66, Beat: 1,
+  Prev: wideEvents.at(-1).ID, To: "bruno", Label: "east" }, wideMind));
+write("wide-proof", { Manifest: wideManifest, Events: wideEvents });
+
+const replacement = createPrivateKey({
+  key: Buffer.from("302e020100300506032b657004220420" + hash(Buffer.from("public-conformance-replacement")), "hex"),
+  format: "der", type: "pkcs8",
+});
+const successorKey = createPublicKey(replacement).export({format:"der",type:"spki"}).subarray(-32).toString("hex");
+const successor = { ...Manifest, EpochUnixMS: Manifest.EpochUnixMS + Manifest.PeriodMS,
+  Members: Manifest.Members.map(member => member.ID === "anna" ? { ...member, Key: successorKey } : member),
+};
+const rotation = {Previous:Manifest,Successor:successor,Actor:"anna"};
+rotation.PreviousSignature = sign(null, bytes(["key-rotation/0.1",Mind,mindID(successor),"anna","previous"]),
+  keys.get("anna")).toString("hex");
+rotation.SuccessorSignature = sign(null, bytes(["key-rotation/0.1",Mind,mindID(successor),"anna","successor"]),
+  replacement).toString("hex");
+write("rotation",rotation);
+write("rotation-invalid",{...rotation,SuccessorSignature:rotation.PreviousSignature});

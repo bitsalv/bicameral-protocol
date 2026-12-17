@@ -1,0 +1,95 @@
+{
+  "Mind": "pulse-5e1d1c82d9a4",
+  "Pulse": {
+    "Component": [
+      "anna",
+      "bruno",
+      "carla"
+    ],
+    "Cycles": 1,
+    "Dissonance": 0.2253509999999999,
+    "Phase": "bicameral",
+    "Reflective": 0,
+    "Step": 54,
+    "Transitions": [
+      {
+        "Dissonance": 0.3,
+        "From": "bicameral",
+        "Reflective": 0,
+        "Step": 19,
+        "To": "dissonance"
+      },
+      {
+        "Dissonance": 0.608,
+        "From": "dissonance",
+        "Reflective": 2,
+        "Step": 24,
+        "To": "reflective"
+      },
+      {
+        "Dissonance": 0.25754399999999994,
+        "From": "reflective",
+        "Reflective": 1,
+        "Step": 53,
+        "To": "recomposition"
+      },
+      {
+        "Dissonance": 0.2253509999999999,
+        "From": "recomposition",
+        "Reflective": 0,
+        "Step": 54,
+        "To": "bicameral"
+      }
+    ]
+  },
+  "Isolated": {
+    "Component": [
+      "diego",
+      "elsa"
+    ],
+    "Cycles": 0,
+    "Dissonance": 0,
+    "Phase": "bicameral",
+    "Reflective": 0,
+    "Step": 54,
+    "Transitions": []
+  },
+  "NewSymbol": "s-26",
+  "Voice": {
+    "Agent": "anna",
+    "Dissonance": 0.2253509999999999,
+    "Phase": "bicameral",
+    "Sensitivity": 0.43714285714285744,
+    "Signals": [
+      {
+        "Score": 0.7865835583044151,
+        "Symbol": {
+          "Founder": "anna",
+          "ID": "s-26",
+          "Label": "east-path",
+          "Metaweight": 0.29999999999999993
+        }
+      },
+      {
+        "Score": 0.20496236688934155,
+        "Symbol": {
+          "Founder": "anna",
+          "ID": "s-1",
+          "Label": "north",
+          "Metaweight": 0.6
+        }
+      },
+      {
+        "Score": 0.008454074806243212,
+        "Symbol": {
+          "Founder": "anna",
+          "ID": "s-3",
+          "Label": "east",
+          "Metaweight": 0.6
+        }
+      }
+    ],
+    "Step": 54,
+    "VoiceWeight": 0.43714285714285744
+  }
+}

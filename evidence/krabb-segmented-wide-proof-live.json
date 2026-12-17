@@ -1,0 +1,12 @@
+{
+  "profile": "segmented",
+  "actor_frame": {
+    "SensitivityBP": 6000,
+    "VoiceWeightBP": 6000,
+    "DissonanceBP": 0,
+    "Reflective": false
+  },
+  "dependencies_replicated": 65,
+  "events": 66,
+  "independently_replicated": true
+}

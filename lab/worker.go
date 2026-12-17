@@ -152,7 +152,7 @@ func experiment(ctx context.Context, c wire.Config, f *os.File, id string) summa
 	}()
 	s := summary{Status: "completed"}
 	j := &journal{f: f}
-	err := j.add("config", map[string]any{"id": id, "config": c, "worker_sha256": hash(guest), "version": "0.12.0"})
+	err := j.add("config", map[string]any{"id": id, "config": c, "worker_sha256": hash(guest), "version": "0.13.0"})
 	if err == nil {
 		err = execute(ctx, c, &s, j)
 	}

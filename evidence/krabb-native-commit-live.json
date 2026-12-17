@@ -1,0 +1,56 @@
+{
+  "tool_dispatch_verified": true,
+  "signed_fixture": {
+    "Manifest": {
+      "Version": "bicameral/0.1-slow",
+      "Seed": 42,
+      "PeriodMS": 45000,
+      "EpochUnixMS": 1797459394057,
+      "Members": [
+        {
+          "ID": "anna",
+          "Key": "57f4defef697ed547e453760bff052d1e30aef6f1b2bd451904255f43b6906a2"
+        },
+        {
+          "ID": "bruno",
+          "Key": "b0061005146a3b1a0ffc0346b99f604d7cc8df63cb2d420788ccde27dccbcfb1"
+        }
+      ],
+      "Edges": [
+        [
+          "anna",
+          "bruno"
+        ]
+      ]
+    },
+    "Event": {
+      "Actor": "anna",
+      "Beat": 0,
+      "Cut": [],
+      "ID": "e9b4e5292688fad0a9d4830bf5a494b5b2fedc1d48743347658984d83aad0908",
+      "Kind": "decision",
+      "Label": "east",
+      "Learned": "",
+      "Meta": {
+        "Inventory": [],
+        "Proposal": ""
+      },
+      "Mind": "d47a178f6d9367d24dfacf0a107ecf132a7666e8aa3fd72b78cc8ee2fae6e1bb",
+      "Prev": "",
+      "Seq": 1,
+      "Signature": "f05d28a2c54371f2262529116c853b023057fa89dba557f7db0f0162482239dddc7af937c3ee7748a91bd80ec68c26210c037cab364afa774f26b4fa32e81406",
+      "To": "bruno"
+    }
+  },
+  "conversation_seconds": 15.793622458000002,
+  "receipt_seconds": 13.250883,
+  "listen_seconds": 6.281108,
+  "peer_commit_round_trip_seconds": 0.020345,
+  "reply_mentions_id": true,
+  "retry_after_peer_restart": true,
+  "changed_choice_rejected": true,
+  "foreign_context_rejected": true,
+  "choice": "A",
+  "signature_verified": true,
+  "signature_mutation_rejected": true
+}

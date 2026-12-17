@@ -1,0 +1,437 @@
+{
+  "arm": "F",
+  "manifest": {
+    "Version": "bicameral/0.1-slow",
+    "Seed": 5,
+    "PeriodMS": 50000,
+    "EpochUnixMS": 1797501984361,
+    "Members": [
+      {
+        "ID": "anna",
+        "Key": "fafaccd6d2c2f484f63ad8e58c3c6c3c06dec3783d9366f0304702882f5a1b5e"
+      },
+      {
+        "ID": "bruno",
+        "Key": "a3cf55d535b65f2faa92767847bf92b6d94ba458c3256157a922e7713a402963"
+      }
+    ],
+    "Edges": [
+      [
+        "anna",
+        "bruno"
+      ]
+    ]
+  },
+  "outage_observed": null,
+  "rows": [
+    {
+      "actor": "anna",
+      "beat": 0,
+      "deadline_ms": 1797502034361,
+      "disposition": "published",
+      "elapsed_seconds": 38.4515,
+      "tool_calls": 2,
+      "receipt_seconds": 34.904476,
+      "event": {
+        "Actor": "anna",
+        "Beat": 0,
+        "Cut": [],
+        "ID": "eb182616a716117683226752fa452b827c09edb99c2646e030d727ef240bc83a",
+        "Kind": "decision",
+        "Label": "east",
+        "Learned": "",
+        "Meta": {
+          "Inventory": [],
+          "Proposal": ""
+        },
+        "Mind": "a1e1af4bf5649df96fc9320eddeba9ebf76de6806ad6b3c3a2f8666154988d29",
+        "Prev": "",
+        "Seq": 1,
+        "Signature": "387ec2b21db529367738b7834e4225a33fcd97ce4885ffeef1484002ffbd5e0f434eb7a22087923568754eda5db0536b022d39e79e47666bdcfe67dc50b10207",
+        "To": "bruno"
+      }
+    },
+    {
+      "actor": "anna",
+      "beat": 1,
+      "deadline_ms": 1797502084361,
+      "disposition": "published",
+      "elapsed_seconds": 43.795998,
+      "tool_calls": 2,
+      "receipt_seconds": 36.173587,
+      "event": {
+        "Actor": "anna",
+        "Beat": 1,
+        "Cut": [
+          "b1b52d4bf4de64f3b5b25b6e41ece71dd3dd20248f442860d8445423f10936ad"
+        ],
+        "ID": "07517eff932b748a6c10b04e8b35e70390d45ca54d5c5bcce8069ba18e13c4c7",
+        "Kind": "decision",
+        "Label": "west",
+        "Learned": "",
+        "Meta": {
+          "Inventory": [
+            "b1b52d4bf4de64f3b5b25b6e41ece71dd3dd20248f442860d8445423f10936ad",
+            "eb182616a716117683226752fa452b827c09edb99c2646e030d727ef240bc83a"
+          ],
+          "Proposal": ""
+        },
+        "Mind": "a1e1af4bf5649df96fc9320eddeba9ebf76de6806ad6b3c3a2f8666154988d29",
+        "Prev": "eb182616a716117683226752fa452b827c09edb99c2646e030d727ef240bc83a",
+        "Seq": 2,
+        "Signature": "155bb2c225373a0bef4d8194059371593595eec73c23bda288ec349f91d3e67735f368c61601acb73e34a997f1680434a5a6060a943020a6c88f923a64809806",
+        "To": "bruno"
+      }
+    },
+    {
+      "actor": "anna",
+      "beat": 2,
+      "deadline_ms": 1797502134361,
+      "disposition": "published",
+      "elapsed_seconds": 42.363099,
+      "tool_calls": 2,
+      "receipt_seconds": 34.433453,
+      "event": {
+        "Actor": "anna",
+        "Beat": 2,
+        "Cut": [
+          "b1b52d4bf4de64f3b5b25b6e41ece71dd3dd20248f442860d8445423f10936ad",
+          "d4b638fdac4a9fec977d532a06238494fc6e5ceea7a34672f2976403980c2709"
+        ],
+        "ID": "2c11894e2a6631b957b4559f2acfabdf429a33dcac997b7951ca1eb23c344831",
+        "Kind": "decision",
+        "Label": "",
+        "Learned": "07517eff932b748a6c10b04e8b35e70390d45ca54d5c5bcce8069ba18e13c4c7",
+        "Meta": {
+          "Inventory": [
+            "07517eff932b748a6c10b04e8b35e70390d45ca54d5c5bcce8069ba18e13c4c7",
+            "b1b52d4bf4de64f3b5b25b6e41ece71dd3dd20248f442860d8445423f10936ad",
+            "d4b638fdac4a9fec977d532a06238494fc6e5ceea7a34672f2976403980c2709",
+            "eb182616a716117683226752fa452b827c09edb99c2646e030d727ef240bc83a"
+          ],
+          "Proposal": ""
+        },
+        "Mind": "a1e1af4bf5649df96fc9320eddeba9ebf76de6806ad6b3c3a2f8666154988d29",
+        "Prev": "07517eff932b748a6c10b04e8b35e70390d45ca54d5c5bcce8069ba18e13c4c7",
+        "Seq": 3,
+        "Signature": "e70f41a0c98e0c7135a977dc20b60e3e6b704b4305fd0fe0a0ba9b14db0098d36a3ece426e45bdbacda90a08e7a779768b22b3ddcbd9860c069e531a26c43301",
+        "To": "bruno"
+      }
+    },
+    {
+      "actor": "anna",
+      "beat": 3,
+      "deadline_ms": 1797502184361,
+      "disposition": "published",
+      "elapsed_seconds": 42.430866,
+      "tool_calls": 2,
+      "receipt_seconds": 40.730393,
+      "event": {
+        "Actor": "anna",
+        "Beat": 3,
+        "Cut": [
+          "0aea3675cdd7538a404367a55f86e3da647fda99b8f695856a5b447a297c7381",
+          "b1b52d4bf4de64f3b5b25b6e41ece71dd3dd20248f442860d8445423f10936ad",
+          "d4b638fdac4a9fec977d532a06238494fc6e5ceea7a34672f2976403980c2709"
+        ],
+        "ID": "1cc621442edb9f4e782397a36dd93814ab47e97af0c4a267c048c2d0e821dae0",
+        "Kind": "decision",
+        "Label": "",
+        "Learned": "07517eff932b748a6c10b04e8b35e70390d45ca54d5c5bcce8069ba18e13c4c7",
+        "Meta": {
+          "Inventory": [
+            "07517eff932b748a6c10b04e8b35e70390d45ca54d5c5bcce8069ba18e13c4c7",
+            "0aea3675cdd7538a404367a55f86e3da647fda99b8f695856a5b447a297c7381",
+            "2c11894e2a6631b957b4559f2acfabdf429a33dcac997b7951ca1eb23c344831",
+            "b1b52d4bf4de64f3b5b25b6e41ece71dd3dd20248f442860d8445423f10936ad",
+            "d4b638fdac4a9fec977d532a06238494fc6e5ceea7a34672f2976403980c2709",
+            "eb182616a716117683226752fa452b827c09edb99c2646e030d727ef240bc83a"
+          ],
+          "Proposal": ""
+        },
+        "Mind": "a1e1af4bf5649df96fc9320eddeba9ebf76de6806ad6b3c3a2f8666154988d29",
+        "Prev": "2c11894e2a6631b957b4559f2acfabdf429a33dcac997b7951ca1eb23c344831",
+        "Seq": 4,
+        "Signature": "e3750fd9caad7e061792e1023ecf3292821f28963fd45039322937a372e10269bc2a2aff83877bd94a232cd40f460a74cbc4e81b64bdd261099bf79b0b272a04",
+        "To": "bruno"
+      }
+    },
+    {
+      "actor": "anna",
+      "beat": 4,
+      "deadline_ms": 1797502234361,
+      "disposition": "published",
+      "elapsed_seconds": 42.685697,
+      "tool_calls": 2,
+      "receipt_seconds": 38.086721,
+      "event": {
+        "Actor": "anna",
+        "Beat": 4,
+        "Cut": [
+          "0aea3675cdd7538a404367a55f86e3da647fda99b8f695856a5b447a297c7381",
+          "b1b52d4bf4de64f3b5b25b6e41ece71dd3dd20248f442860d8445423f10936ad",
+          "d4b638fdac4a9fec977d532a06238494fc6e5ceea7a34672f2976403980c2709"
+        ],
+        "ID": "935a630d715e3d00d323d28ee12a01edc2f5798a77cff33869f03538df97f0e5",
+        "Kind": "decision",
+        "Label": "",
+        "Learned": "b1b52d4bf4de64f3b5b25b6e41ece71dd3dd20248f442860d8445423f10936ad",
+        "Meta": {
+          "Inventory": [
+            "07517eff932b748a6c10b04e8b35e70390d45ca54d5c5bcce8069ba18e13c4c7",
+            "0aea3675cdd7538a404367a55f86e3da647fda99b8f695856a5b447a297c7381",
+            "1cc621442edb9f4e782397a36dd93814ab47e97af0c4a267c048c2d0e821dae0",
+            "2c11894e2a6631b957b4559f2acfabdf429a33dcac997b7951ca1eb23c344831",
+            "b1b52d4bf4de64f3b5b25b6e41ece71dd3dd20248f442860d8445423f10936ad",
+            "d4b638fdac4a9fec977d532a06238494fc6e5ceea7a34672f2976403980c2709",
+            "eb182616a716117683226752fa452b827c09edb99c2646e030d727ef240bc83a"
+          ],
+          "Proposal": ""
+        },
+        "Mind": "a1e1af4bf5649df96fc9320eddeba9ebf76de6806ad6b3c3a2f8666154988d29",
+        "Prev": "1cc621442edb9f4e782397a36dd93814ab47e97af0c4a267c048c2d0e821dae0",
+        "Seq": 5,
+        "Signature": "607fe4883fd55a68b0cae5e8ac2aab063059649b16e421b18d74232abbdf64a9dfe9d57501a10b7393c8db9fcea7739da33df307ad267a45b0ca174bec8c690a",
+        "To": "bruno"
+      }
+    },
+    {
+      "actor": "anna",
+      "beat": 5,
+      "deadline_ms": 1797502284361,
+      "disposition": "published",
+      "elapsed_seconds": 44.975698,
+      "tool_calls": 2,
+      "receipt_seconds": 38.534161,
+      "event": {
+        "Actor": "anna",
+        "Beat": 5,
+        "Cut": [
+          "0aea3675cdd7538a404367a55f86e3da647fda99b8f695856a5b447a297c7381",
+          "5371ac68f11db2f145b25f191019fb7944719ba6f394ef4546798865419912e0",
+          "b1b52d4bf4de64f3b5b25b6e41ece71dd3dd20248f442860d8445423f10936ad",
+          "d4b638fdac4a9fec977d532a06238494fc6e5ceea7a34672f2976403980c2709"
+        ],
+        "ID": "816c5fcd23925f35a736ccdda4f3988ec58c06ff56eff66fd6619e046d813e11",
+        "Kind": "decision",
+        "Label": "",
+        "Learned": "07517eff932b748a6c10b04e8b35e70390d45ca54d5c5bcce8069ba18e13c4c7",
+        "Meta": {
+          "Inventory": [
+            "07517eff932b748a6c10b04e8b35e70390d45ca54d5c5bcce8069ba18e13c4c7",
+            "0aea3675cdd7538a404367a55f86e3da647fda99b8f695856a5b447a297c7381",
+            "1cc621442edb9f4e782397a36dd93814ab47e97af0c4a267c048c2d0e821dae0",
+            "2c11894e2a6631b957b4559f2acfabdf429a33dcac997b7951ca1eb23c344831",
+            "5371ac68f11db2f145b25f191019fb7944719ba6f394ef4546798865419912e0",
+            "935a630d715e3d00d323d28ee12a01edc2f5798a77cff33869f03538df97f0e5",
+            "b1b52d4bf4de64f3b5b25b6e41ece71dd3dd20248f442860d8445423f10936ad",
+            "d4b638fdac4a9fec977d532a06238494fc6e5ceea7a34672f2976403980c2709",
+            "eb182616a716117683226752fa452b827c09edb99c2646e030d727ef240bc83a"
+          ],
+          "Proposal": "07517eff932b748a6c10b04e8b35e70390d45ca54d5c5bcce8069ba18e13c4c7"
+        },
+        "Mind": "a1e1af4bf5649df96fc9320eddeba9ebf76de6806ad6b3c3a2f8666154988d29",
+        "Prev": "935a630d715e3d00d323d28ee12a01edc2f5798a77cff33869f03538df97f0e5",
+        "Seq": 6,
+        "Signature": "49bc69e2838eee2b1bf637469b7a6f114b4b3d5f5c9ae14491959f4269f9501f59cd07035790d26889ebcdd8e48aecdc56412c26511dbada4d3ef841f95e5e06",
+        "To": "bruno"
+      }
+    },
+    {
+      "actor": "bruno",
+      "beat": 0,
+      "deadline_ms": 1797502034361,
+      "disposition": "published",
+      "elapsed_seconds": 36.76669,
+      "tool_calls": 2,
+      "receipt_seconds": 31.116309,
+      "event": {
+        "Actor": "bruno",
+        "Beat": 0,
+        "Cut": [],
+        "ID": "b1b52d4bf4de64f3b5b25b6e41ece71dd3dd20248f442860d8445423f10936ad",
+        "Kind": "decision",
+        "Label": "east",
+        "Learned": "",
+        "Meta": {
+          "Inventory": [],
+          "Proposal": ""
+        },
+        "Mind": "a1e1af4bf5649df96fc9320eddeba9ebf76de6806ad6b3c3a2f8666154988d29",
+        "Prev": "",
+        "Seq": 1,
+        "Signature": "27b7b099f9968374418411712a787eafd78f38ab292431b35d0eb555f2c5e4b5b867e70fe66194130f31f3e00b71e5c1542ad3ca93d77a73beb225bea9e2140d",
+        "To": "anna"
+      }
+    },
+    {
+      "actor": "bruno",
+      "beat": 1,
+      "deadline_ms": 1797502084361,
+      "disposition": "published",
+      "elapsed_seconds": 41.836807,
+      "tool_calls": 2,
+      "receipt_seconds": 32.011662,
+      "event": {
+        "Actor": "bruno",
+        "Beat": 1,
+        "Cut": [
+          "eb182616a716117683226752fa452b827c09edb99c2646e030d727ef240bc83a"
+        ],
+        "ID": "d4b638fdac4a9fec977d532a06238494fc6e5ceea7a34672f2976403980c2709",
+        "Kind": "decision",
+        "Label": "west",
+        "Learned": "",
+        "Meta": {
+          "Inventory": [
+            "b1b52d4bf4de64f3b5b25b6e41ece71dd3dd20248f442860d8445423f10936ad",
+            "eb182616a716117683226752fa452b827c09edb99c2646e030d727ef240bc83a"
+          ],
+          "Proposal": ""
+        },
+        "Mind": "a1e1af4bf5649df96fc9320eddeba9ebf76de6806ad6b3c3a2f8666154988d29",
+        "Prev": "b1b52d4bf4de64f3b5b25b6e41ece71dd3dd20248f442860d8445423f10936ad",
+        "Seq": 2,
+        "Signature": "a53cdfe10770d1166b9e80430b7ba0d3392bf7ffc38c215d889c4aec42694d51821709a8a954926445518881fdf6092a35692d715b8c1386e9a2acc2b51d9008",
+        "To": "anna"
+      }
+    },
+    {
+      "actor": "bruno",
+      "beat": 2,
+      "deadline_ms": 1797502134361,
+      "disposition": "published",
+      "elapsed_seconds": 45.961975,
+      "tool_calls": 2,
+      "receipt_seconds": 39.041438,
+      "event": {
+        "Actor": "bruno",
+        "Beat": 2,
+        "Cut": [
+          "07517eff932b748a6c10b04e8b35e70390d45ca54d5c5bcce8069ba18e13c4c7",
+          "eb182616a716117683226752fa452b827c09edb99c2646e030d727ef240bc83a"
+        ],
+        "ID": "0aea3675cdd7538a404367a55f86e3da647fda99b8f695856a5b447a297c7381",
+        "Kind": "decision",
+        "Label": "",
+        "Learned": "07517eff932b748a6c10b04e8b35e70390d45ca54d5c5bcce8069ba18e13c4c7",
+        "Meta": {
+          "Inventory": [
+            "07517eff932b748a6c10b04e8b35e70390d45ca54d5c5bcce8069ba18e13c4c7",
+            "b1b52d4bf4de64f3b5b25b6e41ece71dd3dd20248f442860d8445423f10936ad",
+            "d4b638fdac4a9fec977d532a06238494fc6e5ceea7a34672f2976403980c2709",
+            "eb182616a716117683226752fa452b827c09edb99c2646e030d727ef240bc83a"
+          ],
+          "Proposal": ""
+        },
+        "Mind": "a1e1af4bf5649df96fc9320eddeba9ebf76de6806ad6b3c3a2f8666154988d29",
+        "Prev": "d4b638fdac4a9fec977d532a06238494fc6e5ceea7a34672f2976403980c2709",
+        "Seq": 3,
+        "Signature": "0120e74b90b81bff43fd95ceec9c8d4e853b0b4acca456d46129eb19431f221b850e823df08fefcb7f95f63dfc60d687152d0a2be76e69621a2d693316fbaa0e",
+        "To": "anna"
+      }
+    },
+    {
+      "actor": "bruno",
+      "beat": 3,
+      "deadline_ms": 1797502184361,
+      "disposition": "missed",
+      "elapsed_seconds": 37.113031,
+      "tool_calls": 1
+    },
+    {
+      "actor": "bruno",
+      "beat": 4,
+      "deadline_ms": 1797502234361,
+      "disposition": "published",
+      "elapsed_seconds": 40.957187,
+      "tool_calls": 2,
+      "receipt_seconds": 31.956796,
+      "event": {
+        "Actor": "bruno",
+        "Beat": 4,
+        "Cut": [
+          "07517eff932b748a6c10b04e8b35e70390d45ca54d5c5bcce8069ba18e13c4c7",
+          "1cc621442edb9f4e782397a36dd93814ab47e97af0c4a267c048c2d0e821dae0",
+          "2c11894e2a6631b957b4559f2acfabdf429a33dcac997b7951ca1eb23c344831",
+          "eb182616a716117683226752fa452b827c09edb99c2646e030d727ef240bc83a"
+        ],
+        "ID": "5371ac68f11db2f145b25f191019fb7944719ba6f394ef4546798865419912e0",
+        "Kind": "decision",
+        "Label": "",
+        "Learned": "07517eff932b748a6c10b04e8b35e70390d45ca54d5c5bcce8069ba18e13c4c7",
+        "Meta": {
+          "Inventory": [
+            "07517eff932b748a6c10b04e8b35e70390d45ca54d5c5bcce8069ba18e13c4c7",
+            "0aea3675cdd7538a404367a55f86e3da647fda99b8f695856a5b447a297c7381",
+            "1cc621442edb9f4e782397a36dd93814ab47e97af0c4a267c048c2d0e821dae0",
+            "2c11894e2a6631b957b4559f2acfabdf429a33dcac997b7951ca1eb23c344831",
+            "b1b52d4bf4de64f3b5b25b6e41ece71dd3dd20248f442860d8445423f10936ad",
+            "d4b638fdac4a9fec977d532a06238494fc6e5ceea7a34672f2976403980c2709",
+            "eb182616a716117683226752fa452b827c09edb99c2646e030d727ef240bc83a"
+          ],
+          "Proposal": "07517eff932b748a6c10b04e8b35e70390d45ca54d5c5bcce8069ba18e13c4c7"
+        },
+        "Mind": "a1e1af4bf5649df96fc9320eddeba9ebf76de6806ad6b3c3a2f8666154988d29",
+        "Prev": "0aea3675cdd7538a404367a55f86e3da647fda99b8f695856a5b447a297c7381",
+        "Seq": 4,
+        "Signature": "eca73351ae47bb254d63628ae05e271714e9b74cf85b736ff0539ed4d181346235bfa635d847704495c4dc7afbfc732886f0e2f33f56e60196cc5c7a24cc0c0f",
+        "To": "anna"
+      }
+    },
+    {
+      "actor": "bruno",
+      "beat": 5,
+      "deadline_ms": 1797502284361,
+      "disposition": "published",
+      "elapsed_seconds": 41.097474,
+      "tool_calls": 2,
+      "receipt_seconds": 33.883617,
+      "event": {
+        "Actor": "bruno",
+        "Beat": 5,
+        "Cut": [
+          "07517eff932b748a6c10b04e8b35e70390d45ca54d5c5bcce8069ba18e13c4c7",
+          "1cc621442edb9f4e782397a36dd93814ab47e97af0c4a267c048c2d0e821dae0",
+          "2c11894e2a6631b957b4559f2acfabdf429a33dcac997b7951ca1eb23c344831",
+          "935a630d715e3d00d323d28ee12a01edc2f5798a77cff33869f03538df97f0e5",
+          "eb182616a716117683226752fa452b827c09edb99c2646e030d727ef240bc83a"
+        ],
+        "ID": "3ecc4c05bbc67d7c7ebe7ee8479443e97d0f365cd838409bf7ca6fb94bab7529",
+        "Kind": "decision",
+        "Label": "",
+        "Learned": "07517eff932b748a6c10b04e8b35e70390d45ca54d5c5bcce8069ba18e13c4c7",
+        "Meta": {
+          "Inventory": [
+            "07517eff932b748a6c10b04e8b35e70390d45ca54d5c5bcce8069ba18e13c4c7",
+            "0aea3675cdd7538a404367a55f86e3da647fda99b8f695856a5b447a297c7381",
+            "1cc621442edb9f4e782397a36dd93814ab47e97af0c4a267c048c2d0e821dae0",
+            "2c11894e2a6631b957b4559f2acfabdf429a33dcac997b7951ca1eb23c344831",
+            "5371ac68f11db2f145b25f191019fb7944719ba6f394ef4546798865419912e0",
+            "935a630d715e3d00d323d28ee12a01edc2f5798a77cff33869f03538df97f0e5",
+            "b1b52d4bf4de64f3b5b25b6e41ece71dd3dd20248f442860d8445423f10936ad",
+            "d4b638fdac4a9fec977d532a06238494fc6e5ceea7a34672f2976403980c2709",
+            "eb182616a716117683226752fa452b827c09edb99c2646e030d727ef240bc83a"
+          ],
+          "Proposal": "07517eff932b748a6c10b04e8b35e70390d45ca54d5c5bcce8069ba18e13c4c7"
+        },
+        "Mind": "a1e1af4bf5649df96fc9320eddeba9ebf76de6806ad6b3c3a2f8666154988d29",
+        "Prev": "5371ac68f11db2f145b25f191019fb7944719ba6f394ef4546798865419912e0",
+        "Seq": 5,
+        "Signature": "0dd043424aefcbf213e1882978abd774da8425f33f67782eaef4825c2d21edc64ed7cbc17211087d22b8d3b62f6593fd6c6fdd2a958e289271860ac5a9ffa405",
+        "To": "anna"
+      }
+    }
+  ],
+  "dependencies": [],
+  "binary_sha256": {
+    "peer": "0838bf374cd7998ffa6c73c286bf1ea67358dfa3f4fd0aadad22dfdd01f9f426",
+    "plugin": "ddb34f0e26ae9fac222b182e49a8d7c240436ed8c963bd4a5ca5fbd83fbefd09"
+  },
+  "shared_public_events": 11,
+  "replay_agrees": true,
+  "signatures_verified": 11,
+  "model_decisions": 11,
+  "scheduled": 12,
+  "healthy_target_met": null
+}

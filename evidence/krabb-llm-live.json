@@ -1,0 +1,17 @@
+{
+  "Provider": "Krabb Ollama",
+  "Model": "gemma4:latest",
+  "NativeToolRPCVerified": true,
+  "MissingContextRejected": true,
+  "Decision": {
+    "Actor": "anna",
+    "Beat": 1,
+    "Observation": "east",
+    "Output": "east",
+    "Reason": "llm-local",
+    "Event": "42bba69f2358dc541ee13bd9b90ca3e7910c98ac734d1f519e2fd24a894fd137"
+  },
+  "SignatureVerified": true,
+  "IndependentVerifier": "node:crypto",
+  "TamperedEventRejected": true
+}

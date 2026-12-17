@@ -1,0 +1,31 @@
+{
+  "LeftOnly": [
+    "0605544b865caf1f2a812d1294df923dba4c3bd6cd15043300e0d915fe608511"
+  ],
+  "RightOnly": [
+    "04340e8668c34a81d5a046df2b8e4cdf70314b8aa5ff48576b12a73bf2bc775a"
+  ],
+  "Shared": [
+    "2d4efb3c69dcc856b581324b98537df359bed9f12fd48b3e48aaa25442bb6b84",
+    "59efb20ef003dce6b81c9c82ffea19fdfbde2b05ed2a866d463d45e65b2bce04",
+    "610fdb36c1ecac5b84f4cc5abe8212d4c3dc263ea98ef74098705427acc23749",
+    "b0e0845d53464c6eba3535b7beb437aa2bdd98b97cae566a4ba66f0720058816"
+  ],
+  "TowardRight": [
+    "2d4efb3c69dcc856b581324b98537df359bed9f12fd48b3e48aaa25442bb6b84",
+    "b0e0845d53464c6eba3535b7beb437aa2bdd98b97cae566a4ba66f0720058816"
+  ],
+  "TowardLeft": [
+    "59efb20ef003dce6b81c9c82ffea19fdfbde2b05ed2a866d463d45e65b2bce04",
+    "610fdb36c1ecac5b84f4cc5abe8212d4c3dc263ea98ef74098705427acc23749"
+  ],
+  "Voice": {
+    "ID": "ec24916af6ee3e82b7ee003b2c922f582b8060a77903306af76d13224b85c488",
+    "Scores": [
+      {
+        "Count": 1,
+        "Symbol": "2d4efb3c69dcc856b581324b98537df359bed9f12fd48b3e48aaa25442bb6b84"
+      }
+    ]
+  }
+}

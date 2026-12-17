@@ -1,0 +1,21 @@
+{
+  "timeout": {
+    "Status": "timeout",
+    "Reason": "wall budget exceeded",
+    "Head": "97fac67340b6ce999ac56e43f0e8214bbabe174c2662485d4271e0ab37af4b2e",
+    "Steps": 2,
+    "Calls": 1,
+    "Tokens": 0,
+    "Reserved": 513
+  },
+  "stop_to_readonly_ms": 53,
+  "stopped": {
+    "Status": "stopped",
+    "Reason": "operator or global stop",
+    "Head": "3ab5e1af75526c94cb00cae9c08715d297b286f8db9d93602d178486ab1fa596",
+    "Steps": 2,
+    "Calls": 1,
+    "Tokens": 0,
+    "Reserved": 513
+  }
+}

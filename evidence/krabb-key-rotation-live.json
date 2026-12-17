@@ -1,0 +1,113 @@
+{
+  "proof": {
+    "Previous": {
+      "Version": "bicameral/0.1",
+      "Seed": 42,
+      "EpochUnixMS": 1797502272469,
+      "PeriodMS": 4500,
+      "Members": [
+        {
+          "ID": "anna",
+          "Key": "43562a0b4b43128596fdcd7fcf35c856f18c621ba13943d32e87e5cee610c67e"
+        },
+        {
+          "ID": "bruno",
+          "Key": "47ae5b5a0819a6ed53556db389f300f99da7db01095be25f0f8c1d1c600aa13f"
+        },
+        {
+          "ID": "carla",
+          "Key": "f671770cf5b8ebc5dbfa40d03ea96572792915970c0fc8a72d547dee5e7fa8be"
+        },
+        {
+          "ID": "dario",
+          "Key": "a31c1f68752a6c78d374acdca07a145e17850376072c63c30717084d185ea13f"
+        }
+      ],
+      "Edges": [
+        [
+          "anna",
+          "bruno"
+        ],
+        [
+          "anna",
+          "carla"
+        ],
+        [
+          "carla",
+          "dario"
+        ]
+      ]
+    },
+    "Successor": {
+      "Version": "bicameral/0.1",
+      "Seed": 42,
+      "EpochUnixMS": 1797502276969,
+      "PeriodMS": 4500,
+      "Members": [
+        {
+          "ID": "anna",
+          "Key": "e788729b2912bb4220e3f8d5b25db97a00f5628b2d9b03f9bd8471a6efebfd75"
+        },
+        {
+          "ID": "bruno",
+          "Key": "47ae5b5a0819a6ed53556db389f300f99da7db01095be25f0f8c1d1c600aa13f"
+        },
+        {
+          "ID": "carla",
+          "Key": "f671770cf5b8ebc5dbfa40d03ea96572792915970c0fc8a72d547dee5e7fa8be"
+        },
+        {
+          "ID": "dario",
+          "Key": "a31c1f68752a6c78d374acdca07a145e17850376072c63c30717084d185ea13f"
+        }
+      ],
+      "Edges": [
+        [
+          "anna",
+          "bruno"
+        ],
+        [
+          "anna",
+          "carla"
+        ],
+        [
+          "carla",
+          "dario"
+        ]
+      ]
+    },
+    "Actor": "anna",
+    "PreviousSignature": "7b3c7b4625b963f587b069386d8f955281bde2069725a41d35324cc4b661015d44f39708c929606518107baff58256540b9d518a18f5a262fbc90d7becbd7e00",
+    "SuccessorSignature": "32049dcb1caefe4881640e51038db9ca5f84ea08aff70f30f60e0d81bbe3303a9a0d5fd51033d6394c625a004fbe00745a8fabedbf024de159c3b04d6e038b09"
+  },
+  "legacy_record": {
+    "Mind": "6c04591bda513ae9dbc9f600b3c7ea04bb57fd77e6be4667635cba834a5ca8dc",
+    "Actor": "anna",
+    "Kind": "decision",
+    "Seq": 1,
+    "Beat": 4,
+    "Prev": "",
+    "To": "bruno",
+    "Label": "east",
+    "Learned": "",
+    "Cut": [],
+    "ID": "044b88758fd83c1ff5c1b0e63bd9f5596b9ee60462ea421461ee2e00d7570472",
+    "Signature": "09cca5978dc34c538549a8e6f5a2849051feba20d272fcf5258c89cbae6d46e5acf8fad1ebfe13665076aa4ed77f289ebfdac045757d2263c08c50fe01b42907"
+  },
+  "successor_record": {
+    "Mind": "03aa29446394e4783c5a31813544b67e1dd7a24f7d3ba254e1aebce34d125746",
+    "Actor": "anna",
+    "Kind": "decision",
+    "Seq": 1,
+    "Beat": 3,
+    "Prev": "",
+    "To": "bruno",
+    "Label": "east",
+    "Learned": "",
+    "Cut": [],
+    "ID": "168225a243fd635c95873a77a015bb8b41a11fb888fe4e923e599e3a11be637f",
+    "Signature": "cb65797f148a9e253ad23343ecfc9c76222cae7528bdb30786f004fb61f92edde5fb87cce76660527aa758e9c2d0f0fd95e4eaa5afbda11af9abca80141dff08"
+  },
+  "wrong_key_rejected": true,
+  "cross_epoch_replay_rejected": true
+}

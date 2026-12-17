@@ -1,0 +1,99 @@
+{
+  "tool_dispatch_verified": true,
+  "signed_fixture": {
+    "Manifest": {
+      "Version": "bicameral/0.1-slow",
+      "Seed": 5,
+      "PeriodMS": 50000,
+      "EpochUnixMS": 1797459777501,
+      "Members": [
+        {
+          "ID": "anna",
+          "Key": "9d82ef47ffea579b3f5026d338126f02d14bc0d11e0a2083817a00cec8d9b490"
+        },
+        {
+          "ID": "bruno",
+          "Key": "c8b92b05cc089a2c686c13212b8e184aaf7bff47010701e3a62022e74aadf927"
+        }
+      ],
+      "Edges": [
+        [
+          "anna",
+          "bruno"
+        ]
+      ]
+    },
+    "Event": {
+      "Actor": "anna",
+      "Beat": 1,
+      "Cut": [
+        "977e37f08e5560264ba852702384eeec3b7b6fd5e025046f36888adcb3edba03"
+      ],
+      "ID": "56b5263932d2fd951ab49cdf03f8a2a33348143beb194db8f08d0b3f563fa649",
+      "Kind": "decision",
+      "Label": "",
+      "Learned": "d30554049e82321abb98bb2cce93f309af6fa7e05bc086dbc8b219f2934c5031",
+      "Meta": {
+        "Inventory": [
+          "977e37f08e5560264ba852702384eeec3b7b6fd5e025046f36888adcb3edba03",
+          "d30554049e82321abb98bb2cce93f309af6fa7e05bc086dbc8b219f2934c5031"
+        ],
+        "Proposal": "d30554049e82321abb98bb2cce93f309af6fa7e05bc086dbc8b219f2934c5031"
+      },
+      "Mind": "26e82907851b88b2094fa62129711f2fda629013def603fe398b841d33053912",
+      "Prev": "d30554049e82321abb98bb2cce93f309af6fa7e05bc086dbc8b219f2934c5031",
+      "Seq": 2,
+      "Signature": "975cfbca74ecb7a8893b7f781a2d96f2275e284df41334c5b48a749b898de38303eb1dd3bab2043bf464a96891353f6cf730debf122fa99c60b0b6efad2b8d09",
+      "To": "bruno"
+    }
+  },
+  "conversation_seconds": 26.335107625,
+  "receipt_seconds": 23.260349,
+  "listen_seconds": 20.100945,
+  "peer_commit_round_trip_seconds": 0.020139,
+  "reply_mentions_id": true,
+  "retry_after_peer_restart": true,
+  "changed_choice_rejected": true,
+  "foreign_context_rejected": true,
+  "choice": "A",
+  "signature_verified": true,
+  "signature_mutation_rejected": true,
+  "private_judgment": "east",
+  "voice_label": "west",
+  "frame": {
+    "DissonanceBP": 3000,
+    "Reflective": false,
+    "SensitivityBP": 6000,
+    "VoiceWeightBP": 6000
+  },
+  "replay_dependencies": [
+    {
+      "Actor": "anna",
+      "Beat": 0,
+      "Cut": [],
+      "ID": "d30554049e82321abb98bb2cce93f309af6fa7e05bc086dbc8b219f2934c5031",
+      "Kind": "signal",
+      "Label": "east",
+      "Learned": "",
+      "Mind": "26e82907851b88b2094fa62129711f2fda629013def603fe398b841d33053912",
+      "Prev": "",
+      "Seq": 1,
+      "Signature": "8a6d74cd4123098b60347e4c6b29ff76822e71b5dfa49b02954530bc02b3b3985c14f75cd728ab26423e39131e8256f08150473520af2e356aa752263d947f0e",
+      "To": "bruno"
+    },
+    {
+      "Actor": "bruno",
+      "Beat": 0,
+      "Cut": [],
+      "ID": "977e37f08e5560264ba852702384eeec3b7b6fd5e025046f36888adcb3edba03",
+      "Kind": "decision",
+      "Label": "west",
+      "Learned": "",
+      "Mind": "26e82907851b88b2094fa62129711f2fda629013def603fe398b841d33053912",
+      "Prev": "",
+      "Seq": 1,
+      "Signature": "2b4f2843b731f67e032e34a8c395ee2bb5437ff1537f09f6d201b4423cc6bb746b40699672dfbd35629b2dbfbb872b3b016beedb820ac827ee7db375226d4803",
+      "To": "anna"
+    }
+  ]
+}

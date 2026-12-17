@@ -1,0 +1,57 @@
+{
+  "Manifest": {
+    "Version": "bicameral/0.1-segmented",
+    "Seed": 42,
+    "EpochUnixMS": 1800000000000,
+    "PeriodMS": 45000,
+    "Members": [
+      {
+        "ID": "anna",
+        "Key": "43562a0b4b43128596fdcd7fcf35c856f18c621ba13943d32e87e5cee610c67e"
+      },
+      {
+        "ID": "bruno",
+        "Key": "47ae5b5a0819a6ed53556db389f300f99da7db01095be25f0f8c1d1c600aa13f"
+      },
+      {
+        "ID": "carla",
+        "Key": "f671770cf5b8ebc5dbfa40d03ea96572792915970c0fc8a72d547dee5e7fa8be"
+      },
+      {
+        "ID": "dario",
+        "Key": "a31c1f68752a6c78d374acdca07a145e17850376072c63c30717084d185ea13f"
+      }
+    ],
+    "Edges": [
+      [
+        "anna",
+        "bruno"
+      ],
+      [
+        "anna",
+        "carla"
+      ],
+      [
+        "carla",
+        "dario"
+      ]
+    ],
+    "VoicePolicy": "origin"
+  },
+  "Events": [
+    {
+      "Mind": "c9ac8dc079ceaf623863b92c139969e753ee7ac366d3cf6e211c07595aca902e",
+      "Actor": "anna",
+      "Kind": "decision",
+      "Seq": 1,
+      "Beat": 0,
+      "Prev": "",
+      "To": "bruno",
+      "Label": "east",
+      "Learned": "",
+      "Cut": [],
+      "ID": "85b7da5ef0f3bee6861211f2e3366bac57bde45b103ecd2969e036718ae10d1e",
+      "Signature": "227c204993e7b84f0f9a183acec365c04e7548f3968633d5322413b71a7b5f0fed522e99df2f486a09944dcf9f1009d9ece0425a953d039659cc5cac58048704"
+    }
+  ]
+}

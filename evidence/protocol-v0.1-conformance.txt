@@ -1,0 +1,6 @@
+Rejected tampered: event 5ec7c0fc50145fec04e026e75744c149b391190389d056b8a553240d3514ca68: invalid ID or signature
+Rejected missing: replay 66e2fb0a6f4cf5439206e6948d1243c67f22de00d377d7f156be161fe43c8a8e: missing dependency 5ec7c0fc50145fec04e026e75744c149b391190389d056b8a553240d3514ca68
+Rejected conflict: event 05973d23d12b2ff6ed1391b5d3a975c68b9566b8ed93e444cda1ff06baebf3ac: conflicting decisions in anna:1
+Rejected private-cut: replay a4157348829cc39edc8e30d768de86aae580a9dd8482cf019d48e8903648c070: ineligible voice event
+Rejected future-cut: replay c5dcab028fdd86dd762250362e2d319de9beb1125c497e78b3d245b0a2b66170: ineligible voice event
+Replicas match; previous voice is unchanged; future voice sees two symbols.

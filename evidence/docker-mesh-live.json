@@ -1,0 +1,25 @@
+{
+  "Image": "bicameral-peer:local",
+  "ContainerNetwork": "bicameral-52f243b0_mesh",
+  "NetworkDisconnection": true,
+  "SignedWhileDisconnected": [
+    "e26c09741fcd5ed33d608b1cec2261d055f2b54db80477b53f6f3b620084cbf9",
+    "e4142613439447738c8749703a0c554563398e3dc3aadd61f275213053260bee"
+  ],
+  "ReconciledAfterReconnect": true,
+  "UncredentialedProbeRejected": true,
+  "UncredentialedProbe": "Connecting to left:8443 (192.168.48.2:8443)\nwget: error getting response: Resource temporarily unavailable",
+  "TLSRejection": "left-1  | 2026/12/14 09:50:44 http: TLS handshake error from 192.168.48.4:39322: tls: client didn't provide a certificate",
+  "StateAfterRestart": true,
+  "LeftOnly": "7de7e372794ea5b3a8ab788c9bfa68eb60edb081c47154b928b40de9adc74152",
+  "RightOnly": "8ec2e17005f7f54e2d5989af329f0c5b45c509836dc328123533542519a8c26c",
+  "SharedVoice": {
+    "ID": "eab3e271b31ccd243f07fc0f22a775013f5e36c8c79d0fa17d875a0173eac955",
+    "Scores": [
+      {
+        "Symbol": "a3d01f83bb83ac597ba58aecdbdb28280174b73517c446eb9ec9d73b8aa997db",
+        "Count": 1
+      }
+    ]
+  }
+}

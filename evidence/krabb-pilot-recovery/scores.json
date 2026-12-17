@@ -1,0 +1,126 @@
+[
+  {
+    "arm": "B",
+    "return_code": 0,
+    "balanced_accuracy": 0.5,
+    "scheduled_accuracy": 0.5,
+    "accuracy_given_publication": 0.5,
+    "publication_coverage": 1.0,
+    "dispositions": {
+      "published": 12
+    },
+    "wrong_consensus_beats": 3,
+    "longest_wrong_consensus": 3,
+    "label_entropy_bits": -0.0,
+    "symbol_origin_entropy_bits": null,
+    "distinct_symbol_origins": 0,
+    "per_beat": [
+      {
+        "beat": 0,
+        "correct": 2,
+        "wrong_consensus": false
+      },
+      {
+        "beat": 1,
+        "correct": 2,
+        "wrong_consensus": false
+      },
+      {
+        "beat": 2,
+        "correct": 2,
+        "wrong_consensus": false
+      },
+      {
+        "beat": 3,
+        "correct": 0,
+        "wrong_consensus": true
+      },
+      {
+        "beat": 4,
+        "correct": 0,
+        "wrong_consensus": true
+      },
+      {
+        "beat": 5,
+        "correct": 0,
+        "wrong_consensus": true
+      }
+    ],
+    "recoveries": [
+      {
+        "reversal": 3,
+        "recovery_beats": null,
+        "recovery_horizon": 3,
+        "recovery_observed": false,
+        "first_correct_after_reversal": null
+      }
+    ],
+    "reversal": 3,
+    "recovery_beats": null,
+    "recovery_horizon": 3,
+    "recovery_observed": false,
+    "first_correct_after_reversal": null
+  },
+  {
+    "arm": "F",
+    "return_code": 0,
+    "balanced_accuracy": 0.8333333333333334,
+    "scheduled_accuracy": 0.8333333333333334,
+    "accuracy_given_publication": 0.8333333333333334,
+    "publication_coverage": 1.0,
+    "dispositions": {
+      "published": 12
+    },
+    "wrong_consensus_beats": 0,
+    "longest_wrong_consensus": 0,
+    "label_entropy_bits": 1.0,
+    "symbol_origin_entropy_bits": 1.3250112108241772,
+    "distinct_symbol_origins": 3,
+    "per_beat": [
+      {
+        "beat": 0,
+        "correct": 2,
+        "wrong_consensus": false
+      },
+      {
+        "beat": 1,
+        "correct": 1,
+        "wrong_consensus": false
+      },
+      {
+        "beat": 2,
+        "correct": 2,
+        "wrong_consensus": false
+      },
+      {
+        "beat": 3,
+        "correct": 2,
+        "wrong_consensus": false
+      },
+      {
+        "beat": 4,
+        "correct": 1,
+        "wrong_consensus": false
+      },
+      {
+        "beat": 5,
+        "correct": 2,
+        "wrong_consensus": false
+      }
+    ],
+    "recoveries": [
+      {
+        "reversal": 3,
+        "recovery_beats": null,
+        "recovery_horizon": 3,
+        "recovery_observed": false,
+        "first_correct_after_reversal": 1
+      }
+    ],
+    "reversal": 3,
+    "recovery_beats": null,
+    "recovery_horizon": 3,
+    "recovery_observed": false,
+    "first_correct_after_reversal": 1
+  }
+]

@@ -1,0 +1,35 @@
+{
+  "arm": "A",
+  "manifest": {
+    "PeriodMS": 50000,
+    "EpochUnixMS": 1797495512254,
+    "Members": [
+      {
+        "ID": "anna"
+      },
+      {
+        "ID": "bruno"
+      }
+    ]
+  },
+  "rows": [
+    {
+      "actor": "anna",
+      "beat": 0,
+      "deadline_ms": 1797495562254,
+      "disposition": "published",
+      "elapsed_seconds": 25.468054042,
+      "receipt_seconds": 12.629197,
+      "answer": "east"
+    },
+    {
+      "actor": "bruno",
+      "beat": 0,
+      "deadline_ms": 1797495562254,
+      "disposition": "published",
+      "elapsed_seconds": 27.471514041000002,
+      "receipt_seconds": 14.662162,
+      "answer": "west"
+    }
+  ]
+}

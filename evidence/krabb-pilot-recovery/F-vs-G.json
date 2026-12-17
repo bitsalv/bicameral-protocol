@@ -1,0 +1,31 @@
+{
+  "treatment": "F",
+  "control": "G",
+  "metrics": {
+    "accuracy": {
+      "seeds": 1,
+      "effect": 0.25,
+      "interval": null
+    },
+    "coverage": {
+      "seeds": 1,
+      "effect": 0.0,
+      "interval": null
+    },
+    "wrong_consensus": {
+      "seeds": 1,
+      "effect": -2,
+      "interval": null
+    }
+  },
+  "per_seed": [
+    {
+      "seed": 20261217,
+      "repeats": 1,
+      "accuracy": 0.25,
+      "coverage": 0.0,
+      "wrong_consensus": -2
+    }
+  ],
+  "bootstrap_seed": 2026
+}

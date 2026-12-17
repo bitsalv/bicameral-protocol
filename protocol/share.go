@@ -13,7 +13,7 @@ type Share struct {
 // share selects roots relevant to the receiving agents and sends their causal
 // prerequisites first. The receivers' ID list is a transmission hint only.
 func groupEvents(b Bundle, actors, have []string) ([]Event, []int, error) {
-	if len(actors) < 1 || len(actors) > len(b.Manifest.Members) || len(have) > maxEvents {
+	if len(actors) < 1 || len(actors) > len(b.Manifest.Members) || len(have) > eventLimit(b.Manifest) {
 		return nil, nil, fmt.Errorf("invalid agent selection or inventory size")
 	}
 	members := map[string]bool{}
@@ -59,6 +59,9 @@ func groupEvents(b Bundle, actors, have []string) ([]Event, []int, error) {
 		e := index[id]
 		include(e.Prev)
 		include(e.Learned)
+		if e.Outcome != nil {
+			include(e.Outcome.Decision)
+		}
 		if e.Meta != nil {
 			for _, dep := range e.Meta.Inventory {
 				include(dep)
@@ -116,6 +119,18 @@ func share(b Bundle, actors, have []string) (Share, error) {
 // missing at the collaborator. Network batches can then reject unrelated
 // payloads without staging unverified or apparently unrelated events.
 func shareAtomic(b Bundle, actors, have []string) (Share, error) {
+	return shareAtomicBudget(b, actors, have, false)
+}
+
+// WideProofResponseBytes bounds the authenticated opt-in response.
+const WideProofResponseBytes = segmentedBytes + 64<<10
+
+func shareAtomicBudget(b Bundle, actors, have []string, wide bool) (Share, error) {
+	maxCount, maxBytes := 64, 64<<10
+	if wide && b.Manifest.Version == SegmentedVersion {
+		maxCount, maxBytes = segmentedEvents, segmentedBytes
+	}
+
 	result := Share{Events: []Event{}}
 	ordered, ends, err := groupEvents(b, actors, have)
 	if err != nil {
@@ -128,7 +143,7 @@ func shareAtomic(b Bundle, actors, have []string) (Share, error) {
 			return result, err
 		}
 		bytes += len(raw) + 1
-		if i >= 64 || bytes > 64<<10 {
+		if i >= maxCount || bytes > maxBytes {
 			break
 		}
 		if i+1 == ends[end] {

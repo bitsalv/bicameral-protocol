@@ -1,12 +1,15 @@
 package main
 
 import (
+	"bicameral-protocol/agents"
 	"bicameral-protocol/local"
 	"bufio"
 	"encoding/json"
 	"fmt"
 	"io"
 	"os"
+	"strings"
+	"time"
 )
 
 type M = map[string]any
@@ -23,12 +26,23 @@ func run(args []string) (any, error) {
 	}
 	return local.Call(args)
 }
+
+type hostContext struct {
+	Session string
+	Turn    string
+}
+
 func serve(in io.Reader, out io.Writer) error {
+	return serveWithTrace(in, out, nil)
+}
+
+func serveWithTrace(in io.Reader, out io.Writer, trace *json.Encoder) error {
 	sc := bufio.NewScanner(in)
 	sc.Buffer(make([]byte, 4096), 1<<20)
 	enc := json.NewEncoder(out)
 	ready := false
 	for sc.Scan() {
+		received := time.Now().UnixNano()
 		var q struct {
 			JSONRPC, Method string
 			ID              json.RawMessage
@@ -45,10 +59,69 @@ func serve(in io.Reader, out io.Writer) error {
 			switch q.Method {
 			case "hello":
 				ready = true
-				result = M{"id": "bicameral", "version": "0.12.0", "protocol": M{"major": 0, "minor": 3}, "capabilities": []string{}, "commands": []M{{"name": "bicameral", "description": "Operate a bicameral swarm and run experiments.", "interactive": false}}}
+				result = M{"id": "bicameral", "version": "0.14.0", "protocol": M{"major": 0, "minor": 3}, "capabilities": []string{"tool"}, "commands": []M{{"name": "bicameral", "description": "Operate a bicameral swarm and run experiments.", "interactive": false}}}
 			case "ping", "shutdown":
 				result = M{"ok": true}
 				stop = q.Method == "shutdown"
+			case "tools/list":
+				if !ready {
+					code, msg = -32600, "missing hello"
+					break
+				}
+				result = M{"tools": nativeTools()}
+			case "benchmark_reveal":
+				var err error
+				if !ready || os.Getenv("BICAMERAL_BENCHMARK_CAPTURE") != "1" || trace == nil {
+					code, msg = -32600, "benchmark context unavailable"
+					break
+				}
+				result, err = benchmarkReveal(q.Params, trace, received)
+				if err != nil {
+					code, msg = -32602, err.Error()
+				}
+			case "benchmark_report":
+				var err error
+				if !ready || os.Getenv("BICAMERAL_BENCHMARK_CAPTURE") != "1" || trace == nil {
+					code, msg = -32600, "benchmark capture unavailable"
+					break
+				}
+				result, err = benchmarkCapture(q.Params, trace, received)
+				if err != nil {
+					code, msg = -32602, err.Error()
+				}
+			case "bicameral_observe", "bicameral_judge", "bicameral_deliberate", "bicameral_signal", "bicameral_verify", "bicameral_listen", "bicameral_decide":
+				var err error
+				if !ready {
+					code, msg = -32600, "missing hello"
+					break
+				}
+				result, err = nativeCall(q.Method, q.Params)
+				if trace != nil {
+					if traceErr := trace.Encode(M{"method": q.Method, "accepted": err == nil, "received_unix_ns": received,
+						"result_ready_unix_ns": time.Now().UnixNano()}); traceErr != nil {
+						return fmt.Errorf("record diagnostic tool trace: %w", traceErr)
+					}
+				}
+				if err != nil {
+					code, msg = -32602, err.Error()
+				}
+			case "bicameral_rules":
+				var p struct {
+					Host hostContext
+				}
+				if !ready || json.Unmarshal(q.Params, &p) != nil || p.Host.Session == "" || p.Host.Turn == "" {
+					code, msg = -32602, "missing trusted Krabb context"
+					break
+				}
+				result = M{"text": strings.Join(agents.Rules(), " ")}
+				if trace != nil {
+					if err := trace.Encode(M{
+						"session": p.Host.Session, "turn": p.Host.Turn,
+						"received_unix_ns": received, "result_ready_unix_ns": time.Now().UnixNano(),
+					}); err != nil {
+						return fmt.Errorf("record diagnostic tool trace: %w", err)
+					}
+				}
 			case "command":
 				var p struct {
 					Name string
@@ -88,10 +161,24 @@ func serve(in io.Reader, out io.Writer) error {
 	}
 	return sc.Err()
 }
+
+// The isolated diagnostic launcher supplies an append-only file descriptor.
+func serveFromStdio() error {
+	if os.Getenv("BICAMERAL_TRACE_FD3") != "1" {
+		return serve(os.Stdin, os.Stdout)
+	}
+	file := os.NewFile(3, "diagnostic trace")
+	if file == nil {
+		return fmt.Errorf("missing diagnostic trace descriptor")
+	}
+	defer file.Close()
+	return serveWithTrace(os.Stdin, os.Stdout, json.NewEncoder(file))
+}
+
 func main() {
 	var err error
 	if len(os.Args) == 1 {
-		err = serve(os.Stdin, os.Stdout)
+		err = serveFromStdio()
 	} else {
 		var result any
 		result, err = run(os.Args[1:])

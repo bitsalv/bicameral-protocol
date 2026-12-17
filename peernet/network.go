@@ -28,12 +28,16 @@ type Config struct {
 	Listen, Mesh, Cert, Key string
 	LocalActors             []string
 	Peers                   []Remote
+	WideProofs              bool `json:",omitempty"`
 }
 type access interface {
 	Dispatch(args []string) (any, error)
 	ApplyShared(mesh string, batch []protocol.Event, actors []string) (int, error)
 }
-type sharingRequest struct{ Have []string }
+type sharingRequest struct {
+	Have       []string
+	WideProofs bool `json:",omitempty"`
+}
 
 func Load(path string) (Config, error) {
 	var c Config
@@ -155,13 +159,17 @@ func Run(ctx context.Context, c Config, store access) error {
 				return
 			}
 			var req sharingRequest
-			if err = readJSON(r.Body, 320<<10, &req); err != nil {
+			if err = readJSON(r.Body, 640<<10, &req); err != nil {
 				http.Error(w, "invalid inventory", http.StatusBadRequest)
 				return
 			}
 			actors, _ := json.Marshal(peer.Actors)
 			have, _ := json.Marshal(req.Have)
-			value, err := store.Dispatch([]string{"share-atomic", c.Mesh, string(actors), string(have)})
+			args := []string{"share-atomic", c.Mesh, string(actors), string(have)}
+			if c.WideProofs && req.WideProofs {
+				args = append(args, "wide")
+			}
+			value, err := store.Dispatch(args)
 			if err != nil {
 				http.Error(w, "share unavailable", http.StatusConflict)
 				return
@@ -219,7 +227,7 @@ func pullOnce(ctx context.Context, c Config, p Remote, client *http.Client, stor
 	if err != nil {
 		return 0, err
 	}
-	raw, err := json.Marshal(sharingRequest{Have: v.([]string)})
+	raw, err := json.Marshal(sharingRequest{Have: v.([]string), WideProofs: c.WideProofs})
 	if err != nil {
 		return 0, err
 	}
@@ -237,7 +245,11 @@ func pullOnce(ctx context.Context, c Config, p Remote, client *http.Client, stor
 		return 0, fmt.Errorf("share HTTP %d", r.StatusCode)
 	}
 	var batch protocol.Share
-	if err = readJSON(r.Body, 128<<10, &batch); err != nil {
+	limit := int64(128 << 10)
+	if c.WideProofs {
+		limit = protocol.WideProofResponseBytes
+	}
+	if err = readJSON(r.Body, limit, &batch); err != nil {
 		return 0, err
 	}
 	if len(batch.Events) == 0 {

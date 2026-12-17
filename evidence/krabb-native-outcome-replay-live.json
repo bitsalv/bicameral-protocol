@@ -1,0 +1,178 @@
+{
+  "tool_dispatch_verified": true,
+  "signed_fixture": {
+    "Manifest": {
+      "Version": "bicameral/0.1-segmented",
+      "Seed": 5,
+      "PeriodMS": 50000,
+      "EpochUnixMS": 1797462611512,
+      "Members": [
+        {
+          "ID": "anna",
+          "Key": "8261ac01997133bf07896c27537f32fbf2bd4e79b5d957529b91600a4616b5f1"
+        },
+        {
+          "ID": "bruno",
+          "Key": "a11cc3c72e235f6324fdc1a24c96a59934a0af41b69a22804aed83efec82ee21"
+        }
+      ],
+      "Edges": [
+        [
+          "anna",
+          "bruno"
+        ]
+      ],
+      "EvaluatorKey": "4862e6c5d27ea9efc07bdf8df4a58d44d3b9cf997d5521481a531184b7a521aa"
+    },
+    "Event": {
+      "Actor": "anna",
+      "Beat": 1,
+      "Cut": [
+        "c00a454c151fd6856c26db8888bddf153a8a0e21e51b9890dc72fdd8de7fee0c"
+      ],
+      "ID": "14122defe3377dfc6abd50dd6607adfc1647558d17e860a32915cb22e6dd078d",
+      "Kind": "decision",
+      "Label": "",
+      "Learned": "66a45cb6c7fc8908559fb3f7cdf4581b6d970d24d901ea2bd8b759a7c6305eeb",
+      "Meta": {
+        "Inventory": [
+          "66a45cb6c7fc8908559fb3f7cdf4581b6d970d24d901ea2bd8b759a7c6305eeb",
+          "c00a454c151fd6856c26db8888bddf153a8a0e21e51b9890dc72fdd8de7fee0c"
+        ],
+        "Proposal": "66a45cb6c7fc8908559fb3f7cdf4581b6d970d24d901ea2bd8b759a7c6305eeb"
+      },
+      "Mind": "27adbaa2aae0ca5bf1cfdbf5dbd1c006a8baf1272836a51f6ff0e21fabae67e7",
+      "Prev": "66a45cb6c7fc8908559fb3f7cdf4581b6d970d24d901ea2bd8b759a7c6305eeb",
+      "Seq": 2,
+      "Signature": "d6bbde009e924dec12028692e6ad7936ad6d47aaeee5a3ed5b2179a8a2232620e17124ced6d6f7f54f44e5c691938026ecdecf46b38fe65134ea91658525410a",
+      "To": "bruno"
+    }
+  },
+  "conversation_seconds": 47.063670458000004,
+  "receipt_seconds": 42.852952,
+  "listen_seconds": 29.831808,
+  "peer_commit_round_trip_seconds": 0.023359,
+  "reply_mentions_id": true,
+  "retry_after_peer_restart": true,
+  "changed_choice_rejected": true,
+  "foreign_context_rejected": true,
+  "choice": "A",
+  "signature_verified": true,
+  "signature_mutation_rejected": true,
+  "private_judgment": "east",
+  "voice_label": "west",
+  "frame": {
+    "DissonanceBP": 3000,
+    "Reflective": false,
+    "SensitivityBP": 6000,
+    "VoiceWeightBP": 6000
+  },
+  "replay_dependencies": [
+    {
+      "Actor": "anna",
+      "Beat": 0,
+      "Cut": [],
+      "ID": "66a45cb6c7fc8908559fb3f7cdf4581b6d970d24d901ea2bd8b759a7c6305eeb",
+      "Kind": "signal",
+      "Label": "east",
+      "Learned": "",
+      "Mind": "27adbaa2aae0ca5bf1cfdbf5dbd1c006a8baf1272836a51f6ff0e21fabae67e7",
+      "Prev": "",
+      "Seq": 1,
+      "Signature": "e04046f56cea1d715dc12e9cbf287b84282791f1700e50008f1468e75cde3041852506d0bcc99fb88233cb973e20a3fc3e1f959f80d07da03e7bd1f2cb8e8b0c",
+      "To": "bruno"
+    },
+    {
+      "Actor": "bruno",
+      "Beat": 0,
+      "Cut": [],
+      "ID": "c00a454c151fd6856c26db8888bddf153a8a0e21e51b9890dc72fdd8de7fee0c",
+      "Kind": "decision",
+      "Label": "west",
+      "Learned": "",
+      "Mind": "27adbaa2aae0ca5bf1cfdbf5dbd1c006a8baf1272836a51f6ff0e21fabae67e7",
+      "Prev": "",
+      "Seq": 1,
+      "Signature": "fcc462e07f87d4f75c01443f77739014943753ecef61092e1fa6bed627a16e75120a14956eace81619c291846f1bef660830f61cbe2ff2db8b0fc96333f7e701",
+      "To": "anna"
+    }
+  ],
+  "post_decision_signal": null,
+  "verification_receipt": {
+    "task": {
+      "CostLimit": 1,
+      "Evidence": [
+        "c00a454c151fd6856c26db8888bddf153a8a0e21e51b9890dc72fdd8de7fee0c"
+      ],
+      "Expected": "fresh-local-observation",
+      "ExpiresUnixMS": 1797462771512,
+      "ID": "1b21bd5b42eba820fb19b824e16087338a131ae8ec15154b8099b9640c3a2b7c",
+      "Mission": "sensor-audit",
+      "Question": "Check whether a fresh local observation supports the private judgment or the neighborhood voice.",
+      "Version": "sensor-verification/0.1",
+      "Voice": "271e4430201e1f1f81ed4e434d7bad6a11acc63bb0440b2c44c8a9f722c67b4d"
+    },
+    "outcome": {
+      "Action": "14122defe3377dfc6abd50dd6607adfc1647558d17e860a32915cb22e6dd078d:1b21bd5b42eba820fb19b824e16087338a131ae8ec15154b8099b9640c3a2b7c",
+      "Attestation": {
+        "Action": "14122defe3377dfc6abd50dd6607adfc1647558d17e860a32915cb22e6dd078d:1b21bd5b42eba820fb19b824e16087338a131ae8ec15154b8099b9640c3a2b7c",
+        "ConfidenceBP": 9900,
+        "Label": "west",
+        "MeasuredUnixMS": 1797462710907,
+        "Signature": "5ae16600c22fd442e92ef05bee3bd9c306ca30860c22f710aeff79b72cf4c605763122d7e402465fbe043de456fe1e24bd8079ec7db97533cd06df62a0c1e509"
+      },
+      "Observation": {
+        "ConfidenceBP": 9900,
+        "Label": "west"
+      },
+      "RecordedUnixMS": 1797462711589
+    },
+    "evaluator_key": "4862e6c5d27ea9efc07bdf8df4a58d44d3b9cf997d5521481a531184b7a521aa"
+  },
+  "replicated_outcome": {
+    "event": {
+      "Actor": "anna",
+      "Beat": 2,
+      "Cut": [
+        "c00a454c151fd6856c26db8888bddf153a8a0e21e51b9890dc72fdd8de7fee0c"
+      ],
+      "ID": "5ea99e3061ef42c7231c539e226a8065a98a1499a9f2f0c26c5621e9b4debf51",
+      "Kind": "decision",
+      "Label": "",
+      "Learned": "c00a454c151fd6856c26db8888bddf153a8a0e21e51b9890dc72fdd8de7fee0c",
+      "Meta": {
+        "Inventory": [
+          "14122defe3377dfc6abd50dd6607adfc1647558d17e860a32915cb22e6dd078d",
+          "66a45cb6c7fc8908559fb3f7cdf4581b6d970d24d901ea2bd8b759a7c6305eeb",
+          "c00a454c151fd6856c26db8888bddf153a8a0e21e51b9890dc72fdd8de7fee0c"
+        ],
+        "Proposal": "c00a454c151fd6856c26db8888bddf153a8a0e21e51b9890dc72fdd8de7fee0c"
+      },
+      "Mind": "27adbaa2aae0ca5bf1cfdbf5dbd1c006a8baf1272836a51f6ff0e21fabae67e7",
+      "Outcome": {
+        "Attestation": {
+          "Action": "14122defe3377dfc6abd50dd6607adfc1647558d17e860a32915cb22e6dd078d:1b21bd5b42eba820fb19b824e16087338a131ae8ec15154b8099b9640c3a2b7c",
+          "ConfidenceBP": 9900,
+          "Label": "west",
+          "MeasuredUnixMS": 1797462710907,
+          "Signature": "5ae16600c22fd442e92ef05bee3bd9c306ca30860c22f710aeff79b72cf4c605763122d7e402465fbe043de456fe1e24bd8079ec7db97533cd06df62a0c1e509"
+        },
+        "Decision": "14122defe3377dfc6abd50dd6607adfc1647558d17e860a32915cb22e6dd078d",
+        "Task": "1b21bd5b42eba820fb19b824e16087338a131ae8ec15154b8099b9640c3a2b7c"
+      },
+      "Prev": "14122defe3377dfc6abd50dd6607adfc1647558d17e860a32915cb22e6dd078d",
+      "Seq": 3,
+      "Signature": "ebeced55e3e8ab4bae248e5c27c56b66578dff535feefbb16a3fcb7bc980aa6ee5c6183c65845823be9c00525177e6157a8f06800caa6d3441d47cbae4f01507",
+      "To": "bruno"
+    },
+    "frame": {
+      "DissonanceBP": 2100,
+      "HasVerifiedReliability": true,
+      "LastOutcomeBeat": 2,
+      "Reflective": false,
+      "SensitivityBP": 6000,
+      "VerifiedReliabilityBP": 6237,
+      "VoiceWeightBP": 6000
+    }
+  }
+}

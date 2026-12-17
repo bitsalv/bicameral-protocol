@@ -17,6 +17,9 @@ type MetaIntent struct {
 type AgentFrame struct {
 	SensitivityBP, VoiceWeightBP, DissonanceBP int
 	Reflective                                 bool
+	VerifiedReliabilityBP                      int   `json:",omitempty"`
+	HasVerifiedReliability                     bool  `json:",omitempty"`
+	LastOutcomeBeat                            int64 `json:",omitempty"`
 }
 
 func (l *ledger) ownsSymbol(e Event, id string) (string, error) {
@@ -37,7 +40,7 @@ func (l *ledger) frame(e Event) (AgentFrame, error) {
 		f = parent
 	}
 	if e.Meta == nil {
-		return f, nil
+		return l.applyOutcome(e, f)
 	}
 	if len(e.Meta.Inventory) > 0 {
 		total := 0
@@ -62,7 +65,8 @@ func (l *ledger) frame(e Event) (AgentFrame, error) {
 			return f, fmt.Errorf("proposal requires a nonempty voice")
 		}
 		f.DissonanceBP = f.DissonanceBP * 7 / 10
-		if voice.Scores[0].Symbol != proposal {
+		leader := voice.Scores[0].Symbol
+		if leader != proposal && (l.voicePolicy != "origin" || l.result.Symbols[leader] != l.result.Symbols[proposal]) {
 			f.DissonanceBP += 3000
 		}
 		if f.DissonanceBP >= 6000 {
@@ -76,7 +80,7 @@ func (l *ledger) frame(e Event) (AgentFrame, error) {
 	if f.Reflective {
 		f.VoiceWeightBP /= 2
 	}
-	return f, nil
+	return l.applyOutcome(e, f)
 }
 
 func validMeta(e Event) bool {
