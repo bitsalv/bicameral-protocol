@@ -1,0 +1,14 @@
+{
+  "revision": "5b582164fb542845f10ce8fc462e4f795aed4642",
+  "source_files": 101,
+  "archive_sha256": "db1e11afc71448bd0d55a1dee5346dd0a6670e2aaff564f436151194c457f3f7",
+  "toolchain": {
+    "go": "go version go1.27.4 darwin/arm64",
+    "node": "v26.5.0",
+    "python": "Python 3.9.6"
+  },
+  "binary_rebuild_matches": {
+    "bin/bicameral-peer": true,
+    "plugin/bin/krabb-plugin-bicameral": true
+  }
+}

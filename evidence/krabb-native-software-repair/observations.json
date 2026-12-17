@@ -1,0 +1,142 @@
+{
+  "anna": [
+    {
+      "Label": "repair",
+      "ConfidenceBP": 7500,
+      "Alternatives": [
+        "normalize-first",
+        "dedupe-first"
+      ],
+      "Repair": {
+        "issue": "canonical-tags",
+        "requirement": "Trim surrounding whitespace before deduplication. Retain the first unique nonempty tag.",
+        "examples": [
+          [
+            "A",
+            "B",
+            ""
+          ]
+        ],
+        "candidates": {
+          "normalize-first": "def repair(tags):\n    return list(dict.fromkeys(t.strip() for t in tags if t.strip()))\n",
+          "dedupe-first": "def repair(tags):\n    return [t.strip() for t in dict.fromkeys(tags) if t.strip()]\n"
+        }
+      }
+    },
+    {
+      "Label": "repair",
+      "ConfidenceBP": 7500,
+      "Alternatives": [
+        "exclusive-end",
+        "inclusive-end"
+      ],
+      "Repair": {
+        "issue": "exclusive-booking",
+        "requirement": "The last minute is exclusive. A booking starts at its first minute and becomes inactive at its end.",
+        "examples": [
+          [
+            60,
+            120,
+            90
+          ]
+        ],
+        "candidates": {
+          "exclusive-end": "def repair(interval):\n    start, end, minute = interval\n    return start <= minute < end\n",
+          "inclusive-end": "def repair(interval):\n    start, end, minute = interval\n    return start <= minute <= end\n"
+        }
+      }
+    },
+    {
+      "Label": "repair",
+      "ConfidenceBP": 7500,
+      "Alternatives": [
+        "item-first",
+        "subtotal-first"
+      ],
+      "Repair": {
+        "issue": "subtotal-discount",
+        "requirement": "Use integer cents. Apply the 10% discount to the invoice subtotal and round the discount down once.",
+        "examples": [
+          [
+            100,
+            200
+          ]
+        ],
+        "candidates": {
+          "item-first": "def repair(items):\n    return sum(cents - cents // 10 for cents in items)\n",
+          "subtotal-first": "def repair(items):\n    total = sum(items)\n    return total - total // 10\n"
+        }
+      }
+    }
+  ],
+  "bruno": [
+    {
+      "Label": "repair",
+      "ConfidenceBP": 7500,
+      "Alternatives": [
+        "dedupe-first",
+        "normalize-first"
+      ],
+      "Repair": {
+        "issue": "canonical-tags",
+        "requirement": "Trim surrounding whitespace before deduplication. Retain the first unique nonempty tag.",
+        "examples": [
+          [
+            "A",
+            "B",
+            ""
+          ]
+        ],
+        "candidates": {
+          "dedupe-first": "def repair(tags):\n    return [t.strip() for t in dict.fromkeys(tags) if t.strip()]\n",
+          "normalize-first": "def repair(tags):\n    return list(dict.fromkeys(t.strip() for t in tags if t.strip()))\n"
+        }
+      }
+    },
+    {
+      "Label": "repair",
+      "ConfidenceBP": 7500,
+      "Alternatives": [
+        "exclusive-end",
+        "inclusive-end"
+      ],
+      "Repair": {
+        "issue": "exclusive-booking",
+        "requirement": "The last minute is exclusive. A booking starts at its first minute and becomes inactive at its end.",
+        "examples": [
+          [
+            60,
+            120,
+            90
+          ]
+        ],
+        "candidates": {
+          "exclusive-end": "def repair(interval):\n    start, end, minute = interval\n    return start <= minute < end\n",
+          "inclusive-end": "def repair(interval):\n    start, end, minute = interval\n    return start <= minute <= end\n"
+        }
+      }
+    },
+    {
+      "Label": "repair",
+      "ConfidenceBP": 7500,
+      "Alternatives": [
+        "subtotal-first",
+        "item-first"
+      ],
+      "Repair": {
+        "issue": "subtotal-discount",
+        "requirement": "Use integer cents. Apply the 10% discount to the invoice subtotal and round the discount down once.",
+        "examples": [
+          [
+            100,
+            200
+          ]
+        ],
+        "candidates": {
+          "subtotal-first": "def repair(items):\n    total = sum(items)\n    return total - total // 10\n",
+          "item-first": "def repair(items):\n    return sum(cents - cents // 10 for cents in items)\n"
+        }
+      }
+    }
+  ]
+}

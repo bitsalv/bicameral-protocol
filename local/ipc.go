@@ -72,7 +72,7 @@ func call(instance, socket string, args []string) (any, error) {
 		return nil, err
 	}
 	var r Reply
-	if err = json.NewDecoder(io.LimitReader(c, 1<<20)).Decode(&r); err != nil {
+	if err = json.NewDecoder(io.LimitReader(c, 16<<20)).Decode(&r); err != nil {
 		return nil, err
 	}
 	if r.Error != "" {

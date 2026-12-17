@@ -1,0 +1,20 @@
+[
+  {
+    "Actor": "bruno",
+    "Input": "new:south",
+    "Kind": "say",
+    "Request": "b1",
+    "Step": 2,
+    "Symbol": "s-2",
+    "Target": "carla"
+  },
+  {
+    "Actor": "bruno",
+    "Input": "new:south-path",
+    "Kind": "say",
+    "Request": "b2",
+    "Step": 6,
+    "Symbol": "s-6",
+    "Target": "carla"
+  }
+]

@@ -1,0 +1,78 @@
+{
+  "Mind": "mind-0e7c08da5339",
+  "First": {
+    "Actor": "anna",
+    "Input": "new:north",
+    "Kind": "say",
+    "Request": "a1",
+    "Step": 1,
+    "Symbol": "s-1",
+    "Target": "bruno"
+  },
+  "Reflective": {
+    "Agent": "bruno",
+    "Dissonance": 0.657,
+    "Phase": "reflective",
+    "Sensitivity": 0.6,
+    "Signals": [
+      {
+        "Score": 1,
+        "Symbol": {
+          "Founder": "anna",
+          "ID": "s-1",
+          "Label": "north",
+          "Metaweight": 0.6
+        }
+      }
+    ],
+    "Step": 5,
+    "VoiceWeight": 0.3
+  },
+  "Receiver": {
+    "Agent": "carla",
+    "Dissonance": 0,
+    "Phase": "bicameral",
+    "Sensitivity": 0.45,
+    "Signals": [
+      {
+        "Score": 0.5415704832167999,
+        "Symbol": {
+          "Founder": "bruno",
+          "ID": "s-6",
+          "Label": "south-path",
+          "Metaweight": 0.3
+        }
+      },
+      {
+        "Score": 0.4584295167832001,
+        "Symbol": {
+          "Founder": "bruno",
+          "ID": "s-2",
+          "Label": "south",
+          "Metaweight": 0.6
+        }
+      }
+    ],
+    "Step": 6,
+    "VoiceWeight": 0.45
+  },
+  "Recomposed": {
+    "Agent": "bruno",
+    "Dissonance": 0.2253509999999999,
+    "Phase": "bicameral",
+    "Sensitivity": 0.5,
+    "Signals": [
+      {
+        "Score": 1,
+        "Symbol": {
+          "Founder": "anna",
+          "ID": "s-1",
+          "Label": "north",
+          "Metaweight": 0.6
+        }
+      }
+    ],
+    "Step": 9,
+    "VoiceWeight": 0.5
+  }
+}

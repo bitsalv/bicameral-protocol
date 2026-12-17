@@ -1,5 +1,6 @@
 {
   "Image": "bicameral-peer:local",
+  "ContainerNetwork": "bicameral-d9e73281_mesh",
   "NetworkDisconnection": true,
   "SignedWhileDisconnected": [
     "f9aa277dc20ac919ebacf18e23ccc7406f12034dcb274c3dc28986e98f17f7d3",
@@ -7,6 +8,8 @@
   ],
   "ReconciledAfterReconnect": true,
   "UncredentialedProbeRejected": true,
+  "UncredentialedProbe": "Connecting to left:8443 (192.168.64.3:8443)\nwget: error getting response: Resource temporarily unavailable",
+  "TLSRejection": "left-1  | 2026/12/14 10:54:13 http: TLS handshake error from 192.168.64.4:51438: tls: client didn't provide a certificate",
   "StateAfterRestart": true,
   "LeftOnly": "9c56a5c676ab911496368cd0dfe1e11e57e915389c5aa77fe9395c41a6aa33d3",
   "RightOnly": "b4e7cb976e9dfe5a7465bfa23b7c55134e51ff9b4674b3a161bb206a3a6e15bb",

@@ -1,0 +1,30 @@
+{
+  "ManifestsEqual": true,
+  "IndependentStates": true,
+  "RestartVerified": true,
+  "DecisionWhileOtherPeerOffline": true,
+  "LabNotStarted": true,
+  "Direct": "674f75ebead6ba0a7c033935f780cb71391ffc419c9c847031d2832371939253",
+  "East": "bb594f9aebc32bc31dc08c91f1c54ec370ebc73854ce7f6f8e01a3bc6f408bcf",
+  "West": "d6230ef825f34a0de3ee05d78791cd9aa6663e9400b89cfd0d57d460d8ff13c2",
+  "Before": "b9edf06e122a1312058cec146fbcf7e53ddfcc3feb15fddb202282b52ff8c8bb",
+  "After": "bb9c8badd95fece9492fe505104fd514dddf10d21e9329032051c3871ff0bf3e",
+  "HistoricalVoice": {
+    "ID": "1a8f0e8b6e68fa0075b8130bda34f3dcf6e675ddb36f7eeb69ad2c5cde9649b6",
+    "Scores": []
+  },
+  "LaterVoice": {
+    "ID": "3c04ac02844a47bd85b87e6312ee7c8fc752fd9f28031ac32374f2ff2944d363",
+    "Scores": [
+      {
+        "Count": 1,
+        "Symbol": "674f75ebead6ba0a7c033935f780cb71391ffc419c9c847031d2832371939253"
+      },
+      {
+        "Count": 1,
+        "Symbol": "d6230ef825f34a0de3ee05d78791cd9aa6663e9400b89cfd0d57d460d8ff13c2"
+      }
+    ]
+  },
+  "MergedEvents": 5
+}

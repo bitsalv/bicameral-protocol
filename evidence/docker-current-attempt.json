@@ -1,0 +1,12 @@
+{
+  "test": "scripts/docker_mesh.py",
+  "date": "2026-12-17",
+  "container_runtime": "Colima Docker on aarch64",
+  "result": "environment-timeout-before-image-build",
+  "build_timeout_seconds": 240,
+  "cleanup_timeout_seconds": 45,
+  "guest_docker_service": "active",
+  "guest_socket_ping_timeout_seconds": 5,
+  "guest_available_memory_mib": 13,
+  "linux_arm64_peer_built": true
+}

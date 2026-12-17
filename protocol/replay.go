@@ -12,7 +12,19 @@ import (
 )
 
 const Version = "bicameral/0.1"
+const SlowClockVersion = "bicameral/0.1-slow"
+const SegmentedVersion = "bicameral/0.1-segmented"
+const PhaseShiftedVersion = "bicameral/0.1-staggered"
 const maxEvents = 4096
+const segmentedEvents = 8192
+
+func eventLimit(m Manifest) int {
+	if m.Version == SegmentedVersion {
+		return segmentedEvents
+	}
+	return maxEvents
+}
+
 const maxSafe = 1<<53 - 1
 
 var name = regexp.MustCompile(`^[a-z0-9][a-z0-9_-]{0,47}$`)
@@ -23,13 +35,16 @@ type Manifest struct {
 	Seed, EpochUnixMS, PeriodMS int64
 	Members                     []Member
 	Edges                       [][2]string
+	VoicePolicy                 string `json:",omitempty"`
+	EvaluatorKey                string `json:",omitempty"`
 }
 type Event struct {
 	Mind, Actor, Kind        string
 	Seq, Beat                int64
 	Prev, To, Label, Learned string
 	Cut                      []string
-	Meta                     *MetaIntent `json:",omitempty"`
+	Meta                     *MetaIntent      `json:",omitempty"`
+	Outcome                  *OutcomeEvidence `json:",omitempty"`
 	ID, Signature            string
 }
 type Bundle struct {
@@ -42,8 +57,10 @@ type Result struct {
 	Inboxes     map[string][]string
 	Voices      map[string]Voice
 	Symbols     map[string]string
+	Emissions   map[string]string
 	Metaweights map[string]int
 	Frames      map[string]AgentFrame
+	Outcomes    map[string]string `json:",omitempty"`
 }
 type Voice struct {
 	ID     string
@@ -83,12 +100,23 @@ func (m Manifest) ID() string {
 	for i, a := range m.Members {
 		members[i] = [2]string{a.ID, a.Key}
 	}
-	return digest(canonical([]any{m.Version, m.Seed, m.EpochUnixMS, m.PeriodMS, members, m.Edges}))
+	fields := []any{m.Version, m.Seed, m.EpochUnixMS, m.PeriodMS, members, m.Edges}
+	if m.VoicePolicy != "" || m.EvaluatorKey != "" {
+		fields = append(fields, m.VoicePolicy)
+	}
+	if m.EvaluatorKey != "" {
+		fields = append(fields, m.EvaluatorKey)
+	}
+	return digest(canonical(fields))
 }
 func (e Event) body() []byte {
 	body := []any{Version, e.Mind, e.Actor, e.Kind, e.Seq, e.Beat, e.Prev, e.To, e.Label, e.Learned, list(e.Cut)}
 	if e.Meta != nil {
 		body = append(body, []any{"meta/0.1", list(e.Meta.Inventory), e.Meta.Proposal})
+	}
+	if e.Outcome != nil {
+		a := e.Outcome.Attestation
+		body = append(body, []any{"outcome-evidence/0.1", e.Outcome.Decision, e.Outcome.Task, a.Action, a.Label, a.ConfidenceBP, a.MeasuredUnixMS, a.Signature})
 	}
 	return canonical(body)
 }
@@ -99,6 +127,9 @@ func (e *Event) Sign(key ed25519.PrivateKey) {
 
 type ledger struct {
 	result         Result
+	voicePolicy    string
+	manifest       Manifest
+	outcomeActions map[string]bool
 	keys           map[string]ed25519.PublicKey
 	edges          map[[2]string]bool
 	events         map[string]Event
@@ -108,14 +139,37 @@ type ledger struct {
 	slots          map[string]string
 }
 
+func manifestPeriod(version string, seed int64) int64 {
+	period := wire.PeriodMS(seed)
+	switch version {
+	case Version:
+		return period
+	case SlowClockVersion, SegmentedVersion, PhaseShiftedVersion:
+		return period * 10
+	default:
+		return 0
+	}
+}
+
 func build(m Manifest) (*ledger, error) {
-	if m.Version != Version || m.Seed < -maxSafe || m.Seed > maxSafe || m.EpochUnixMS <= 0 || m.EpochUnixMS > maxSafe || m.PeriodMS != wire.PeriodMS(m.Seed) ||
+	period := manifestPeriod(m.Version, m.Seed)
+	if period == 0 || m.Seed < -maxSafe || m.Seed > maxSafe || m.EpochUnixMS <= 0 || m.EpochUnixMS > maxSafe || m.PeriodMS != period ||
 		len(m.Members) < 2 || len(m.Members) > 64 || len(m.Edges) < 1 || len(m.Edges) > 256 {
 		return nil, fmt.Errorf("invalid manifest fields")
 	}
+	if m.VoicePolicy != "" && (m.Version != SegmentedVersion ||
+		(m.VoicePolicy != "recent" && m.VoicePolicy != "origin")) {
+		return nil, fmt.Errorf("invalid voice policy")
+	}
+	if m.EvaluatorKey != "" && (m.Version != SegmentedVersion || !validHex(m.EvaluatorKey, ed25519.PublicKeySize)) {
+		return nil, fmt.Errorf("invalid manifest evaluator key")
+	}
 	l := &ledger{
-		result: Result{Mind: m.ID(), Events: []string{}, Inboxes: map[string][]string{}, Voices: map[string]Voice{}, Symbols: map[string]string{}, Metaweights: map[string]int{}, Frames: map[string]AgentFrame{}},
-		keys:   map[string]ed25519.PublicKey{}, edges: map[[2]string]bool{}, events: map[string]Event{},
+		manifest:       m,
+		outcomeActions: map[string]bool{},
+		voicePolicy:    m.VoicePolicy,
+		result:         Result{Mind: m.ID(), Events: []string{}, Inboxes: map[string][]string{}, Voices: map[string]Voice{}, Symbols: map[string]string{}, Emissions: map[string]string{}, Metaweights: map[string]int{}, Frames: map[string]AgentFrame{}},
+		keys:           map[string]ed25519.PublicKey{}, edges: map[[2]string]bool{}, events: map[string]Event{},
 		visiting: map[string]bool{}, done: map[string]bool{}, symbol: map[string]string{}, sequences: map[string]string{}, slots: map[string]string{},
 	}
 	var prev string
@@ -149,6 +203,10 @@ func (l *ledger) add(e Event) error {
 		len(e.Cut) > 256 || !validHex(e.ID, 32) || !validHex(e.Signature, 64) ||
 		(e.Prev != "" && !validHex(e.Prev, 32)) || (e.Learned != "" && !validHex(e.Learned, 32)) {
 		return fmt.Errorf("invalid envelope")
+	}
+	if e.Outcome != nil && (e.Kind != "decision" || l.manifest.EvaluatorKey == "" ||
+		!validHex(e.Outcome.Decision, 32) || !validHex(e.Outcome.Task, 32)) {
+		return fmt.Errorf("invalid outcome evidence envelope")
 	}
 	if !validMeta(e) {
 		return fmt.Errorf("invalid meta envelope")
@@ -230,7 +288,7 @@ func (l *ledger) visit(id string) error {
 			return err
 		}
 		source := l.events[dep]
-		if source.Kind != "decision" || source.To == "" || source.Beat >= e.Beat ||
+		if source.Kind != "decision" || source.To == "" || !voiceAgeAllowed(l.voicePolicy, e.Beat, source.Beat) ||
 			!l.edges[[2]string{e.Actor, source.Actor}] {
 			return fmt.Errorf("ineligible voice event")
 		}
@@ -259,6 +317,7 @@ func (l *ledger) visit(id string) error {
 	}
 	if e.To != "" {
 		l.result.Inboxes[e.To] = append(l.result.Inboxes[e.To], id)
+		l.result.Emissions[id] = l.symbol[id]
 	}
 	l.done[id] = true
 	delete(l.visiting, id)
@@ -267,8 +326,30 @@ func (l *ledger) visit(id string) error {
 
 func (l *ledger) voice(actor string, beat int64, cut []string) Voice {
 	counts := map[string]int{}
-	for _, dep := range cut {
-		counts[l.symbol[dep]]++
+	if l.voicePolicy == "origin" {
+		// Count each independently created symbol once, then aggregate by its label.
+		labels := map[string]string{}
+		support := map[string]int{}
+		origins := map[string]bool{}
+		for _, dep := range cut {
+			sym := l.symbol[dep]
+			if origins[sym] {
+				continue
+			}
+			origins[sym] = true
+			label := l.result.Symbols[sym]
+			support[label]++
+			if current := labels[label]; current == "" || sym < current {
+				labels[label] = sym
+			}
+		}
+		for label, count := range support {
+			counts[labels[label]] = count
+		}
+	} else {
+		for _, dep := range cut {
+			counts[l.symbol[dep]]++
+		}
 	}
 	voice := Voice{ID: digest(canonical([]any{Version, l.result.Mind, actor, beat, list(cut)})), Scores: []Score{}}
 	for symbol, n := range counts {
@@ -286,7 +367,7 @@ func (l *ledger) voice(actor string, beat int64, cut []string) Voice {
 
 func Replay(b Bundle) (Result, error) {
 	var empty Result
-	if len(b.Events) > maxEvents {
+	if len(b.Events) > eventLimit(b.Manifest) {
 		return empty, fmt.Errorf("too many event envelopes")
 	}
 	l, err := build(b.Manifest)
@@ -311,4 +392,8 @@ func Replay(b Bundle) (Result, error) {
 		sort.Strings(ids)
 	}
 	return l.result, nil
+}
+
+func voiceAgeAllowed(policy string, beat, source int64) bool {
+	return source < beat && (policy != "recent" || beat-source <= 32)
 }

@@ -1,0 +1,9 @@
+{
+  "provider": "controlled-loopback-stall",
+  "client_exit": -9,
+  "client_exit_seconds": 0.003863124999999634,
+  "provider_observation_seconds": 4,
+  "provider_disconnected_within_window": false,
+  "provider_disconnect_seconds": null,
+  "follow_up_turn": true
+}

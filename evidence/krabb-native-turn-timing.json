@@ -1,0 +1,92 @@
+{
+  "samples": [
+    {
+      "session": "tui-timing-a",
+      "phase": "first",
+      "calls": 2,
+      "host_turn_alias": 1,
+      "first_tool_seconds": 2.304202,
+      "last_tool_seconds": 8.345851,
+      "reply_seconds": 11.472134,
+      "tool_durations_ms": [
+        0.184,
+        0.41
+      ]
+    },
+    {
+      "session": "tui-timing-a",
+      "phase": "warm",
+      "calls": 2,
+      "host_turn_alias": 1,
+      "first_tool_seconds": 6.519389,
+      "last_tool_seconds": 8.835957,
+      "reply_seconds": 12.014051,
+      "tool_durations_ms": [
+        0.275,
+        1.278
+      ]
+    },
+    {
+      "session": "tui-timing-a",
+      "phase": "parallel",
+      "calls": 2,
+      "host_turn_alias": 1,
+      "first_tool_seconds": 2.979405,
+      "last_tool_seconds": 11.102523,
+      "reply_seconds": 22.76208,
+      "tool_durations_ms": [
+        0.81,
+        0.679
+      ]
+    },
+    {
+      "session": "tui-timing-b",
+      "phase": "parallel",
+      "calls": 2,
+      "host_turn_alias": 2,
+      "first_tool_seconds": 4.582722,
+      "last_tool_seconds": 17.111302,
+      "reply_seconds": 22.762285,
+      "tool_durations_ms": [
+        0.619,
+        0.204
+      ]
+    },
+    {
+      "session": "tui-timing-a",
+      "phase": "restart",
+      "calls": 2,
+      "host_turn_alias": 1,
+      "first_tool_seconds": 6.819648,
+      "last_tool_seconds": 9.310292,
+      "reply_seconds": 24.439502,
+      "tool_durations_ms": [
+        1.102,
+        0.354
+      ]
+    }
+  ],
+  "session_stable_across_restart": true,
+  "turn_identity_reused": true,
+  "unique_turns": 2,
+  "seconds": {
+    "first_tool_seconds": {
+      "count": 5,
+      "p50": 4.583,
+      "p95": 6.82,
+      "maximum": 6.82
+    },
+    "last_tool_seconds": {
+      "count": 5,
+      "p50": 9.31,
+      "p95": 17.111,
+      "maximum": 17.111
+    },
+    "reply_seconds": {
+      "count": 5,
+      "p50": 22.762,
+      "p95": 24.44,
+      "maximum": 24.44
+    }
+  }
+}

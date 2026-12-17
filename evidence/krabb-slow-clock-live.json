@@ -1,0 +1,61 @@
+{
+  "Provider": "Krabb Ollama",
+  "Model": "gemma4:latest",
+  "NativeToolRPCVerified": true,
+  "MissingContextRejected": true,
+  "ClockProfile": "bicameral/0.1-slow",
+  "PeriodMS": 50000,
+  "SignedFixture": {
+    "Manifest": {
+      "Version": "bicameral/0.1-slow",
+      "Seed": 5,
+      "PeriodMS": 50000,
+      "EpochUnixMS": 1797459002741,
+      "Members": [
+        {
+          "ID": "anna",
+          "Key": "df3bd0ea333d89ef6ba76685d009b5d8e676bb5be325fb470f64134aa784c963"
+        },
+        {
+          "ID": "bruno",
+          "Key": "9656c711ba610d9538e894774d85b74439f241225c66c6e064271a5b99629fbb"
+        }
+      ],
+      "Edges": [
+        [
+          "anna",
+          "bruno"
+        ]
+      ]
+    },
+    "Event": {
+      "Actor": "anna",
+      "Beat": 1,
+      "Cut": [],
+      "ID": "b65df4ea0d03be51c05e8a488458dc8af87c243a55b77d1cf0997fec9dd8ee1b",
+      "Kind": "decision",
+      "Label": "east",
+      "Learned": "",
+      "Meta": {
+        "Inventory": [],
+        "Proposal": ""
+      },
+      "Mind": "bfc81b8036486afc801ae8f70e5ea79098906c65622484fa22e92b6eed6ab785",
+      "Prev": "",
+      "Seq": 1,
+      "Signature": "2147189885bc216ecd04b0c122d1500226ca40fc45dcca31e9ee210cb993c7419b9521ee01b653246b86f54da3be7b9d449c21f6a59301e93568996a8fa28200",
+      "To": "bruno"
+    }
+  },
+  "Decision": {
+    "Actor": "anna",
+    "Beat": 1,
+    "Observation": "east",
+    "Output": "east",
+    "Reason": "llm-local",
+    "Event": "b65df4ea0d03be51c05e8a488458dc8af87c243a55b77d1cf0997fec9dd8ee1b"
+  },
+  "SignatureVerified": true,
+  "IndependentVerifier": "node:crypto",
+  "TamperedEventRejected": true
+}

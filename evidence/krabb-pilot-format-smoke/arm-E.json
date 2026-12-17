@@ -1,0 +1,138 @@
+{
+  "arm": "E",
+  "manifest": {
+    "Version": "bicameral/0.1-staggered",
+    "Seed": 5,
+    "PeriodMS": 50000,
+    "EpochUnixMS": 1797462521993,
+    "Members": [
+      {
+        "ID": "anna",
+        "Key": "b85ad064a74111ead1b6c64881f58225e699a82e2f112acdf641b50765e3cee3"
+      },
+      {
+        "ID": "bruno",
+        "Key": "cbe442d69447f0e102abe21209665d5787dc10eec5cf65168b5c99a733eccc2e"
+      }
+    ],
+    "Edges": [
+      [
+        "anna",
+        "bruno"
+      ]
+    ]
+  },
+  "rows": [
+    {
+      "actor": "anna",
+      "beat": 0,
+      "deadline_ms": 1797462571993,
+      "disposition": "published",
+      "conversation_timeout": true,
+      "elapsed_seconds": 51.44504,
+      "tool_calls": 2,
+      "receipt_seconds": 29.03669,
+      "event": {
+        "Actor": "anna",
+        "Beat": 0,
+        "Cut": [],
+        "ID": "800cc3a5f84b696106efb1c1c28bae2ef0ea9671dd96f8753674da9504c5740f",
+        "Kind": "decision",
+        "Label": "east",
+        "Learned": "",
+        "Meta": {
+          "Inventory": [],
+          "Proposal": ""
+        },
+        "Mind": "b067739ef9b858bdeed99867c9bc9781ef0219ed5244cc812f05ab083dc18d32",
+        "Prev": "",
+        "Seq": 1,
+        "Signature": "a2cfa71f5e9a8c76b0a797b3ffaddfd93208a3d6c53d745e5045416ef84042b7e126c412248928f11637ffcaa8509823c992ed5f17006c0f96a5368785144d0a",
+        "To": "bruno"
+      }
+    },
+    {
+      "actor": "anna",
+      "beat": 1,
+      "deadline_ms": 1797462621993,
+      "disposition": "published",
+      "conversation_timeout": true,
+      "elapsed_seconds": 49.088657,
+      "tool_calls": 2,
+      "receipt_seconds": 41.488047,
+      "event": {
+        "Actor": "anna",
+        "Beat": 1,
+        "Cut": [
+          "274e2a6cadfdce224a40397faea799dd6466a6fd3ccaab853d0e3d76f2cde2fc"
+        ],
+        "ID": "63f9ee5da2fb4e1eea0bdeaa7d166dfb09b7a42a6a574458590308a847ce31c4",
+        "Kind": "decision",
+        "Label": "",
+        "Learned": "274e2a6cadfdce224a40397faea799dd6466a6fd3ccaab853d0e3d76f2cde2fc",
+        "Meta": {
+          "Inventory": [
+            "274e2a6cadfdce224a40397faea799dd6466a6fd3ccaab853d0e3d76f2cde2fc",
+            "800cc3a5f84b696106efb1c1c28bae2ef0ea9671dd96f8753674da9504c5740f"
+          ],
+          "Proposal": ""
+        },
+        "Mind": "b067739ef9b858bdeed99867c9bc9781ef0219ed5244cc812f05ab083dc18d32",
+        "Prev": "800cc3a5f84b696106efb1c1c28bae2ef0ea9671dd96f8753674da9504c5740f",
+        "Seq": 2,
+        "Signature": "9a354f5e97f4bd27280d70e16a43864bad8a1e84db63d4c67ab1de67fd8bc3bfcb7d03b68e2aab8dd526ff49eb96b4128da683046f7401ada24fbdf2dcae050b",
+        "To": "bruno"
+      }
+    },
+    {
+      "actor": "bruno",
+      "beat": 0,
+      "deadline_ms": 1797462596993,
+      "disposition": "published",
+      "conversation_timeout": true,
+      "elapsed_seconds": 50.528666,
+      "tool_calls": 2,
+      "receipt_seconds": 34.333983,
+      "event": {
+        "Actor": "bruno",
+        "Beat": 0,
+        "Cut": [],
+        "ID": "274e2a6cadfdce224a40397faea799dd6466a6fd3ccaab853d0e3d76f2cde2fc",
+        "Kind": "decision",
+        "Label": "west",
+        "Learned": "",
+        "Meta": {
+          "Inventory": [
+            "800cc3a5f84b696106efb1c1c28bae2ef0ea9671dd96f8753674da9504c5740f"
+          ],
+          "Proposal": ""
+        },
+        "Mind": "b067739ef9b858bdeed99867c9bc9781ef0219ed5244cc812f05ab083dc18d32",
+        "Prev": "",
+        "Seq": 1,
+        "Signature": "e1f0a0ab3cabaac49fdfff8d9b4fdb4bf2bdb4d841461309c2e7b4be1663d2ff7665109ad7fd19840879df11b80c98cacd7c4ba65551948b260e56af84f70805",
+        "To": "anna"
+      }
+    },
+    {
+      "actor": "bruno",
+      "beat": 1,
+      "deadline_ms": 1797462646993,
+      "disposition": "missed",
+      "conversation_timeout": true,
+      "elapsed_seconds": 50.49936,
+      "tool_calls": 1
+    }
+  ],
+  "dependencies": [],
+  "binary_sha256": {
+    "peer": "c45149f823fe42ed691b26d8bb7e4172eb2b836ed4b0515caf75e112242c6804",
+    "plugin": "a6c228521992e0423e52c9c3f2fc8ec53e1e3ffaf7ef6963714b32a32c21e55e"
+  },
+  "shared_public_events": 3,
+  "replay_agrees": true,
+  "signatures_verified": 3,
+  "model_decisions": 3,
+  "scheduled": 4,
+  "healthy_target_met": null
+}

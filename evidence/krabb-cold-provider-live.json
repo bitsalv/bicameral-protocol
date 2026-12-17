@@ -1,0 +1,51 @@
+{
+  "samples": [
+    {
+      "phase": "cold",
+      "reply_seconds": 16.273117334,
+      "counters": [
+        {
+          "route": "/api/chat",
+          "started_unix_ns": 1797514893901597000,
+          "http_status": 200,
+          "prompt_eval_count": 3964,
+          "eval_count": 3,
+          "load_duration": 6894309416,
+          "prompt_eval_duration": 8135293000,
+          "eval_duration": 100634000,
+          "total_duration": 15245494916,
+          "stream_finished": true,
+          "finished_unix_ns": 1797514909150730000
+        }
+      ]
+    },
+    {
+      "phase": "warm",
+      "reply_seconds": 1.3326415000000011,
+      "counters": [
+        {
+          "route": "/api/chat",
+          "started_unix_ns": 1797514909997805000,
+          "http_status": 200,
+          "prompt_eval_count": 3964,
+          "eval_count": 3,
+          "load_duration": 22359750,
+          "prompt_eval_duration": 245654000,
+          "eval_duration": 83860000,
+          "total_duration": 425096583,
+          "stream_finished": true,
+          "finished_unix_ns": 1797514910429829000
+        }
+      ]
+    }
+  ],
+  "context_length": 32768,
+  "provider_preexisting": true,
+  "provider_loaded_models": [
+    {
+      "name": "gemma4:latest",
+      "digest": "c6eb396dbd5992bbe3f5cdb947e8bbc0ee413d7c17e2beaae69f5d569cf982eb",
+      "size_vram": 3374873312
+    }
+  ]
+}

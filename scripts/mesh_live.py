@@ -26,9 +26,12 @@ class Peer:
         (path / "plugin").symlink_to(ROOT / "plugin")
         self.process = None
 
-    def start(self):
+    def start(self, network=None):
+        command = [ROOT / "bin/bicameral-peer", "serve"]
+        if network is not None:
+            command.extend(["--network", network])
         self.process = subprocess.Popen(
-            [ROOT / "bin/bicameral-peer", "serve"], cwd=self.path, env=self.env,
+            command, cwd=self.path, env=self.env,
             stdout=subprocess.PIPE, text=True,
         )
         line = self.process.stdout.readline()

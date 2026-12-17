@@ -1,0 +1,68 @@
+{
+  "seed": 20261217,
+  "gate": 0,
+  "scheduled": 6,
+  "accepted": 1,
+  "rows": [
+    {
+      "actor": "anna",
+      "beat": 0,
+      "issue": "canonical-tags",
+      "patch": "dedupe-first",
+      "approved": true,
+      "accepted": false,
+      "checks_passed": 1,
+      "checks_scheduled": 3
+    },
+    {
+      "actor": "anna",
+      "beat": 1,
+      "issue": "exclusive-booking",
+      "patch": "",
+      "approved": false,
+      "accepted": false,
+      "checks_passed": 0,
+      "checks_scheduled": 3
+    },
+    {
+      "actor": "anna",
+      "beat": 2,
+      "issue": "subtotal-discount",
+      "patch": "",
+      "approved": false,
+      "accepted": false,
+      "checks_passed": 0,
+      "checks_scheduled": 3
+    },
+    {
+      "actor": "bruno",
+      "beat": 0,
+      "issue": "canonical-tags",
+      "patch": "normalize-first",
+      "approved": true,
+      "accepted": true,
+      "checks_passed": 3,
+      "checks_scheduled": 3
+    },
+    {
+      "actor": "bruno",
+      "beat": 1,
+      "issue": "exclusive-booking",
+      "patch": "",
+      "approved": false,
+      "accepted": false,
+      "checks_passed": 0,
+      "checks_scheduled": 3
+    },
+    {
+      "actor": "bruno",
+      "beat": 2,
+      "issue": "subtotal-discount",
+      "patch": "",
+      "approved": false,
+      "accepted": false,
+      "checks_passed": 0,
+      "checks_scheduled": 3
+    }
+  ]
+}

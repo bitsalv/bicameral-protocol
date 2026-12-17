@@ -1,0 +1,12 @@
+{
+  "seeds": [71101, 71102, 71103],
+  "repeats": 1,
+  "arms": "FG",
+  "actors": 2,
+  "beats": 6,
+  "clock_seed": 5,
+  "order_seed": 91973,
+  "noise_bp": 2500,
+  "scenario": "reversal",
+  "wall_budget_seconds": 2600
+}

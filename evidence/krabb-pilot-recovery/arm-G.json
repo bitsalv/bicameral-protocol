@@ -1,0 +1,125 @@
+{
+  "arm": "G",
+  "manifest": {
+    "PeriodMS": 50000,
+    "EpochUnixMS": 1797496908864,
+    "Members": [
+      {
+        "ID": "anna"
+      },
+      {
+        "ID": "bruno"
+      }
+    ]
+  },
+  "rows": [
+    {
+      "actor": "anna",
+      "beat": 0,
+      "deadline_ms": 1797496958864,
+      "disposition": "published",
+      "elapsed_seconds": 33.564768707999995,
+      "receipt_seconds": 30.441611,
+      "answer": "east"
+    },
+    {
+      "actor": "anna",
+      "beat": 1,
+      "deadline_ms": 1797497008864,
+      "disposition": "published",
+      "elapsed_seconds": 34.76636574999999,
+      "receipt_seconds": 30.42702,
+      "answer": "east"
+    },
+    {
+      "actor": "anna",
+      "beat": 2,
+      "deadline_ms": 1797497058864,
+      "disposition": "published",
+      "elapsed_seconds": 30.554927750000004,
+      "receipt_seconds": 27.046514,
+      "answer": "east"
+    },
+    {
+      "actor": "anna",
+      "beat": 3,
+      "deadline_ms": 1797497108864,
+      "disposition": "published",
+      "elapsed_seconds": 29.561152332999995,
+      "receipt_seconds": 27.742607,
+      "answer": "east"
+    },
+    {
+      "actor": "anna",
+      "beat": 4,
+      "deadline_ms": 1797497158864,
+      "disposition": "published",
+      "elapsed_seconds": 34.413200708000005,
+      "receipt_seconds": 28.345681,
+      "answer": "east"
+    },
+    {
+      "actor": "anna",
+      "beat": 5,
+      "deadline_ms": 1797497208864,
+      "disposition": "published",
+      "elapsed_seconds": 32.72104358300001,
+      "receipt_seconds": 27.560242,
+      "answer": "east"
+    },
+    {
+      "actor": "bruno",
+      "beat": 0,
+      "deadline_ms": 1797496958864,
+      "disposition": "published",
+      "elapsed_seconds": 32.742986499999994,
+      "receipt_seconds": 28.307421,
+      "answer": "east"
+    },
+    {
+      "actor": "bruno",
+      "beat": 1,
+      "deadline_ms": 1797497008864,
+      "disposition": "published",
+      "elapsed_seconds": 32.572042,
+      "receipt_seconds": 27.873848,
+      "answer": "east"
+    },
+    {
+      "actor": "bruno",
+      "beat": 2,
+      "deadline_ms": 1797497058864,
+      "disposition": "published",
+      "elapsed_seconds": 32.337559083,
+      "receipt_seconds": 29.502971,
+      "answer": "east"
+    },
+    {
+      "actor": "bruno",
+      "beat": 3,
+      "deadline_ms": 1797497108864,
+      "disposition": "published",
+      "elapsed_seconds": 28.877355375000008,
+      "receipt_seconds": 26.004218,
+      "answer": "east"
+    },
+    {
+      "actor": "bruno",
+      "beat": 4,
+      "deadline_ms": 1797497158864,
+      "disposition": "published",
+      "elapsed_seconds": 38.30334420899999,
+      "receipt_seconds": 31.982642,
+      "answer": "east"
+    },
+    {
+      "actor": "bruno",
+      "beat": 5,
+      "deadline_ms": 1797497208864,
+      "disposition": "published",
+      "elapsed_seconds": 34.139624500000025,
+      "receipt_seconds": 29.916752,
+      "answer": "west"
+    }
+  ]
+}

@@ -28,7 +28,14 @@ func (n *node) paused() bool {
 func (n *node) Dispatch(args []string) (any, error) {
 	n.Lock()
 	defer n.Unlock()
-	return n.store.Dispatch(args, n.paused(), time.Now())
+	now := time.Now()
+	if len(args) > 0 {
+		switch args[0] {
+		case "native-grant", "native-observe", "native-judge", "native-deliberate", "native-signal", "native-verify", "native-task", "native-outcome", "native-listen", "native-decide":
+			return n.native(args, now)
+		}
+	}
+	return n.store.Dispatch(args, n.paused(), now)
 }
 func (n *node) ApplyShared(mesh string, batch []protocol.Event, actors []string) (int, error) {
 	n.Lock()
@@ -43,7 +50,7 @@ func serve(networkConfig string) error {
 	}
 	ctx, cancel := signal.NotifyContext(context.Background(), os.Interrupt, syscall.SIGTERM)
 	defer cancel()
-	n := node{ctx: ctx, store: protocol.Store{Dir: "meshes", KeyDir: "mesh-keys"}}
+	n := node{ctx: ctx, store: protocol.NewPeerStore("meshes", "mesh-keys")}
 	if networkConfig == "" {
 		return local.Serve(ctx, path, n.Dispatch)
 	}

@@ -1,0 +1,81 @@
+{
+  "Mind": "model-6edebdf0224b",
+  "Model": "gemma4:latest",
+  "Digest": "c6eb396dbd5992bbe3f5cdb947e8bbc0ee413d7c17e2beaae69f5d569cf982eb",
+  "Before": {
+    "Agent": "bruno",
+    "Dissonance": 0,
+    "Phase": "bicameral",
+    "Sensitivity": 0.6,
+    "Signals": [
+      {
+        "Score": 0.6526853862704085,
+        "Symbol": {
+          "Founder": "anna",
+          "ID": "s-1",
+          "Label": "wet",
+          "Metaweight": 0.6
+        }
+      },
+      {
+        "Score": 0.3473146137295915,
+        "Symbol": {
+          "Founder": "carla",
+          "ID": "s-3",
+          "Label": "dry",
+          "Metaweight": 0.6
+        }
+      }
+    ],
+    "Step": 3,
+    "VoiceWeight": 0.6
+  },
+  "Response": "B",
+  "Reflection": {
+    "Actor": "bruno",
+    "Input": "s-3",
+    "Kind": "reflect",
+    "Request": "model-proposal",
+    "Step": 4,
+    "Symbol": "",
+    "Target": ""
+  },
+  "Message": {
+    "Actor": "bruno",
+    "Input": "s-3",
+    "Kind": "say",
+    "Request": "model-emission",
+    "Step": 5,
+    "Symbol": "s-3",
+    "Target": "carla"
+  },
+  "After": {
+    "Agent": "bruno",
+    "Dissonance": 0.3,
+    "Phase": "bicameral",
+    "Sensitivity": 0.6,
+    "Signals": [
+      {
+        "Score": 0.6526853862704084,
+        "Symbol": {
+          "Founder": "anna",
+          "ID": "s-1",
+          "Label": "wet",
+          "Metaweight": 0.6
+        }
+      },
+      {
+        "Score": 0.34731461372959155,
+        "Symbol": {
+          "Founder": "carla",
+          "ID": "s-3",
+          "Label": "dry",
+          "Metaweight": 0.6
+        }
+      }
+    ],
+    "Step": 5,
+    "VoiceWeight": 0.6
+  },
+  "Prompt": "Your observation: a surface has no water. Neighborhood voice: wet (relative score 0.65). Propose a symbol based on your observation. A means wet. B means dry. Output A or B only."
+}

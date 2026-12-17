@@ -37,7 +37,7 @@ func handle(conn net.Conn, dispatch func([]string) (any, error)) {
 	conn.SetDeadline(time.Now().Add(2 * time.Second))
 	var args []string
 	var reply Reply
-	err := json.NewDecoder(io.LimitReader(conn, 256<<10)).Decode(&args)
+	err := json.NewDecoder(io.LimitReader(conn, 640<<10)).Decode(&args)
 	if err == nil {
 		var result any
 		result, err = dispatch(args)

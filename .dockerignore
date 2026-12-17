@@ -3,6 +3,10 @@
 !go.mod
 !go.sum
 !cmd/
+!cmd/agent/
+!cmd/agent/*.go
+!agents/
+!agents/*.go
 !cmd/peer/
 !cmd/peer/*.go
 !cmd/protocol-replay/

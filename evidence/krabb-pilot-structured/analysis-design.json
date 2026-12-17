@@ -1,0 +1,44 @@
+[
+  {
+    "arm": "F",
+    "seed": 42,
+    "repeat": 0,
+    "trial": "arm-F.json",
+    "truth": "truth.json"
+  },
+  {
+    "arm": "A",
+    "seed": 42,
+    "repeat": 0,
+    "trial": "arm-A.json",
+    "truth": "truth.json"
+  },
+  {
+    "arm": "C",
+    "seed": 42,
+    "repeat": 0,
+    "trial": "arm-C.json",
+    "truth": "truth.json"
+  },
+  {
+    "arm": "B",
+    "seed": 42,
+    "repeat": 0,
+    "trial": "arm-B.json",
+    "truth": "truth.json"
+  },
+  {
+    "arm": "D",
+    "seed": 42,
+    "repeat": 0,
+    "trial": "arm-D.json",
+    "truth": "truth.json"
+  },
+  {
+    "arm": "E",
+    "seed": 42,
+    "repeat": 0,
+    "trial": "arm-E.json",
+    "truth": "truth.json"
+  }
+]

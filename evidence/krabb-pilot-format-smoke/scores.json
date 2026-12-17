@@ -1,0 +1,196 @@
+[
+  {
+    "arm": "F",
+    "return_code": 0,
+    "balanced_accuracy": 0.5,
+    "scheduled_accuracy": 0.5,
+    "accuracy_given_publication": 0.5,
+    "publication_coverage": 1.0,
+    "dispositions": {
+      "published": 4
+    },
+    "wrong_consensus_beats": 0,
+    "longest_wrong_consensus": 0,
+    "label_entropy_bits": 1.0,
+    "symbol_origin_entropy_bits": 1.0,
+    "distinct_symbol_origins": 2,
+    "per_beat": [
+      {
+        "beat": 0,
+        "correct": 1,
+        "wrong_consensus": false
+      },
+      {
+        "beat": 1,
+        "correct": 1,
+        "wrong_consensus": false
+      }
+    ],
+    "recovery_beats": null,
+    "recovery_horizon": 1,
+    "first_correct_after_reversal": 1,
+    "recovery_observed": false
+  },
+  {
+    "arm": "A",
+    "return_code": 0,
+    "balanced_accuracy": 0.25,
+    "scheduled_accuracy": 0.25,
+    "accuracy_given_publication": 0.5,
+    "publication_coverage": 0.5,
+    "dispositions": {
+      "published": 2,
+      "missed": 2
+    },
+    "wrong_consensus_beats": 0,
+    "longest_wrong_consensus": 0,
+    "label_entropy_bits": 1.0,
+    "symbol_origin_entropy_bits": null,
+    "distinct_symbol_origins": 0,
+    "per_beat": [
+      {
+        "beat": 0,
+        "correct": 1,
+        "wrong_consensus": false
+      },
+      {
+        "beat": 1,
+        "correct": 0,
+        "wrong_consensus": false
+      }
+    ],
+    "recovery_beats": null,
+    "recovery_horizon": 1,
+    "first_correct_after_reversal": null,
+    "recovery_observed": false
+  },
+  {
+    "arm": "C",
+    "return_code": 0,
+    "balanced_accuracy": 0.0,
+    "scheduled_accuracy": 0.0,
+    "accuracy_given_publication": null,
+    "publication_coverage": 0.0,
+    "dispositions": {
+      "missed": 4
+    },
+    "wrong_consensus_beats": 0,
+    "longest_wrong_consensus": 0,
+    "label_entropy_bits": null,
+    "symbol_origin_entropy_bits": null,
+    "distinct_symbol_origins": 0,
+    "per_beat": [
+      {
+        "beat": 0,
+        "correct": 0,
+        "wrong_consensus": false
+      },
+      {
+        "beat": 1,
+        "correct": 0,
+        "wrong_consensus": false
+      }
+    ],
+    "recovery_beats": null,
+    "recovery_horizon": 1,
+    "first_correct_after_reversal": null,
+    "recovery_observed": false
+  },
+  {
+    "arm": "B",
+    "return_code": 0,
+    "balanced_accuracy": 0.0,
+    "scheduled_accuracy": 0.0,
+    "accuracy_given_publication": null,
+    "publication_coverage": 0.0,
+    "dispositions": {
+      "missed": 4
+    },
+    "wrong_consensus_beats": 0,
+    "longest_wrong_consensus": 0,
+    "label_entropy_bits": null,
+    "symbol_origin_entropy_bits": null,
+    "distinct_symbol_origins": 0,
+    "per_beat": [
+      {
+        "beat": 0,
+        "correct": 0,
+        "wrong_consensus": false
+      },
+      {
+        "beat": 1,
+        "correct": 0,
+        "wrong_consensus": false
+      }
+    ],
+    "recovery_beats": null,
+    "recovery_horizon": 1,
+    "first_correct_after_reversal": null,
+    "recovery_observed": false
+  },
+  {
+    "arm": "D",
+    "return_code": 0,
+    "balanced_accuracy": 0.5,
+    "scheduled_accuracy": 0.5,
+    "accuracy_given_publication": 0.5,
+    "publication_coverage": 1.0,
+    "dispositions": {
+      "published": 4
+    },
+    "wrong_consensus_beats": 0,
+    "longest_wrong_consensus": 0,
+    "label_entropy_bits": 1.0,
+    "symbol_origin_entropy_bits": 1.0,
+    "distinct_symbol_origins": 2,
+    "per_beat": [
+      {
+        "beat": 0,
+        "correct": 1,
+        "wrong_consensus": false
+      },
+      {
+        "beat": 1,
+        "correct": 1,
+        "wrong_consensus": false
+      }
+    ],
+    "recovery_beats": null,
+    "recovery_horizon": 1,
+    "first_correct_after_reversal": 1,
+    "recovery_observed": false
+  },
+  {
+    "arm": "E",
+    "return_code": 0,
+    "balanced_accuracy": 0.25,
+    "scheduled_accuracy": 0.25,
+    "accuracy_given_publication": 0.3333333333333333,
+    "publication_coverage": 0.75,
+    "dispositions": {
+      "published": 3,
+      "missed": 1
+    },
+    "wrong_consensus_beats": 0,
+    "longest_wrong_consensus": 0,
+    "label_entropy_bits": 0.9182958340544896,
+    "symbol_origin_entropy_bits": 0.9182958340544896,
+    "distinct_symbol_origins": 2,
+    "per_beat": [
+      {
+        "beat": 0,
+        "correct": 1,
+        "wrong_consensus": false
+      },
+      {
+        "beat": 1,
+        "correct": 0,
+        "wrong_consensus": false
+      }
+    ],
+    "recovery_beats": null,
+    "recovery_horizon": 1,
+    "first_correct_after_reversal": null,
+    "recovery_observed": false
+  }
+]

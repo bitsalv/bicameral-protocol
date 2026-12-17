@@ -1,0 +1,573 @@
+{
+  "prefix": "f6e2b67e-",
+  "runs": {
+    "one": {
+      "Calls": 0,
+      "Head": "1b2141c40acbf4113a8e84db228dfdd093b3b96ceaa118b3cb563e217189d14c",
+      "Reason": "",
+      "Reserved": 0,
+      "Status": "completed",
+      "Steps": 1,
+      "Tokens": 0
+    },
+    "partition": {
+      "Calls": 0,
+      "Head": "8f43d52d695aeb1e374930ff19cb3afb709346ee89c28347f5a132acae9a20e4",
+      "Reason": "",
+      "Reserved": 0,
+      "Status": "completed",
+      "Steps": 240,
+      "Tokens": 0
+    },
+    "reference": {
+      "Calls": 0,
+      "Head": "bf4fcf98fc1a25449e69302d04b62d17537e70c32a13bd54ddbb0c43a1a71ec1",
+      "Reason": "",
+      "Reserved": 0,
+      "Status": "completed",
+      "Steps": 240,
+      "Tokens": 0
+    },
+    "repeat": {
+      "Calls": 0,
+      "Head": "277ad39c78488b2ea5c2d7b3b94d87d8a945a816a6d0fdaf7664e54cbce7f329",
+      "Reason": "",
+      "Reserved": 0,
+      "Status": "completed",
+      "Steps": 240,
+      "Tokens": 0
+    },
+    "stop": {
+      "Calls": 0,
+      "Head": "aadaff626abef66fc59a52f0f8c924c8b8354114b2935b24fff5dda02d169e4a",
+      "Reason": "operator or global stop",
+      "Reserved": 0,
+      "Status": "stopped",
+      "Steps": 0,
+      "Tokens": 0
+    },
+    "gemma": {
+      "Calls": 6,
+      "Head": "7dbbb9019176bf8d480665393463c3a0ca53c4e9eba752e809383add884f12f4",
+      "Reason": "",
+      "Reserved": 3078,
+      "Status": "completed",
+      "Steps": 240,
+      "Tokens": 258
+    },
+    "fixed0": {
+      "Calls": 0,
+      "Head": "06867deadd95a90b3a4fa8ad63c0dd7e88d2167ab2613fcaaf268c9c13c1cbd9",
+      "Reason": "",
+      "Reserved": 0,
+      "Status": "completed",
+      "Steps": 240,
+      "Tokens": 0
+    },
+    "adaptive0": {
+      "Calls": 0,
+      "Head": "c4edf4e0cd1df91cdd271e5e6debfb94b47c06d0abddce63d345d8b7c49886dc",
+      "Reason": "",
+      "Reserved": 0,
+      "Status": "completed",
+      "Steps": 240,
+      "Tokens": 0
+    },
+    "fixed1": {
+      "Calls": 0,
+      "Head": "9e0cc201b18851933521dbcf9d5d2a095378395f23bd60c632a5a33b5b835f0f",
+      "Reason": "",
+      "Reserved": 0,
+      "Status": "completed",
+      "Steps": 240,
+      "Tokens": 0
+    },
+    "adaptive1": {
+      "Calls": 0,
+      "Head": "a16604d89c712d3f1559e676e895c002160e10e0f89047ed920870d364fbffe4",
+      "Reason": "",
+      "Reserved": 0,
+      "Status": "completed",
+      "Steps": 240,
+      "Tokens": 0
+    },
+    "fixed2": {
+      "Calls": 0,
+      "Head": "65f1f3b70db6c76f5fb6263e3f7be775cd9efd1c3c3f66901dc79850055fc203",
+      "Reason": "",
+      "Reserved": 0,
+      "Status": "completed",
+      "Steps": 240,
+      "Tokens": 0
+    },
+    "adaptive2": {
+      "Calls": 0,
+      "Head": "8120dd9788a881a50f35feb6bb75b470c2ebdba908c44fca50a3bca4c51e783f",
+      "Reason": "",
+      "Reserved": 0,
+      "Status": "completed",
+      "Steps": 240,
+      "Tokens": 0
+    },
+    "fixed3": {
+      "Calls": 0,
+      "Head": "9c347116f5bac0a86fc3b71e7406fc4d339a899234e5fcd72e503c246e0e2e6b",
+      "Reason": "",
+      "Reserved": 0,
+      "Status": "completed",
+      "Steps": 240,
+      "Tokens": 0
+    },
+    "adaptive3": {
+      "Calls": 0,
+      "Head": "f32a890079f804d619b018991a9c852debff42672ffd51e07e421f22c67fd98f",
+      "Reason": "",
+      "Reserved": 0,
+      "Status": "completed",
+      "Steps": 240,
+      "Tokens": 0
+    },
+    "fixed4": {
+      "Calls": 0,
+      "Head": "1ca7653375e42165a258fd8e7ed68a7be4fb53849222d5bb2a5cec37d4b58287",
+      "Reason": "",
+      "Reserved": 0,
+      "Status": "completed",
+      "Steps": 240,
+      "Tokens": 0
+    },
+    "adaptive4": {
+      "Calls": 0,
+      "Head": "e6bb35d70c692220afa67c7319935458e484139ae95a1782a46ea25e1ba3b7b5",
+      "Reason": "",
+      "Reserved": 0,
+      "Status": "completed",
+      "Steps": 240,
+      "Tokens": 0
+    },
+    "fixed5": {
+      "Calls": 0,
+      "Head": "fb3063dfaff6ffb4dfe032d8696a476d1e5ef6998d70f5ca9b5dc0ba34521c09",
+      "Reason": "",
+      "Reserved": 0,
+      "Status": "completed",
+      "Steps": 240,
+      "Tokens": 0
+    },
+    "adaptive5": {
+      "Calls": 0,
+      "Head": "2a94c87ac44a792b85283eee3397ab034a1c9b2b6a86c437bcfb4a80b991ac37",
+      "Reason": "",
+      "Reserved": 0,
+      "Status": "completed",
+      "Steps": 240,
+      "Tokens": 0
+    },
+    "fixed6": {
+      "Calls": 0,
+      "Head": "daebf665cc189b516f3e864ff338fc08f526eae85b996e06833d4c5505891b41",
+      "Reason": "",
+      "Reserved": 0,
+      "Status": "completed",
+      "Steps": 240,
+      "Tokens": 0
+    },
+    "adaptive6": {
+      "Calls": 0,
+      "Head": "fa0cdbd70823b0c37e3e8a35a647aea4342462672136e53cbd32e2dec16b326b",
+      "Reason": "",
+      "Reserved": 0,
+      "Status": "completed",
+      "Steps": 240,
+      "Tokens": 0
+    },
+    "fixed7": {
+      "Calls": 0,
+      "Head": "d5ea9546ed10828eed809bda651a8146c370e0a76e9ca8ac1776cbb2a0604860",
+      "Reason": "",
+      "Reserved": 0,
+      "Status": "completed",
+      "Steps": 240,
+      "Tokens": 0
+    },
+    "adaptive7": {
+      "Calls": 0,
+      "Head": "7ca1813536d6b73002097831b926ea42faa4c9cd86ed481bcdf51b5863675c15",
+      "Reason": "",
+      "Reserved": 0,
+      "Status": "completed",
+      "Steps": 240,
+      "Tokens": 0
+    },
+    "fixed8": {
+      "Calls": 0,
+      "Head": "c25fead7d67f35c51805455c0beaea304937175f5367985939d9e0e630463478",
+      "Reason": "",
+      "Reserved": 0,
+      "Status": "completed",
+      "Steps": 240,
+      "Tokens": 0
+    },
+    "adaptive8": {
+      "Calls": 0,
+      "Head": "9ce299e2ae069f89a1acc62d3757869bf9de328640a871bf9dec6b8830bd2baf",
+      "Reason": "",
+      "Reserved": 0,
+      "Status": "completed",
+      "Steps": 240,
+      "Tokens": 0
+    },
+    "fixed9": {
+      "Calls": 0,
+      "Head": "4655f16016d9bafbec33e59c49b99085a3e53d21fff8ee9261801961351d5cb9",
+      "Reason": "",
+      "Reserved": 0,
+      "Status": "completed",
+      "Steps": 240,
+      "Tokens": 0
+    },
+    "adaptive9": {
+      "Calls": 0,
+      "Head": "751482a78976afce63b623fc2c247ed53160b6f43940cf3e7f1266b3b725170b",
+      "Reason": "",
+      "Reserved": 0,
+      "Status": "completed",
+      "Steps": 240,
+      "Tokens": 0
+    },
+    "fixed10": {
+      "Calls": 0,
+      "Head": "d94ecfc5432b70bb19742c75c11edf3939a7679db7df131103769c8183b01009",
+      "Reason": "",
+      "Reserved": 0,
+      "Status": "completed",
+      "Steps": 240,
+      "Tokens": 0
+    },
+    "adaptive10": {
+      "Calls": 0,
+      "Head": "57fba28f0cb4b14004f066b24478685162a9d7ae7fc9cac646751d72f9b1e717",
+      "Reason": "",
+      "Reserved": 0,
+      "Status": "completed",
+      "Steps": 240,
+      "Tokens": 0
+    },
+    "fixed11": {
+      "Calls": 0,
+      "Head": "52e98e4e901e1c8ef64a5ce66d9122afbc24571b64f41f1a305b5642c3fee46d",
+      "Reason": "",
+      "Reserved": 0,
+      "Status": "completed",
+      "Steps": 240,
+      "Tokens": 0
+    },
+    "adaptive11": {
+      "Calls": 0,
+      "Head": "8558749897675110849d27a9ef94064d5317cdea22a651d6fee3ed2a68fb3a1a",
+      "Reason": "",
+      "Reserved": 0,
+      "Status": "completed",
+      "Steps": 240,
+      "Tokens": 0
+    },
+    "fixed12": {
+      "Calls": 0,
+      "Head": "b17966402dd101abfb43ce7ef25c059148737dca7ebc2232370f0ac16b6cd437",
+      "Reason": "",
+      "Reserved": 0,
+      "Status": "completed",
+      "Steps": 240,
+      "Tokens": 0
+    },
+    "adaptive12": {
+      "Calls": 0,
+      "Head": "4d028f48b10adef2c54607836f868bc01a95e3469605f692628a7001ab1823c7",
+      "Reason": "",
+      "Reserved": 0,
+      "Status": "completed",
+      "Steps": 240,
+      "Tokens": 0
+    },
+    "fixed13": {
+      "Calls": 0,
+      "Head": "d9adc92e8e3b6f37566050d8c71f9780f4a85ab33940ebfe8e3efbf540be3336",
+      "Reason": "",
+      "Reserved": 0,
+      "Status": "completed",
+      "Steps": 240,
+      "Tokens": 0
+    },
+    "adaptive13": {
+      "Calls": 0,
+      "Head": "a5c57e432ee321d5c8ac9f25038d98d3a3a8d88ca616ec9672b2e26ed6fb682e",
+      "Reason": "",
+      "Reserved": 0,
+      "Status": "completed",
+      "Steps": 240,
+      "Tokens": 0
+    },
+    "fixed14": {
+      "Calls": 0,
+      "Head": "25654f9103607c4fdc1bebc777ce413425ede3c17f5177ef154f0f0f0d169c53",
+      "Reason": "",
+      "Reserved": 0,
+      "Status": "completed",
+      "Steps": 240,
+      "Tokens": 0
+    },
+    "adaptive14": {
+      "Calls": 0,
+      "Head": "398b363b999d972b6ce2f756f0fb84668c9611e5629533da349c1d448f7254fd",
+      "Reason": "",
+      "Reserved": 0,
+      "Status": "completed",
+      "Steps": 240,
+      "Tokens": 0
+    },
+    "fixed15": {
+      "Calls": 0,
+      "Head": "bf7595661bb8481cb0c334988d678108330c80d216b532f91eadcea94fae37c1",
+      "Reason": "",
+      "Reserved": 0,
+      "Status": "completed",
+      "Steps": 240,
+      "Tokens": 0
+    },
+    "adaptive15": {
+      "Calls": 0,
+      "Head": "b8f553dd823024cf6bbf29a09a9a520a7926e64c62d45575a6ff5d80b38e483a",
+      "Reason": "",
+      "Reserved": 0,
+      "Status": "completed",
+      "Steps": 240,
+      "Tokens": 0
+    },
+    "fixed16": {
+      "Calls": 0,
+      "Head": "50ba0cd931b391c2e91ce2b60cbc27d2b92f874d52e470da9762eb30f1d6d43c",
+      "Reason": "",
+      "Reserved": 0,
+      "Status": "completed",
+      "Steps": 240,
+      "Tokens": 0
+    },
+    "adaptive16": {
+      "Calls": 0,
+      "Head": "088e20cebfeb5fd43cb9187c12fcad5d632c91c05bb756ba38325c984e4945b9",
+      "Reason": "",
+      "Reserved": 0,
+      "Status": "completed",
+      "Steps": 240,
+      "Tokens": 0
+    },
+    "fixed17": {
+      "Calls": 0,
+      "Head": "454ade4beabfc430e6b140ec2db17ba3fdca3d31dde8a54a8740ca9df35758ae",
+      "Reason": "",
+      "Reserved": 0,
+      "Status": "completed",
+      "Steps": 240,
+      "Tokens": 0
+    },
+    "adaptive17": {
+      "Calls": 0,
+      "Head": "bb5a509651701048ab8eaf7e3effdf63bbaacb988c0a408624a8a63c723d9bb2",
+      "Reason": "",
+      "Reserved": 0,
+      "Status": "completed",
+      "Steps": 240,
+      "Tokens": 0
+    },
+    "fixed18": {
+      "Calls": 0,
+      "Head": "b03f8e913f265d8f421c62f537efc1b905130ed2a826956881ef1c6d0a0cdeaa",
+      "Reason": "",
+      "Reserved": 0,
+      "Status": "completed",
+      "Steps": 240,
+      "Tokens": 0
+    },
+    "adaptive18": {
+      "Calls": 0,
+      "Head": "6077d45147b72af8b3f4e1babb152c19a3928953d73b6f91424be2e452ac11a9",
+      "Reason": "",
+      "Reserved": 0,
+      "Status": "completed",
+      "Steps": 240,
+      "Tokens": 0
+    },
+    "fixed19": {
+      "Calls": 0,
+      "Head": "d9cecb1da0ffe64c868b85f01861dccc817e12a7365f15fb610a45f2f2175a86",
+      "Reason": "",
+      "Reserved": 0,
+      "Status": "completed",
+      "Steps": 240,
+      "Tokens": 0
+    },
+    "adaptive19": {
+      "Calls": 0,
+      "Head": "1f7bedf75d17f4225a9b4250f33895630b7502ae49ba8b7abf5dd57d54ee84f3",
+      "Reason": "",
+      "Reserved": 0,
+      "Status": "completed",
+      "Steps": 240,
+      "Tokens": 0
+    }
+  },
+  "paired": [
+    {
+      "seed": 0,
+      "changed": 0
+    },
+    {
+      "seed": 1,
+      "changed": 0
+    },
+    {
+      "seed": 2,
+      "changed": 0
+    },
+    {
+      "seed": 3,
+      "changed": 0
+    },
+    {
+      "seed": 4,
+      "changed": 0
+    },
+    {
+      "seed": 5,
+      "changed": 0
+    },
+    {
+      "seed": 6,
+      "changed": 0
+    },
+    {
+      "seed": 7,
+      "changed": 0
+    },
+    {
+      "seed": 8,
+      "changed": 0
+    },
+    {
+      "seed": 9,
+      "changed": 0
+    },
+    {
+      "seed": 10,
+      "changed": 0
+    },
+    {
+      "seed": 11,
+      "changed": 1
+    },
+    {
+      "seed": 12,
+      "changed": 33
+    },
+    {
+      "seed": 13,
+      "changed": 0
+    },
+    {
+      "seed": 14,
+      "changed": 1
+    },
+    {
+      "seed": 15,
+      "changed": 2
+    },
+    {
+      "seed": 16,
+      "changed": 0
+    },
+    {
+      "seed": 17,
+      "changed": 0
+    },
+    {
+      "seed": 18,
+      "changed": 0
+    },
+    {
+      "seed": 19,
+      "changed": 0
+    }
+  ],
+  "hybrid_changes": 3,
+  "model": {
+    "Name": "gemma4:latest",
+    "Digest": "c6eb396dbd5992bbe3f5cdb947e8bbc0ee413d7c17e2beaae69f5d569cf982eb",
+    "Size": 9608350718,
+    "remote_host": "",
+    "Details": {
+      "Format": "gguf"
+    }
+  },
+  "decisions": [
+    {
+      "T": 3,
+      "Agent": 4,
+      "Context": 0,
+      "A": 1,
+      "B": 2,
+      "ScoreA": 0.9998874811721097,
+      "ScoreB": 0.00011251882789029909,
+      "answer": "A"
+    },
+    {
+      "T": 9,
+      "Agent": 5,
+      "Context": 0,
+      "A": 2,
+      "B": 8,
+      "ScoreA": 0.15654025687906475,
+      "ScoreB": 0.8112207653520178,
+      "answer": "B"
+    },
+    {
+      "T": 10,
+      "Agent": 9,
+      "Context": 0,
+      "A": 4,
+      "B": 5,
+      "ScoreA": 0.999669945846791,
+      "ScoreB": 0.0001681538648904356,
+      "answer": "A"
+    },
+    {
+      "T": 12,
+      "Agent": 8,
+      "Context": 0,
+      "A": 4,
+      "B": 7,
+      "ScoreA": 0.028162612092000702,
+      "ScoreB": 0.9699069544009393,
+      "answer": "B"
+    },
+    {
+      "T": 13,
+      "Agent": 6,
+      "Context": 0,
+      "A": 7,
+      "B": 5,
+      "ScoreA": 0.49543600570601226,
+      "ScoreB": 0.21578837378528867,
+      "answer": "A"
+    },
+    {
+      "T": 14,
+      "Agent": 8,
+      "Context": 0,
+      "A": 4,
+      "B": 7,
+      "ScoreA": 0.003137120045894182,
+      "ScoreB": 0.9964449413782799,
+      "answer": "B"
+    }
+  ]
+}

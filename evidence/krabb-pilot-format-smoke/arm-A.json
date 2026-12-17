@@ -1,0 +1,49 @@
+{
+  "arm": "A",
+  "manifest": {
+    "PeriodMS": 50000,
+    "EpochUnixMS": 1797462212311,
+    "Members": [
+      {
+        "ID": "anna"
+      },
+      {
+        "ID": "bruno"
+      }
+    ]
+  },
+  "rows": [
+    {
+      "actor": "anna",
+      "beat": 0,
+      "deadline_ms": 1797462262311,
+      "disposition": "published",
+      "elapsed_seconds": 10.614389959,
+      "answer": "east"
+    },
+    {
+      "actor": "anna",
+      "beat": 1,
+      "deadline_ms": 1797462312311,
+      "disposition": "missed",
+      "elapsed_seconds": 12.219117208,
+      "invalid_response": true
+    },
+    {
+      "actor": "bruno",
+      "beat": 0,
+      "deadline_ms": 1797462262311,
+      "disposition": "published",
+      "elapsed_seconds": 11.073799833,
+      "answer": "west"
+    },
+    {
+      "actor": "bruno",
+      "beat": 1,
+      "deadline_ms": 1797462312311,
+      "disposition": "missed",
+      "elapsed_seconds": 15.717992792000004,
+      "invalid_response": true
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "seed": 20261217,
+  "requested_arms": [
+    "B",
+    "F"
+  ],
+  "beats": 6,
+  "actors": [
+    "anna",
+    "bruno"
+  ],
+  "noise_bp": 2500,
+  "clock_seed": 5,
+  "period_ms": 50000,
+  "scenario": "reversal",
+  "measured_model_digest": "c6eb396dbd5992bbe3f5cdb947e8bbc0ee413d7c17e2beaae69f5d569cf982eb",
+  "revision": "5b582164fb542845f10ce8fc462e4f795aed4642",
+  "dirty_worktree": true,
+  "artifact_sha256": {
+    "scripts/run_paired_pilot.py": "8fc064206e248f16b9e727f7775a7898b429f7bea13fdf2edb1449e9bec28cf8",
+    "scripts/krabb_direct_baselines.py": "6e2ed7090c361d4af24a69381f5873cdfd1d843d0bb05c567b18d9c26631399c",
+    "scripts/krabb_native_swarm.py": "c91e945fe5280f3d7f1eedf1c4e07c218961fdd75588647a481d77d9272eef9a",
+    "scripts/krabb_native_commit.py": "dc57c98b4f179575259f1e193d7f67913f791dee685760d729c9e236612e0076",
+    "scripts/score_native_trial.py": "f91b469c06486e19cc4a4d7ae6f8e5b1a2eb4af78ae32b29a6800a73a483ae88",
+    "bin/bicameral-peer": "c21d87db0cd7699c1b0f1acb3e4223530b7b919f8d7c3beecef17c1437818900",
+    "plugin/bin/krabb-plugin-bicameral": "36a838134cdbf812f3bb26b7d38d61c90f8f2873cfdaea1ff8ba6dd7701a7292"
+  },
+  "purpose": "excluded feasibility pilot"
+}

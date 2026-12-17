@@ -1,0 +1,87 @@
+{
+  "treatment": "F",
+  "control": "G",
+  "metrics": {
+    "accuracy": {
+      "seeds": 3,
+      "effect": 0.05555555555555558,
+      "interval": [
+        0.0,
+        0.16666666666666674
+      ]
+    },
+    "capped_recovery_beats": {
+      "seeds": 3,
+      "effect": 0,
+      "interval": [
+        0,
+        0
+      ]
+    },
+    "coverage": {
+      "seeds": 3,
+      "effect": -0.02777777777777779,
+      "interval": [
+        -0.08333333333333337,
+        0.0
+      ]
+    },
+    "post_reversal_accuracy": {
+      "seeds": 3,
+      "effect": 0.3333333333333333,
+      "interval": [
+        0.0,
+        0.6666666666666666
+      ]
+    },
+    "recovery_fraction": {
+      "seeds": 3,
+      "effect": 0,
+      "interval": [
+        0,
+        0
+      ]
+    },
+    "wrong_consensus": {
+      "seeds": 3,
+      "effect": -0.3333333333333333,
+      "interval": [
+        -1,
+        0
+      ]
+    }
+  },
+  "per_seed": [
+    {
+      "seed": 71101,
+      "repeats": 1,
+      "accuracy": 0.0,
+      "capped_recovery_beats": 0,
+      "coverage": -0.08333333333333337,
+      "post_reversal_accuracy": 0.6666666666666666,
+      "recovery_fraction": 0,
+      "wrong_consensus": -1
+    },
+    {
+      "seed": 71102,
+      "repeats": 1,
+      "accuracy": 0.0,
+      "capped_recovery_beats": 0,
+      "coverage": 0.0,
+      "post_reversal_accuracy": 0.0,
+      "recovery_fraction": 0,
+      "wrong_consensus": 0
+    },
+    {
+      "seed": 71103,
+      "repeats": 1,
+      "accuracy": 0.16666666666666674,
+      "capped_recovery_beats": 0,
+      "coverage": 0.0,
+      "post_reversal_accuracy": 0.33333333333333337,
+      "recovery_fraction": 0,
+      "wrong_consensus": 0
+    }
+  ],
+  "bootstrap_seed": 2026
+}

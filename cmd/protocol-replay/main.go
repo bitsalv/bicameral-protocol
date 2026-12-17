@@ -31,7 +31,7 @@ func checkKeys(d *json.Decoder, depth int) error {
 				return fmt.Errorf("invalid or duplicate JSON key %v", key)
 			}
 			switch name {
-			case "Manifest", "Events", "Version", "Seed", "EpochUnixMS", "PeriodMS", "Members", "Edges",
+			case "Manifest", "Events", "Previous", "Successor", "PreviousSignature", "SuccessorSignature", "Version", "Seed", "EpochUnixMS", "PeriodMS", "Members", "Edges", "VoicePolicy", "EvaluatorKey", "Outcome", "Decision", "Task", "Attestation", "Action", "ConfidenceBP", "MeasuredUnixMS",
 				"ID", "Key", "Mind", "Actor", "Kind", "Seq", "Beat", "Prev", "To", "Label", "Learned", "Cut", "Signature", "Meta", "Inventory", "Proposal":
 			default:
 				return fmt.Errorf("unknown JSON key %q", name)
@@ -54,16 +54,61 @@ func checkKeys(d *json.Decoder, depth int) error {
 	return err
 }
 
+func verifyRotation(path string) error {
+	f, err := os.Open(path)
+	if err != nil {
+		return err
+	}
+	defer f.Close()
+	const limit = 1 << 20
+	raw, err := io.ReadAll(io.LimitReader(f, limit+1))
+	if err != nil {
+		return err
+	}
+	if len(raw) > limit {
+		return fmt.Errorf("rotation proof exceeds size limit")
+	}
+	if err := checkKeys(json.NewDecoder(bytes.NewReader(raw)), 0); err != nil {
+		return err
+	}
+	dec := json.NewDecoder(bytes.NewReader(raw))
+	dec.DisallowUnknownFields()
+	var rotation protocol.Rotation
+	if err := dec.Decode(&rotation); err != nil {
+		return err
+	}
+	if err := dec.Decode(new(json.RawMessage)); err != io.EOF {
+		return fmt.Errorf("expected exactly one rotation proof")
+	}
+	if err := rotation.Verify(); err != nil {
+		return err
+	}
+	return json.NewEncoder(os.Stdout).Encode(map[string]any{
+		"Actor": rotation.Actor, "PreviousMind": rotation.Previous.ID(),
+		"SuccessorMind": rotation.Successor.ID(), "Verified": true})
+}
+
 func run() error {
+	if len(os.Args) == 3 && os.Args[1] == "--verify-rotation" {
+		return verifyRotation(os.Args[2])
+	}
+
+	if len(os.Args) == 3 && os.Args[1] == "--snapshot" {
+		state, err := protocol.ReplaySnapshot(os.Args[2])
+		if err != nil {
+			return err
+		}
+		return json.NewEncoder(os.Stdout).Encode(state)
+	}
 	if len(os.Args) != 2 {
-		return fmt.Errorf("usage: protocol-replay BUNDLE.json")
+		return fmt.Errorf("usage: protocol-replay BUNDLE.json | --snapshot INDEX.json | --verify-rotation PROOF.json")
 	}
 	f, err := os.Open(os.Args[1])
 	if err != nil {
 		return err
 	}
 	defer f.Close()
-	const limit = 16 << 20
+	const limit = 32 << 20
 	raw, err := io.ReadAll(io.LimitReader(f, limit+1))
 	if err != nil {
 		return err

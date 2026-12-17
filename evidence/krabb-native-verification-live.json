@@ -1,0 +1,131 @@
+{
+  "tool_dispatch_verified": true,
+  "signed_fixture": {
+    "Manifest": {
+      "Version": "bicameral/0.1-slow",
+      "Seed": 5,
+      "PeriodMS": 50000,
+      "EpochUnixMS": 1797460396315,
+      "Members": [
+        {
+          "ID": "anna",
+          "Key": "295b0a13e4d41647ecb3d127a85eb22dc0a9832102721c4e56c6549577e0e447"
+        },
+        {
+          "ID": "bruno",
+          "Key": "a19fec7e302cd92bc8a6b4c564adecfac21bc151b20e4f6827ce8524f792b8a7"
+        }
+      ],
+      "Edges": [
+        [
+          "anna",
+          "bruno"
+        ]
+      ]
+    },
+    "Event": {
+      "Actor": "anna",
+      "Beat": 1,
+      "Cut": [
+        "74883eb2263a88e4b4eba65558a6ddf06caec12b3f9bd48cc994aad79143ce35"
+      ],
+      "ID": "48f52272ac60d8940c3c719e5d2a2ecb5ad8df46163c4a6bfe3c7ea1c5de6b9c",
+      "Kind": "decision",
+      "Label": "",
+      "Learned": "ad3ba59bb021f5e9a45f9f1442e1733ab4106b06ff5e8083d816debaef2e67f0",
+      "Meta": {
+        "Inventory": [
+          "74883eb2263a88e4b4eba65558a6ddf06caec12b3f9bd48cc994aad79143ce35",
+          "ad3ba59bb021f5e9a45f9f1442e1733ab4106b06ff5e8083d816debaef2e67f0"
+        ],
+        "Proposal": "ad3ba59bb021f5e9a45f9f1442e1733ab4106b06ff5e8083d816debaef2e67f0"
+      },
+      "Mind": "75f9b6bd12c8d3352908813db1964716a7947927d49be3a45771d44145d58d35",
+      "Prev": "ad3ba59bb021f5e9a45f9f1442e1733ab4106b06ff5e8083d816debaef2e67f0",
+      "Seq": 2,
+      "Signature": "89ed9f863fbc42b992803cbc36fe9587afd100ab5e2064ae37444a662a991b4242b010a86a5e373b9fbe104fff0158195babc84d720ec94f1ef0083df4ea1e0a",
+      "To": "bruno"
+    }
+  },
+  "conversation_seconds": 31.513757249999998,
+  "receipt_seconds": 28.464289,
+  "listen_seconds": 18.939733,
+  "peer_commit_round_trip_seconds": 0.02001,
+  "reply_mentions_id": true,
+  "retry_after_peer_restart": true,
+  "changed_choice_rejected": true,
+  "foreign_context_rejected": true,
+  "choice": "A",
+  "signature_verified": true,
+  "signature_mutation_rejected": true,
+  "private_judgment": "east",
+  "voice_label": "west",
+  "frame": {
+    "DissonanceBP": 3000,
+    "Reflective": false,
+    "SensitivityBP": 6000,
+    "VoiceWeightBP": 6000
+  },
+  "replay_dependencies": [
+    {
+      "Actor": "anna",
+      "Beat": 0,
+      "Cut": [],
+      "ID": "ad3ba59bb021f5e9a45f9f1442e1733ab4106b06ff5e8083d816debaef2e67f0",
+      "Kind": "signal",
+      "Label": "east",
+      "Learned": "",
+      "Mind": "75f9b6bd12c8d3352908813db1964716a7947927d49be3a45771d44145d58d35",
+      "Prev": "",
+      "Seq": 1,
+      "Signature": "5c9cca1bd8a5bd5f96087e58a80baa70d4724f83a047079f0f23fd5e5385e3941dd8b393135d4fb7ab0717f2b57af61302e3285c26c7d3afe58d9721da0e8d0d",
+      "To": "bruno"
+    },
+    {
+      "Actor": "bruno",
+      "Beat": 0,
+      "Cut": [],
+      "ID": "74883eb2263a88e4b4eba65558a6ddf06caec12b3f9bd48cc994aad79143ce35",
+      "Kind": "decision",
+      "Label": "west",
+      "Learned": "",
+      "Mind": "75f9b6bd12c8d3352908813db1964716a7947927d49be3a45771d44145d58d35",
+      "Prev": "",
+      "Seq": 1,
+      "Signature": "320e565082a8f2625aa2513cc98608d5fea01fc421b3f15e64cdc901dcc4fc78f19417b24f41da50a31b1ff90fc7a6178edba93dcdc9a7aded82eeb4316ea807",
+      "To": "anna"
+    }
+  ],
+  "post_decision_signal": null,
+  "verification_receipt": {
+    "task": {
+      "CostLimit": 1,
+      "Evidence": [
+        "74883eb2263a88e4b4eba65558a6ddf06caec12b3f9bd48cc994aad79143ce35"
+      ],
+      "Expected": "fresh-local-observation",
+      "ExpiresUnixMS": 1797460556315,
+      "ID": "761ce832f4622601cf2d4639feb658582ae64fc988af5b523b0a1d1cc0467a46",
+      "Mission": "sensor-audit",
+      "Question": "Check whether a fresh local observation supports the private judgment or the neighborhood voice.",
+      "Version": "sensor-verification/0.1",
+      "Voice": "20d51aaae35efd1ed07411cf4b6b3f91241b810c1764b3d4d06207b6c026855c"
+    },
+    "outcome": {
+      "Action": "48f52272ac60d8940c3c719e5d2a2ecb5ad8df46163c4a6bfe3c7ea1c5de6b9c:761ce832f4622601cf2d4639feb658582ae64fc988af5b523b0a1d1cc0467a46",
+      "Attestation": {
+        "Action": "48f52272ac60d8940c3c719e5d2a2ecb5ad8df46163c4a6bfe3c7ea1c5de6b9c:761ce832f4622601cf2d4639feb658582ae64fc988af5b523b0a1d1cc0467a46",
+        "ConfidenceBP": 9900,
+        "Label": "west",
+        "MeasuredUnixMS": 1797460479868,
+        "Signature": "f370adb8e1c2f18191f4a52aea7690e0bfe46abc09bf87db2b7cebd12da1b1c4080655d53f322be296baa4cb249e09ba4269ac90123e88ec68dbbd89c35ecc05"
+      },
+      "Observation": {
+        "ConfidenceBP": 9900,
+        "Label": "west"
+      },
+      "RecordedUnixMS": 1797460480456
+    },
+    "evaluator_key": "f9a422e8b7806dac4321da3011e39cf965e5fbde365f2dde7054b77216f0310e"
+  }
+}

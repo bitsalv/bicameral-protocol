@@ -1,0 +1,85 @@
+{
+  "arm": "F",
+  "manifest": {
+    "Version": "bicameral/0.1-slow",
+    "Seed": 2,
+    "PeriodMS": 45000,
+    "EpochUnixMS": 1797461048355,
+    "Members": [
+      {
+        "ID": "anna",
+        "Key": "f783247ad18f9f531e5684012df16dac96e3e864d5cafcb41bdaf7a564215e87"
+      },
+      {
+        "ID": "bruno",
+        "Key": "42a8604ecaa1d347d936467b5ab40e48d2ced997c15f184060f2cbada3f13d30"
+      }
+    ],
+    "Edges": [
+      [
+        "anna",
+        "bruno"
+      ]
+    ]
+  },
+  "rows": [
+    {
+      "actor": "anna",
+      "beat": 0,
+      "deadline_ms": 1797461093355,
+      "disposition": "published",
+      "event": {
+        "Actor": "anna",
+        "Beat": 0,
+        "Cut": [],
+        "ID": "6ad9c33bd7ff078c1fbb46c688e6434ab49d81e80d7dbb02f55e1a6860ff9612",
+        "Kind": "decision",
+        "Label": "east",
+        "Learned": "",
+        "Meta": {
+          "Inventory": [],
+          "Proposal": ""
+        },
+        "Mind": "5ffe3dbc3d0ff5cc859ed07c6399e85f683591df5530f39e7cb9d2a68671e562",
+        "Prev": "",
+        "Seq": 1,
+        "Signature": "647ecb88713b446a3b4be1766468a55bb50750b9f3f0e80ee4f4e0914af6f46c313e5a728ae11c55175fc47d2c2ab08dec0db5d2ef37c2619904fd60688e4800",
+        "To": "bruno"
+      }
+    },
+    {
+      "actor": "bruno",
+      "beat": 0,
+      "deadline_ms": 1797461093355,
+      "disposition": "published",
+      "event": {
+        "Actor": "bruno",
+        "Beat": 0,
+        "Cut": [],
+        "ID": "f97d25850f551dfd2e0599a86f1ebc309750c4055d1baaf1677f84ddfc1d064f",
+        "Kind": "decision",
+        "Label": "west",
+        "Learned": "",
+        "Meta": {
+          "Inventory": [],
+          "Proposal": ""
+        },
+        "Mind": "5ffe3dbc3d0ff5cc859ed07c6399e85f683591df5530f39e7cb9d2a68671e562",
+        "Prev": "",
+        "Seq": 1,
+        "Signature": "94871f54fd3b2652fdec1f48bc489f40d608cb95efe76c912e991e6eefa4b20177c9f1b86a05b4ba584cd8861313e8eeda8e68b54d5661183849cb8448b61d03",
+        "To": "anna"
+      }
+    }
+  ],
+  "binary_sha256": {
+    "peer": "3f4853276a6431812db5c48a9e9c6720a893b0b0e35036ceab2e8f6d05b5596c",
+    "plugin": "aafdb1ac9a11f693fc91900d2215b5b1332620e447f09a352efceced5f71f271"
+  },
+  "shared_public_events": 2,
+  "replay_agrees": true,
+  "signatures_verified": 2,
+  "model_decisions": 2,
+  "scheduled": 2,
+  "healthy_target_met": null
+}

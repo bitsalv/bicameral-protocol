@@ -1,0 +1,44 @@
+[
+  {
+    "arm": "G",
+    "seed": 71101,
+    "repeat": 0,
+    "trial": "seed-71101-repeat-0/arm-G.json",
+    "truth": "seed-71101-repeat-0/truth.json"
+  },
+  {
+    "arm": "F",
+    "seed": 71101,
+    "repeat": 0,
+    "trial": "seed-71101-repeat-0/arm-F.json",
+    "truth": "seed-71101-repeat-0/truth.json"
+  },
+  {
+    "arm": "G",
+    "seed": 71102,
+    "repeat": 0,
+    "trial": "seed-71102-repeat-0/arm-G.json",
+    "truth": "seed-71102-repeat-0/truth.json"
+  },
+  {
+    "arm": "F",
+    "seed": 71102,
+    "repeat": 0,
+    "trial": "seed-71102-repeat-0/arm-F.json",
+    "truth": "seed-71102-repeat-0/truth.json"
+  },
+  {
+    "arm": "G",
+    "seed": 71103,
+    "repeat": 0,
+    "trial": "seed-71103-repeat-0/arm-G.json",
+    "truth": "seed-71103-repeat-0/truth.json"
+  },
+  {
+    "arm": "F",
+    "seed": 71103,
+    "repeat": 0,
+    "trial": "seed-71103-repeat-0/arm-F.json",
+    "truth": "seed-71103-repeat-0/truth.json"
+  }
+]

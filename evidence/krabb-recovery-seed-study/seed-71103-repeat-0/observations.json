@@ -1,0 +1,54 @@
+{
+  "anna": [
+    {
+      "Label": "east",
+      "ConfidenceBP": 7500
+    },
+    {
+      "Label": "east",
+      "ConfidenceBP": 7500
+    },
+    {
+      "Label": "east",
+      "ConfidenceBP": 7500
+    },
+    {
+      "Label": "west",
+      "ConfidenceBP": 7500
+    },
+    {
+      "Label": "west",
+      "ConfidenceBP": 7500
+    },
+    {
+      "Label": "west",
+      "ConfidenceBP": 7500
+    }
+  ],
+  "bruno": [
+    {
+      "Label": "west",
+      "ConfidenceBP": 7500
+    },
+    {
+      "Label": "west",
+      "ConfidenceBP": 7500
+    },
+    {
+      "Label": "east",
+      "ConfidenceBP": 7500
+    },
+    {
+      "Label": "west",
+      "ConfidenceBP": 7500
+    },
+    {
+      "Label": "east",
+      "ConfidenceBP": 7500
+    },
+    {
+      "Label": "west",
+      "ConfidenceBP": 7500
+    }
+  ]
+}

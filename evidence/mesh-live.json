@@ -1,0 +1,28 @@
+{
+  "ManifestsEqual": true,
+  "IndependentStates": true,
+  "RestartVerified": true,
+  "Direct": "754d1ba40e848505d81388317611cbe3cd5115d5b463b47d13a4693d2a224e25",
+  "East": "2306b9a21845cb1a2eff8352bcbc837fac18825135f489c9ef14921e5c11e41d",
+  "West": "b20a5bc3515a40c98af980e079f003cf73afeeda2ce6a6dd0255e38b3ab51a26",
+  "Before": "0f4539a87ff8a10ea770c0fa2ce95d309264d5cf36d4436c8a2bb652d1b1adf0",
+  "After": "df358df540f1142c069b04ece0040c392248d1052c4537bdd8efc1616b23edee",
+  "HistoricalVoice": {
+    "ID": "bee77f1af4e962b2abaf2f9994aa7ed837b1815b2d57b29316302baa165d016e",
+    "Scores": []
+  },
+  "LaterVoice": {
+    "ID": "322b57c8555b9d16e925197b94371799d48c7899e7b80d1e76a130b1cc0c25cd",
+    "Scores": [
+      {
+        "Count": 1,
+        "Symbol": "754d1ba40e848505d81388317611cbe3cd5115d5b463b47d13a4693d2a224e25"
+      },
+      {
+        "Count": 1,
+        "Symbol": "b20a5bc3515a40c98af980e079f003cf73afeeda2ce6a6dd0255e38b3ab51a26"
+      }
+    ]
+  },
+  "MergedEvents": 5
+}

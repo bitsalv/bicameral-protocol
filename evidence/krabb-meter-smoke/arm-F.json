@@ -1,0 +1,177 @@
+{
+  "arm": "F",
+  "manifest": {
+    "Version": "bicameral/0.1-slow",
+    "Seed": 5,
+    "PeriodMS": 50000,
+    "EpochUnixMS": 1797503698825,
+    "Members": [
+      {
+        "ID": "anna",
+        "Key": "f34e7c4155f5fa3c99f1911f16a8151729a7e4f3a29fffbc1912c653610c9d62"
+      },
+      {
+        "ID": "bruno",
+        "Key": "983a6ad354e8b9bc81fb2f9696c114738765041722aff3117fbcffbac0bc15e9"
+      }
+    ],
+    "Edges": [
+      [
+        "anna",
+        "bruno"
+      ]
+    ]
+  },
+  "outage_observed": null,
+  "inference_usage": {
+    "anna": [
+      {
+        "route": "/api/chat",
+        "started_unix_ns": 1797503700314677000,
+        "http_status": 200,
+        "prompt_eval_count": 4453,
+        "eval_count": 32,
+        "load_duration": 19079083,
+        "prompt_eval_duration": 11506444000,
+        "eval_duration": 1818681000,
+        "total_duration": 14567552708,
+        "stream_finished": true,
+        "finished_unix_ns": 1797503714896126000
+      },
+      {
+        "route": "/api/chat",
+        "started_unix_ns": 1797503715313044000,
+        "http_status": 200,
+        "prompt_eval_count": 4741,
+        "eval_count": 65,
+        "load_duration": 5241000,
+        "prompt_eval_duration": 12471828000,
+        "eval_duration": 3780132000,
+        "total_duration": 19303834333,
+        "stream_finished": true,
+        "finished_unix_ns": 1797503734620569000
+      },
+      {
+        "route": "/api/chat",
+        "started_unix_ns": 1797503735061788000,
+        "http_status": 200,
+        "prompt_eval_count": 4887,
+        "eval_count": 14,
+        "load_duration": 3995416,
+        "prompt_eval_duration": 1380042000,
+        "eval_duration": 657663000,
+        "total_duration": 7197877875,
+        "stream_finished": true,
+        "finished_unix_ns": 1797503742261402000
+      }
+    ],
+    "bruno": [
+      {
+        "route": "/api/chat",
+        "started_unix_ns": 1797503700745294000,
+        "http_status": 200,
+        "prompt_eval_count": 4453,
+        "eval_count": 51,
+        "load_duration": 1907875,
+        "prompt_eval_duration": 417924000,
+        "eval_duration": 2821338000,
+        "total_duration": 17511088583,
+        "stream_finished": true,
+        "finished_unix_ns": 1797503718257759000
+      },
+      {
+        "route": "/api/chat",
+        "started_unix_ns": 1797503718719818000,
+        "http_status": 200,
+        "prompt_eval_count": 4763,
+        "eval_count": 77,
+        "load_duration": 4620500,
+        "prompt_eval_duration": 974248000,
+        "eval_duration": 4363237000,
+        "total_duration": 21403696125,
+        "stream_finished": true,
+        "finished_unix_ns": 1797503740125260000
+      },
+      {
+        "route": "/api/chat",
+        "started_unix_ns": 1797503740940585000,
+        "http_status": 200,
+        "prompt_eval_count": 4925,
+        "eval_count": 13,
+        "load_duration": 12443916,
+        "prompt_eval_duration": 1481258000,
+        "eval_duration": 626051000,
+        "total_duration": 3510626583,
+        "stream_finished": true,
+        "finished_unix_ns": 1797503744453099000
+      }
+    ]
+  },
+  "rows": [
+    {
+      "actor": "anna",
+      "beat": 0,
+      "deadline_ms": 1797503748825,
+      "disposition": "published",
+      "elapsed_seconds": 44.257919,
+      "tool_calls": 2,
+      "receipt_seconds": 36.060176,
+      "event": {
+        "Actor": "anna",
+        "Beat": 0,
+        "Cut": [],
+        "ID": "65eecd6e3f83316e7f45587fb44af26c905be482245db2b8ebcee8f6df56738d",
+        "Kind": "decision",
+        "Label": "east",
+        "Learned": "",
+        "Meta": {
+          "Inventory": [],
+          "Proposal": ""
+        },
+        "Mind": "26809ded544a75bcb20b41c64ab729021c970757f7d18d187b41b9a23d1d81d1",
+        "Prev": "",
+        "Seq": 1,
+        "Signature": "6ebdece1639e838035a4174f288c6808ee6cb746078a29a9f69ee41baeb99288031d3c8c91f3635ac8fe0e158a608bebbe554e1beaf885d3f62b9cd397936705",
+        "To": "bruno"
+      }
+    },
+    {
+      "actor": "bruno",
+      "beat": 0,
+      "deadline_ms": 1797503748825,
+      "disposition": "published",
+      "elapsed_seconds": 46.284263,
+      "tool_calls": 2,
+      "receipt_seconds": 41.836844,
+      "event": {
+        "Actor": "bruno",
+        "Beat": 0,
+        "Cut": [],
+        "ID": "db33321167a012b934b2ec58a6477cb01cefb6ba19c539d5c28f291785d0470e",
+        "Kind": "decision",
+        "Label": "west",
+        "Learned": "",
+        "Meta": {
+          "Inventory": [],
+          "Proposal": ""
+        },
+        "Mind": "26809ded544a75bcb20b41c64ab729021c970757f7d18d187b41b9a23d1d81d1",
+        "Prev": "",
+        "Seq": 1,
+        "Signature": "ae3b45613394f32bd5a4d7b73f51851310c79585b4e92891ee3a5b59f8061c84a1ee2b0b51acf518f5cbba672d96ca78b7e4885634a309e2aa002368bc9eea0b",
+        "To": "anna"
+      }
+    }
+  ],
+  "dependencies": [],
+  "binary_sha256": {
+    "peer": "a5fb6e2b241e9da7ff1da5348ec86c2f89f935417fa0a05e6278d88e87f46ebd",
+    "plugin": "12ecb2c54a24a3e66cab1a587c9756bb2b4dc32ae53aa1626fbe74715656a2a8"
+  },
+  "shared_public_events": 2,
+  "replay_agrees": true,
+  "signatures_verified": 2,
+  "model_decisions": 2,
+  "scheduled": 2,
+  "healthy_target_met": null
+}

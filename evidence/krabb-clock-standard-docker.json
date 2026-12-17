@@ -1,0 +1,101 @@
+{
+  "Agents": [
+    "anna",
+    "carla"
+  ],
+  "Decisions": 10,
+  "Matched": 9,
+  "ObservationBaseline": 8,
+  "Truth": [
+    "east",
+    "east",
+    "west",
+    "west",
+    "west"
+  ],
+  "StartBeat": 2,
+  "VoiceChoices": 1,
+  "PeersAgreeOnSignedReplay": true,
+  "Turns": [
+    {
+      "Actor": "anna",
+      "Beat": 2,
+      "Observation": "east",
+      "Output": "east",
+      "Reason": "local-observation",
+      "Event": "ffff8f3bfd3634595419d7bf0b210425cda1f38b19b7de29da3710c5869949d2"
+    },
+    {
+      "Actor": "carla",
+      "Beat": 2,
+      "Observation": "east",
+      "Output": "east",
+      "Reason": "local-observation",
+      "Event": "291371d76340d28341d9a893e4fe57172281f7a91a318d871014204fbe355bc3"
+    },
+    {
+      "Actor": "anna",
+      "Beat": 3,
+      "Observation": "east",
+      "Output": "east",
+      "Reason": "local-observation",
+      "Event": "a176db9cdd6fd77daeb4dc4f7ebd5c0a7807607c107405ac4956e63639738bc7"
+    },
+    {
+      "Actor": "carla",
+      "Beat": 3,
+      "Observation": "west",
+      "Output": "east",
+      "Reason": "collective-voice",
+      "Event": "475adb6a664dd1b1e6726018fcfff2b4cda227e7a777811d77a13ab1cce26fed"
+    },
+    {
+      "Actor": "anna",
+      "Beat": 4,
+      "Observation": "west",
+      "Output": "west",
+      "Reason": "local-observation",
+      "Event": "19e3283af5e20da6a784644fc83f6e5e3eaa1bc7d02f7e79b62af6952063f19c"
+    },
+    {
+      "Actor": "carla",
+      "Beat": 4,
+      "Observation": "east",
+      "Output": "east",
+      "Reason": "local-observation",
+      "Event": "aa18808426962109e25440268615c5e66da05cf56cc38c1f6c6b105cdae66ac1"
+    },
+    {
+      "Actor": "anna",
+      "Beat": 5,
+      "Observation": "west",
+      "Output": "west",
+      "Reason": "local-observation",
+      "Event": "fb8776e8a4c6cc6bdd4169167970ab1e4f9866b71ee1518e0ce69898c79ee8ec"
+    },
+    {
+      "Actor": "carla",
+      "Beat": 5,
+      "Observation": "west",
+      "Output": "west",
+      "Reason": "local-observation",
+      "Event": "50b4d4ad222fd757123c5e2fe47bac9772262eb6770127c9284be16f4e2a5000"
+    },
+    {
+      "Actor": "anna",
+      "Beat": 6,
+      "Observation": "west",
+      "Output": "west",
+      "Reason": "local-observation",
+      "Event": "43b0bd94344eb612642691269bd3e4f55f5a2ddb769bd3105f8a186322ceeed7"
+    },
+    {
+      "Actor": "carla",
+      "Beat": 6,
+      "Observation": "west",
+      "Output": "west",
+      "Reason": "local-observation",
+      "Event": "97e1f9e654ebb2bf1b28930a29657e8c2eeaffbf89b6fff51fef4170c4e64b0f"
+    }
+  ]
+}

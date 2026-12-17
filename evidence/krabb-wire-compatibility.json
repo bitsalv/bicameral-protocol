@@ -1,0 +1,29 @@
+{
+  "legacy_revision": "5b582164fb542845f10ce8fc462e4f795aed4642",
+  "legacy_fields_match": true,
+  "additional_projection_fields": [
+    "Emissions"
+  ],
+  "profiles": {
+    "clock-slow": {
+      "old_reader_rejects": true,
+      "current_reader_accepts": true
+    },
+    "clock-staggered": {
+      "old_reader_rejects": true,
+      "current_reader_accepts": true
+    },
+    "clock-segmented": {
+      "old_reader_rejects": true,
+      "current_reader_accepts": true
+    },
+    "voice-origin": {
+      "old_reader_rejects": true,
+      "current_reader_accepts": true
+    },
+    "calibration": {
+      "old_reader_rejects": true,
+      "current_reader_accepts": true
+    }
+  }
+}
