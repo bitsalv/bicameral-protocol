@@ -17,6 +17,7 @@ class OllamaMeter:
                 max_calls is not None and (max_calls < 1 or max_generated < 1)):
             raise ValueError("set both positive inference limits")
         self._metrics = []
+        self._pending = {}
         self._admitted = 0
         self._lock = Lock()
         meter = self
@@ -70,6 +71,10 @@ class OllamaMeter:
                     body = self.budgeted_body(body, metric)
                     if body is None:
                         return
+                request = object()
+                if tracked:
+                    with meter._lock:
+                        meter._pending[request] = dict(metric, stream_finished=False, pending=True)
                 connection = HTTPConnection("127.0.0.1", provider_port, timeout=120)
                 response = None
                 pending = bytearray()
@@ -117,6 +122,7 @@ class OllamaMeter:
                     if tracked:
                         metric["finished_unix_ns"] = time.time_ns()
                         with meter._lock:
+                            del meter._pending[request]
                             meter._metrics.append(metric)
 
         self._server = ThreadingHTTPServer(("127.0.0.1",0),Handler)
@@ -129,7 +135,8 @@ class OllamaMeter:
 
     def metrics(self):
         with self._lock:
-            return [dict(row) for row in self._metrics]
+            rows = [*self._metrics, *self._pending.values()]
+            return [dict(row) for row in sorted(rows, key=lambda row: row["started_unix_ns"])]
 
     def close(self):
         self._server.shutdown()

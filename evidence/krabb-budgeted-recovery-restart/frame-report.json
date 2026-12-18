@@ -1,0 +1,124 @@
+[
+  {
+    "seed": 72313,
+    "scheduled": 12,
+    "actors": [
+      {
+        "actor": "anna",
+        "signed_decisions": 6,
+        "signed_proposals": 4,
+        "agreements": 0,
+        "disagreements": 4,
+        "published_label_changes": 2,
+        "reflective_decisions": 2,
+        "transitions": [
+          {
+            "beat": 4,
+            "entered": true,
+            "dissonance_bp": 6570
+          }
+        ]
+      },
+      {
+        "actor": "bruno",
+        "signed_decisions": 6,
+        "signed_proposals": 5,
+        "agreements": 1,
+        "disagreements": 4,
+        "published_label_changes": 3,
+        "reflective_decisions": 2,
+        "transitions": [
+          {
+            "beat": 4,
+            "entered": true,
+            "dissonance_bp": 6570
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "seed": 72319,
+    "scheduled": 12,
+    "actors": [
+      {
+        "actor": "anna",
+        "signed_decisions": 6,
+        "signed_proposals": 1,
+        "agreements": 0,
+        "disagreements": 1,
+        "published_label_changes": 3,
+        "reflective_decisions": 0,
+        "transitions": []
+      },
+      {
+        "actor": "bruno",
+        "signed_decisions": 6,
+        "signed_proposals": 3,
+        "agreements": 1,
+        "disagreements": 2,
+        "published_label_changes": 3,
+        "reflective_decisions": 0,
+        "transitions": []
+      }
+    ]
+  },
+  {
+    "seed": 72337,
+    "scheduled": 12,
+    "actors": [
+      {
+        "actor": "anna",
+        "signed_decisions": 6,
+        "signed_proposals": 3,
+        "agreements": 1,
+        "disagreements": 2,
+        "published_label_changes": 5,
+        "reflective_decisions": 0,
+        "transitions": []
+      },
+      {
+        "actor": "bruno",
+        "signed_decisions": 6,
+        "signed_proposals": 3,
+        "agreements": 1,
+        "disagreements": 2,
+        "published_label_changes": 3,
+        "reflective_decisions": 0,
+        "transitions": []
+      }
+    ]
+  },
+  {
+    "seed": 72341,
+    "scheduled": 12,
+    "actors": [
+      {
+        "actor": "anna",
+        "signed_decisions": 6,
+        "signed_proposals": 3,
+        "agreements": 2,
+        "disagreements": 1,
+        "published_label_changes": 3,
+        "reflective_decisions": 0,
+        "transitions": []
+      },
+      {
+        "actor": "bruno",
+        "signed_decisions": 6,
+        "signed_proposals": 5,
+        "agreements": 2,
+        "disagreements": 3,
+        "published_label_changes": 2,
+        "reflective_decisions": 1,
+        "transitions": [
+          {
+            "beat": 5,
+            "entered": true,
+            "dissonance_bp": 6570
+          }
+        ]
+      }
+    ]
+  }
+]

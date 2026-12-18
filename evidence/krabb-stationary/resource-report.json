@@ -1,0 +1,52 @@
+{
+  "order_counts": {
+    "F": 1
+  },
+  "post_hoc_sensor_reference": {
+    "scheduled": 8,
+    "correct": 5,
+    "post_reversal_slots": 0,
+    "post_reversal_correct": 0
+  },
+  "arms": [
+    {
+      "arm": "F",
+      "scheduled": 8,
+      "dispositions": {
+        "published": 8
+      },
+      "trials": [
+        {
+          "seed": 73013,
+          "repeat": 0,
+          "slots": 8,
+          "dispositions": {
+            "published": 8
+          },
+          "scheduled_accuracy": 0.75
+        }
+      ],
+      "inference": {
+        "admitted_calls": 24,
+        "budget_denied_calls": 0,
+        "observed_generation_violations": 0,
+        "prompt_tokens": 112873,
+        "generated_tokens": 1047,
+        "load_duration_ns": 88884750,
+        "prompt_eval_duration_ns": 117853327999,
+        "eval_duration_ns": 61977506998,
+        "total_duration_ns": 338974699542
+      },
+      "published_answers_vs_sensors": {
+        "matched": 7,
+        "changed": 1,
+        "corrected": 1,
+        "spoiled": 0
+      },
+      "recorded_stream_accounting_complete": true,
+      "tail_accounting_note": "A trial may end before a pending stream reaches the usage log.",
+      "median_published_receipt_seconds": 38.160004,
+      "timed_out_slot_late_completions_seconds": []
+    }
+  ]
+}

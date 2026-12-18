@@ -1,0 +1,61 @@
+{
+  "arm": "F",
+  "manifest": {
+    "Version": "bicameral/0.1-slow",
+    "Seed": 5,
+    "PeriodMS": 50000,
+    "EpochUnixMS": 1797538864400,
+    "Members": [
+      {
+        "ID": "anna",
+        "Key": "1f66bbe3a78c50b00fd11fcec913401e96356aa5914bf09231c12a31fc858aae"
+      },
+      {
+        "ID": "bruno",
+        "Key": "26ed72e154cb8d2f434ae193bde235adc49ac94875237dbca1e4d58e2a3035bf"
+      }
+    ],
+    "Edges": [
+      [
+        "anna",
+        "bruno"
+      ]
+    ]
+  },
+  "outage_observed": null,
+  "inference_usage": {
+    "anna": [],
+    "bruno": []
+  },
+  "rows": [
+    {
+      "actor": "anna",
+      "beat": 0,
+      "deadline_ms": 1797538914400,
+      "disposition": "missed",
+      "conversation_failed": "CalledProcessError",
+      "elapsed_seconds": 913.851361,
+      "tool_calls": 0
+    },
+    {
+      "actor": "bruno",
+      "beat": 0,
+      "deadline_ms": 1797538914400,
+      "disposition": "missed",
+      "conversation_failed": "CalledProcessError",
+      "elapsed_seconds": 914.020037,
+      "tool_calls": 0
+    }
+  ],
+  "dependencies": [],
+  "binary_sha256": {
+    "peer": "a5fb6e2b241e9da7ff1da5348ec86c2f89f935417fa0a05e6278d88e87f46ebd",
+    "plugin": "12ecb2c54a24a3e66cab1a587c9756bb2b4dc32ae53aa1626fbe74715656a2a8"
+  },
+  "shared_public_events": 0,
+  "replay_agrees": true,
+  "signatures_verified": 0,
+  "model_decisions": 0,
+  "scheduled": 2,
+  "healthy_target_met": null
+}

@@ -1,0 +1,52 @@
+{
+  "anna": [
+    {
+      "Label": "repair",
+      "ConfidenceBP": 7500,
+      "Alternatives": [
+        "dedupe-first",
+        "normalize-first"
+      ],
+      "Repair": {
+        "issue": "canonical-tags",
+        "requirement": "Trim surrounding whitespace before deduplication. Retain the first unique nonempty tag.",
+        "examples": [
+          [
+            "A",
+            "B",
+            ""
+          ]
+        ],
+        "candidates": {
+          "dedupe-first": "def repair(tags):\n    return [t.strip() for t in dict.fromkeys(tags) if t.strip()]\n",
+          "normalize-first": "def repair(tags):\n    return list(dict.fromkeys(t.strip() for t in tags if t.strip()))\n"
+        }
+      }
+    }
+  ],
+  "bruno": [
+    {
+      "Label": "repair",
+      "ConfidenceBP": 7500,
+      "Alternatives": [
+        "dedupe-first",
+        "normalize-first"
+      ],
+      "Repair": {
+        "issue": "canonical-tags",
+        "requirement": "Trim surrounding whitespace before deduplication. Retain the first unique nonempty tag.",
+        "examples": [
+          [
+            "A",
+            "B",
+            ""
+          ]
+        ],
+        "candidates": {
+          "dedupe-first": "def repair(tags):\n    return [t.strip() for t in dict.fromkeys(tags) if t.strip()]\n",
+          "normalize-first": "def repair(tags):\n    return list(dict.fromkeys(t.strip() for t in tags if t.strip()))\n"
+        }
+      }
+    }
+  ]
+}

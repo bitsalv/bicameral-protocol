@@ -1,0 +1,57 @@
+{
+  "order_counts": {
+    "F": 1
+  },
+  "post_hoc_sensor_reference": {
+    "scheduled": 24,
+    "correct": 15,
+    "post_reversal_slots": 18,
+    "post_reversal_correct": 11
+  },
+  "arms": [
+    {
+      "arm": "F",
+      "scheduled": 24,
+      "dispositions": {
+        "published": 24
+      },
+      "trials": [
+        {
+          "seed": 73009,
+          "repeat": 0,
+          "slots": 24,
+          "dispositions": {
+            "published": 24
+          },
+          "scheduled_accuracy": 0.625,
+          "post_reversal_accuracy": 0.6111111111111112,
+          "recovery_fraction": 0,
+          "capped_recovery_beats": 3
+        }
+      ],
+      "inference": {
+        "admitted_calls": 72,
+        "budget_denied_calls": 0,
+        "observed_generation_violations": 0,
+        "prompt_tokens": 338665,
+        "generated_tokens": 2982,
+        "load_duration_ns": 415321792,
+        "prompt_eval_duration_ns": 355034299000,
+        "eval_duration_ns": 184703504998,
+        "total_duration_ns": 1035343572330
+      },
+      "published_answers_vs_sensors": {
+        "matched": 24,
+        "changed": 0,
+        "corrected": 0,
+        "spoiled": 0
+      },
+      "recorded_stream_accounting_complete": true,
+      "tail_accounting_note": "A trial may end before a pending stream reaches the usage log.",
+      "median_published_receipt_seconds": 38.399925999999994,
+      "timed_out_slot_late_completions_seconds": [
+        0.534611
+      ]
+    }
+  ]
+}

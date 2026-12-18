@@ -1,0 +1,23 @@
+{
+  "action": "fe5daa5bd094868a1cfff9826ec2238e83b5e14e31cba948f1c618f5a6e5c16a:3ddbdb66436f01da9b82366a894d6d796ecc496f2336a0fb1a62f869902ee37f",
+  "missing_observation_slot_handled": true,
+  "paused_submission_rejected": true,
+  "peer_restarted": true,
+  "same_signed_ticket_reused": true,
+  "repeat_emitted_no_outcome": true,
+  "outcome": {
+    "Action": "fe5daa5bd094868a1cfff9826ec2238e83b5e14e31cba948f1c618f5a6e5c16a:3ddbdb66436f01da9b82366a894d6d796ecc496f2336a0fb1a62f869902ee37f",
+    "Observation": {
+      "Label": "west",
+      "ConfidenceBP": 9900
+    },
+    "RecordedUnixMS": 1797533387224,
+    "Attestation": {
+      "Action": "fe5daa5bd094868a1cfff9826ec2238e83b5e14e31cba948f1c618f5a6e5c16a:3ddbdb66436f01da9b82366a894d6d796ecc496f2336a0fb1a62f869902ee37f",
+      "Label": "west",
+      "ConfidenceBP": 9900,
+      "MeasuredUnixMS": 1797533386972,
+      "Signature": "901039c6b912a4a641ca48436272cf694fa8f5f51c21fb92074630796f47897c7c62975e9ba43f4fe5f07894bebfd99a523b7e22e8af37985fac758989526603"
+    }
+  }
+}

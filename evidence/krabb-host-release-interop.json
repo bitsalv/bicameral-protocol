@@ -1,0 +1,36 @@
+[
+  {
+    "version": {
+      "branch": null,
+      "channel": "stable",
+      "commit": "a4f2fb54c6ba2e9e8588c5f79d93cf393a9d3177",
+      "name": "krabb",
+      "version": "0.1.0"
+    },
+    "installation": false,
+    "tool_dispatch": false,
+    "rejection": "plugin declares Krabb 0.1.1 as the minimum host version"
+  },
+  {
+    "version": {
+      "branch": null,
+      "channel": "stable",
+      "commit": "711a2b67e38eea35f8409d8f5e1533b22082246c",
+      "name": "krabb",
+      "version": "0.1.1"
+    },
+    "installation": true,
+    "tool_dispatch": true,
+    "provider": "scripted-loopback-tool-caller",
+    "provider_calls": [
+      {
+        "rules_advertised": true,
+        "prior_tool_result": false
+      },
+      {
+        "rules_advertised": true,
+        "prior_tool_result": true
+      }
+    ]
+  }
+]

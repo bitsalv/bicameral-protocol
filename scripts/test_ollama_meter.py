@@ -2,7 +2,7 @@
 from http.client import HTTPConnection
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 import json
-from threading import Thread
+from threading import Event, Thread
 import unittest
 from unittest.mock import patch
 from urllib.error import HTTPError
@@ -76,6 +76,41 @@ class OllamaMeterTests(unittest.TestCase):
                 self.assertEqual(admitted, [20, 8])
                 self.assertTrue(meter.metrics()[-1]["budget_denied"])
             finally:
+                meter.close()
+                upstream.shutdown()
+
+
+    def test_usage_snapshot_retains_an_open_stream(self):
+        started, release = Event(), Event()
+
+        class SlowProvider(FakeProvider):
+            def do_POST(self):
+                self.rfile.read(int(self.headers["Content-Length"]))
+                self.send_response(200)
+                self.end_headers()
+                started.set()
+                if release.wait(5):
+                    self.wfile.write(b'{"done":true,"eval_count":3}\n')
+
+        with ThreadingHTTPServer(("127.0.0.1", 0), SlowProvider) as upstream:
+            Thread(target=upstream.serve_forever, daemon=True).start()
+            meter = OllamaMeter(upstream.server_port, max_calls=2, max_generated=20)
+            request = Request(meter.endpoint + "/api/chat", data=b'{"options":{}}')
+            response = urlopen(request, timeout=5)
+            try:
+                self.assertTrue(started.wait(5))
+                open_calls = meter.metrics()
+                self.assertEqual(len(open_calls), 1)
+                self.assertTrue(open_calls[0]["pending"])
+                self.assertFalse(open_calls[0]["stream_finished"])
+                release.set()
+                response.read()
+                done = meter.metrics()
+                self.assertEqual(done[0]["eval_count"], 3)
+                self.assertNotIn("pending", done[0])
+            finally:
+                release.set()
+                response.close()
                 meter.close()
                 upstream.shutdown()
 

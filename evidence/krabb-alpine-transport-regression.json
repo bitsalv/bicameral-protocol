@@ -1,0 +1,28 @@
+{
+  "Image": "bicameral-peer:local",
+  "ContainerNetwork": "bicameral-9e8731ec_mesh",
+  "NetworkDisconnection": true,
+  "SignedWhileDisconnected": [
+    "3ee148e4eb95852f9e89aa49f74b50315391143a56db281bec3a83abe2a0f58f",
+    "74861a1f31e11fe1f7897635a11694cf05abf51f4d7cd5e0442f07fe416d869a"
+  ],
+  "ReconciledAfterReconnect": true,
+  "UncredentialedProbeRejected": true,
+  "UncredentialedProbe": "Connecting to left:8443 (192.168.64.3:8443)\nwget: error getting response: Invalid argument",
+  "TLSRejection": "left-1  | 2026/12/17 18:45:17 http: TLS handshake error from 192.168.64.4:45868: tls: client didn't provide a certificate",
+  "StateAfterRestart": true,
+  "LeftOnly": "dc43cd17680e73f7b1be8530d69241579d30d9d71a6eb550a76b95c6912d57bc",
+  "RightOnly": "941a15bf9550019ec3832738211d586208923b360bb86b2310e12733ebd64011",
+  "SharedVoice": {
+    "ID": "3233dc9ce536dec5f89ae73a9d90badcebd80e0238e4b5e58336b383d2f118b0",
+    "Scores": [
+      {
+        "Symbol": "d9553389481229b78ba5326d6f49f2e8334258225202b30ffcf4c94e06fcf8d8",
+        "Count": 1
+      }
+    ]
+  },
+  "MetaweightOnBothPeers": 3000,
+  "ReceiverSensitivityBP": 5250,
+  "SignedReflectiveBirth": "ab52312421af0e9bd1fe89a730599cfc69c29e08f8fd62ac5e8df0864ef9b70f"
+}

@@ -1,0 +1,7 @@
+{
+  "signed_event": "b506c0b78e8d54d6500c445ea956bb5d09d2b0262430956e505efa45ef93e240",
+  "refused_before_open": true,
+  "admission_delay_ms": 575,
+  "both_replays_match": true,
+  "injection": "source snapshot preloaded with independently signed future record"
+}

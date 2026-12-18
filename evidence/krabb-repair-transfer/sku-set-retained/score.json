@@ -1,0 +1,35 @@
+{
+  "exit": 1,
+  "accepted": 0,
+  "scheduled": 2,
+  "published": 0,
+  "receipt_seconds": [],
+  "inference": {
+    "recorded_calls": 3,
+    "prompt_tokens": 14207,
+    "generated_tokens": 387,
+    "streams_with_counts": 3
+  },
+  "rows": [
+    {
+      "actor": "anna",
+      "beat": 0,
+      "issue": "sku-set",
+      "patch": "",
+      "approved": false,
+      "accepted": false,
+      "checks_passed": 0,
+      "checks_scheduled": 2
+    },
+    {
+      "actor": "bruno",
+      "beat": 0,
+      "issue": "sku-set",
+      "patch": "",
+      "approved": false,
+      "accepted": false,
+      "checks_passed": 0,
+      "checks_scheduled": 2
+    }
+  ]
+}

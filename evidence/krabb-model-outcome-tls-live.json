@@ -1,0 +1,15 @@
+{
+  "archived_native_model_event": "5ea99e3061ef42c7231c539e226a8065a98a1499a9f2f0c26c5621e9b4debf51",
+  "proof_records": 4,
+  "actor_frame": {
+    "SensitivityBP": 6000,
+    "VoiceWeightBP": 6000,
+    "DissonanceBP": 2100,
+    "Reflective": false,
+    "VerifiedReliabilityBP": 6237,
+    "HasVerifiedReliability": true,
+    "LastOutcomeBeat": 2
+  },
+  "independently_verified": true,
+  "independently_replicated": true
+}

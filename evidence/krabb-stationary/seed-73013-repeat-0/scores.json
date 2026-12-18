@@ -1,0 +1,50 @@
+[
+  {
+    "arm": "F",
+    "return_code": 0,
+    "balanced_accuracy": null,
+    "scheduled_accuracy": 0.75,
+    "accuracy_given_publication": 0.75,
+    "publication_coverage": 1.0,
+    "dispositions": {
+      "published": 8
+    },
+    "wrong_consensus_beats": 0,
+    "longest_wrong_consensus": 0,
+    "label_entropy_bits": 0.8112781244591328,
+    "symbol_origin_entropy_bits": 1.5,
+    "distinct_symbol_origins": 3,
+    "per_beat": [
+      {
+        "beat": 0,
+        "correct": 2,
+        "wrong_consensus": false
+      },
+      {
+        "beat": 1,
+        "correct": 1,
+        "wrong_consensus": false
+      },
+      {
+        "beat": 2,
+        "correct": 1,
+        "wrong_consensus": false
+      },
+      {
+        "beat": 3,
+        "correct": 2,
+        "wrong_consensus": false
+      }
+    ],
+    "inference": {
+      "recorded_calls": 24,
+      "calls_with_token_counts": 24,
+      "admitted_calls": 24,
+      "budget_denied_calls": 0,
+      "observed_generation_violations": 0,
+      "prompt_tokens": 112873,
+      "generated_tokens": 1047,
+      "token_accounting_complete": true
+    }
+  }
+]

@@ -138,3 +138,84 @@ Verify a stopped peer's complete backup before bringing it online with
 `bin/protocol-replay --snapshot PATH_TO_MESH_JSON`. Keep the sibling
 `.segments` directory beside the index. The command checks digests,
 signatures and dependencies and prints the reconstructed projection.
+
+## Executor recovery and native replay over TLS
+
+In the [executor recovery test](../evidence/krabb-sensor-executor-recovery-live.json),
+a live peer dispatched one committed task. While the peer was paused, the
+executor persisted its signed evaluation and submission failed. After
+restarting the peer, a new executor process submitted the byte-identical
+ticket. Another restart of the executor produced no duplicate outcome, and
+the input journal's missing-observation slot was accounted for. The action
+selection in this failure fixture was scripted.
+
+The [native-outcome transport test](../evidence/krabb-model-outcome-tls-live.json)
+reused the signed records from the earlier live model run. An independent
+Node verifier checked the original signatures. The peer transferred the
+outcome and dependencies over mutual TLS, and both peers reconstructed
+verified reliability of 6237 basis points. The transport rerun reused the
+archived decisions and performed no new inference.
+
+```sh
+python3 scripts/mesh_sensor_recovery_live.py
+python3 scripts/mesh_outcome_live.py --native-evidence evidence/krabb-native-outcome-replay-live.json
+```
+
+## Archive checkpoint
+
+Stop the peer before creating or verifying a checkpoint. Store the JSON
+checkpoint independently of the backup so that it can serve as the trusted
+reference during recovery. The checkpoint fingerprints the replay projection,
+actor heads, and the exact native grant files for the mesh. Keep those
+files with the index and its referenced segments. The checkpoint contains
+digests rather than grant contents. Verification performs full cryptographic
+and causal replay and compares the resulting local state against the
+checkpoint. This is a lossless backup feature. Checkpoints retain all signed
+history and replay still processes that history.
+
+```sh
+bin/protocol-replay --create-checkpoint meshes/demo.json > demo.checkpoint.json
+bin/protocol-replay --verify-checkpoint meshes/demo.json demo.checkpoint.json
+```
+
+The [live backup check](../evidence/krabb-peer-checkpoint-live.json) reopened
+an actual peer journal after shutdown and rejected a copy with one native
+grant file absent. The segmented regression also builds a checkpoint
+past 4096 verified records.
+
+A [write benchmark](../evidence/segmented-append-benchmark.txt) measured the
+snapshot save from 8191 to 8192 signed events. The Apple M5 test host averaged
+44.3 ms and 7.8 MB of allocations across three operations. Fixture setup and
+the initial signing of those events are outside the timed section. Peak RSS
+and sustained write throughput require a workload-level measurement.
+
+## Source-attributed calibration
+
+The replay projection also reports `SourceReliability` by observer and
+originating actor in the evaluator context of the manifest. An eligible
+outcome credits or debits the winning symbol's origin. With origin-aware
+label aggregation it attributes one evaluation to each distinct actor
+whose symbol supported that winning label. Echoes from the same origin
+therefore contribute one evaluation. It records the last eligible beat
+and evaluation count. The same integer neutral prior, decay and bounded
+update apply independently per origin. Moving a report through another
+agent does not move verified credit to that intermediary.
+
+With two independently signed outcomes, a
+[live TLS test](../evidence/krabb-source-calibration-live.json) reconstructed
+3750 basis points for Bruno's earlier incorrect origin and 6250 for Carla's
+correct origin. The test used a signed Node fixture and two real peers.
+The agent's scoped view exposes the decayed scores. In the TLS run its
+view at beat 5 exposed Bruno at 4090 basis points and Carla at 6125,
+after decaying each score from its own last eligible beat. The projection is additive and preserves
+the signed bytes, original symbol metaweights and published voice decoder. Separate policies and
+held-out results are required to establish whether agents should use these
+estimates to change their future decisions.
+
+For a manifest with a pinned evaluator, pending feedback can be shown as
+deliberation evidence. Its authority affects subsequent native views once a
+signed record makes it eligible in replay. The frozen-authority condition
+keeps the neutral trust value and withholds feedback-derived scores and
+previous outcomes in model-facing views. The
+[source calibration test](../evidence/krabb-source-calibration-live.json)
+exercises that scoped view.

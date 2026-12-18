@@ -1,0 +1,41 @@
+{
+  "seed": 72313,
+  "order_seed": 15715868680043630264,
+  "requested_arms": [
+    "G",
+    "F"
+  ],
+  "beats": 6,
+  "actors": [
+    "anna",
+    "bruno"
+  ],
+  "noise_bp": 2500,
+  "clock_seed": 5,
+  "period_ms": 50000,
+  "scenario": "reversal",
+  "measured_model_digest": "c6eb396dbd5992bbe3f5cdb947e8bbc0ee413d7c17e2beaae69f5d569cf982eb",
+  "revision": "37642741bae66c4cdb91710fc5288e763041c581",
+  "dirty_worktree": true,
+  "artifact_sha256": {
+    "scripts/run_native_campaign.py": "654a216cc35b59258a53eb86660acc6509fa6c6fa54842155e16c98268b790e6",
+    "scripts/run_paired_pilot.py": "4131514f4fcf80244915a70e98b2da4e6c2f642246db6fb95d3217296b02f31d",
+    "scripts/krabb_turn_timing.py": "a20cf9cbc6455902f935531f5d3862e8cf2f560a8b33a3a80aeb5f8e8f4e031e",
+    "scripts/mesh_live.py": "a99d84948aac165057197c01efd1513e2c5f9d4888dbf00e7743fb0157c99208",
+    "scripts/sensor_attestation.py": "e70e5cec4aff17c0af9fa7f5bb87ee82cac6a92d8a3da3094e048ba6a26d3549",
+    "scripts/native_trial_inputs.py": "8a7e63d9311313fb3877d6e44a7ababa09e806810b7990efebe6755a754aeb01",
+    "scripts/ollama_meter.py": "1678eb0fc959d7d4fcca3e4e2e4323417f2b8ced5ce7f90df2aebabb4247572f",
+    "plugin/krabb-plugin.toml": "26dd63dca54c708e805287e222ec8ff32bbf2eb0f541eb63b745524a01410daf",
+    "scripts/krabb_direct_baselines.py": "68abd148636d066c455b6372e042fa59b2fce389c0f3dcbbcee93ea5bc6e3dab",
+    "scripts/krabb_native_swarm.py": "daa6b791e7dee51a036e663c67847c23cb501c16be0c77e219aa7b5b85a979c3",
+    "scripts/krabb_native_commit.py": "cdba3a9a7a150cb32af33064a4ae5dea2bde2a6c62cb7ddbba423969af8b3d61",
+    "scripts/score_native_trial.py": "e8cd2b3f7e325aa66e255a4c35e93de17a9c61c86546530dd5f5f90131547e42",
+    "bin/bicameral-peer": "a5fb6e2b241e9da7ff1da5348ec86c2f89f935417fa0a05e6278d88e87f46ebd",
+    "plugin/bin/krabb-plugin-bicameral": "12ecb2c54a24a3e66cab1a587c9756bb2b4dc32ae53aa1626fbe74715656a2a8"
+  },
+  "inference_budget": {
+    "calls_per_actor_run": 18,
+    "generated_per_call": 192
+  },
+  "purpose": "exploratory benchmark block"
+}

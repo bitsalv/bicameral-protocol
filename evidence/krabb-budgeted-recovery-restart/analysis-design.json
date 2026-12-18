@@ -1,0 +1,58 @@
+[
+  {
+    "arm": "G",
+    "seed": 72313,
+    "repeat": 0,
+    "trial": "seed-72313-repeat-0/arm-G.json",
+    "truth": "seed-72313-repeat-0/truth.json"
+  },
+  {
+    "arm": "F",
+    "seed": 72313,
+    "repeat": 0,
+    "trial": "seed-72313-repeat-0/arm-F.json",
+    "truth": "seed-72313-repeat-0/truth.json"
+  },
+  {
+    "arm": "F",
+    "seed": 72319,
+    "repeat": 0,
+    "trial": "seed-72319-repeat-0/arm-F.json",
+    "truth": "seed-72319-repeat-0/truth.json"
+  },
+  {
+    "arm": "G",
+    "seed": 72319,
+    "repeat": 0,
+    "trial": "seed-72319-repeat-0/arm-G.json",
+    "truth": "seed-72319-repeat-0/truth.json"
+  },
+  {
+    "arm": "G",
+    "seed": 72337,
+    "repeat": 0,
+    "trial": "seed-72337-repeat-0/arm-G.json",
+    "truth": "seed-72337-repeat-0/truth.json"
+  },
+  {
+    "arm": "F",
+    "seed": 72337,
+    "repeat": 0,
+    "trial": "seed-72337-repeat-0/arm-F.json",
+    "truth": "seed-72337-repeat-0/truth.json"
+  },
+  {
+    "arm": "F",
+    "seed": 72341,
+    "repeat": 0,
+    "trial": "seed-72341-repeat-0/arm-F.json",
+    "truth": "seed-72341-repeat-0/truth.json"
+  },
+  {
+    "arm": "G",
+    "seed": 72341,
+    "repeat": 0,
+    "trial": "seed-72341-repeat-0/arm-G.json",
+    "truth": "seed-72341-repeat-0/truth.json"
+  }
+]

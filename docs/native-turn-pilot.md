@@ -76,3 +76,10 @@ running provider after it became idle.
 Use `python3 scripts/krabb_cold_provider.py --idle-provider-port 11434`
 while the local provider has no loaded models. The command leaves the
 provider running. See the [provider counters](../evidence/krabb-cold-provider-live.json).
+
+The metered [software feasibility run](../evidence/krabb-native-software-repair/native-decisions.json)
+also observes late terminal responses with real local inference. During its
+second beat, an outstanding request for each actor completed 2.191 and
+8.194 seconds after the slot deadline. Both corresponding TUI calls recorded
+a timeout. The time deltas use the signed-slot deadline as the reference.
+Provider accounting for unfinished streams on the final beat is incomplete.

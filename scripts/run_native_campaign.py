@@ -34,15 +34,22 @@ def run_block(command, timeout):
     with subprocess.Popen(command, cwd=ROOT, start_new_session=True) as process:
         try:
             status = process.wait(timeout=timeout)
-        except subprocess.TimeoutExpired:
-            # Let the harness stop daemons and retain any completed evidence.
-            os.killpg(process.pid, signal.SIGINT)
-            try:
-                process.wait(timeout=30)
-            except subprocess.TimeoutExpired:
-                os.killpg(process.pid, signal.SIGTERM)
-                process.wait(timeout=10)
-            raise TimeoutError("campaign wall budget exhausted during a run")
+        except (KeyboardInterrupt, subprocess.TimeoutExpired) as event:
+            # The block is in its own process group. Its runners close the
+            # private provider proxies and stop their daemons on interruption.
+            for sig, grace in ((signal.SIGINT, 25), (signal.SIGTERM, 5), (signal.SIGKILL, 5)):
+                if process.poll() is not None:
+                    break
+                try:
+                    os.killpg(process.pid, sig)
+                    process.wait(timeout=grace)
+                except subprocess.TimeoutExpired:
+                    continue
+                except ProcessLookupError:
+                    break
+            if isinstance(event, KeyboardInterrupt):
+                raise
+            raise TimeoutError("campaign wall budget exhausted during a run") from event
         if status:
             raise subprocess.CalledProcessError(status, command)
 

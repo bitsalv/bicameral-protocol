@@ -108,7 +108,7 @@ def actor_loop(krabb, env, instance, actor, neighbor, stream, manifest, output=N
                     Actor=actor, Target=neighbor, Beat=beat, Observation=observation,
                     RequireJudgment=True, FreezeAuthority=arm == "D",
                     Mission=mission, EvaluatorKey=evaluator_key, InlineObservation=not mission,
-                    Alternatives=observation.get("Alternatives", []))))
+                    Alternatives=observation.get("Alternatives", []), AlternativesOnly="Repair" in observation)))
                 assert bound["beat"] == beat
                 remaining = max(.1, (deadline - time.time_ns() // 1_000_000) / 1000)
                 prompt = PROMPT + "\nPrivate sensor reading: " + encode(observation)
@@ -119,6 +119,11 @@ def actor_loop(krabb, env, instance, actor, neighbor, stream, manifest, output=N
                               "view token and an available choice whose output names a candidate patch, "
                               "or C to abstain. A signed patch label goes to an independent test executor.\n"
                               + encode(observation["Repair"]))
+                    if env.get("BICAMERAL_REPAIR_CONCISE") == "1":
+                        prompt = ("Immediately call bicameral_deliberate with the exact label of the best patch. "
+                                  "Then call bicameral_decide with the returned view token and the D or E "
+                                  "choice that names your patch, or C to pass. Use only these tool calls. "
+                                  "The requirement and approved patches are below.\n"+encode(observation["Repair"]))
                 if mission:
                     prompt = ("Call bicameral_observe. Call bicameral_deliberate with your private judgment "
                               "to reveal the voice. If a proposed sensor verification is useful, stage it "
@@ -199,6 +204,8 @@ def main():
                         help="Keep the first peer offline for most of beat 0, then restart it.")
     parser.add_argument("--actor-config", type=Path,
                         help="Run one independent actor with an existing local peer and Krabb home.")
+    parser.add_argument("--concise-repair", action="store_true",
+                        help="Use the narrowly formatted repair prompt for this benchmark run.")
     parser.add_argument("--max-provider-calls", type=int)
     parser.add_argument("--max-generated-per-call", type=int)
     args = parser.parse_args()
@@ -230,6 +237,8 @@ def main():
                                 max_generated=args.max_generated_per_call)
             cleanup.callback(meter.close)
             env["KRABB_OLLAMA_HOST"] = meter.endpoint
+            if args.concise_repair:
+                env["BICAMERAL_REPAIR_CONCISE"] = "1"
             meters.append(meter)
             peer = Peer(node / "peer", instance, home)
             cert, fingerprint = certificate(node, actor)

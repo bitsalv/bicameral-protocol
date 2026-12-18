@@ -34,10 +34,12 @@ type nativeGrant struct {
 	VoiceLabel                         string
 	ProposalAttached                   bool
 	Alternatives                       []string
+	AlternativesOnly                   bool `json:",omitempty"`
 	Signal                             *protocol.Intent
 	Mission                            string
 	EvaluatorKey                       string
 	VoiceReliabilityBP                 int
+	SourceReliabilityBP                map[string]int `json:",omitempty"`
 	DispatchedUnixMS                   int64
 	Task                               *agents.VerificationTask
 	TaskSelected                       bool
@@ -74,6 +76,7 @@ func (n *node) native(args []string, now time.Time) (any, error) {
 			FreezeAuthority   bool
 			InlineObservation bool
 			Alternatives      []string
+			AlternativesOnly  bool
 			Mission           string
 			EvaluatorKey      string
 		}
@@ -84,7 +87,8 @@ func (n *node) native(args []string, now time.Time) (any, error) {
 			(request.EvaluatorKey != "" && (request.Mission == "" || len(request.EvaluatorKey) != 64)) {
 			return nil, fmt.Errorf("verification requires a mission and private judgment")
 		}
-		if len(request.Alternatives) > 2 || len(request.Alternatives) > 0 && !request.RequireJudgment {
+		if len(request.Alternatives) > 2 || len(request.Alternatives) > 0 && !request.RequireJudgment ||
+			request.AlternativesOnly && len(request.Alternatives) == 0 {
 			return nil, fmt.Errorf("invalid authorized alternatives")
 		}
 		seen := map[string]bool{}
@@ -97,6 +101,14 @@ func (n *node) native(args []string, now time.Time) (any, error) {
 				return nil, err
 			}
 		}
+		result, err := n.store.Dispatch([]string{"agent-view", mesh, request.Actor}, false, now)
+		if err != nil {
+			return nil, err
+		}
+		view := result.(protocol.AgentView)
+		if request.EvaluatorKey != "" && view.EvaluatorKey != "" && request.EvaluatorKey != view.EvaluatorKey {
+			return nil, fmt.Errorf("verification evaluator does not match the manifest")
+		}
 		var previous *sensorOutcome
 		reliability := 5000
 		if request.Mission != "" {
@@ -106,18 +118,17 @@ func (n *node) native(args []string, now time.Time) (any, error) {
 				return nil, err
 			}
 		}
-		result, err := n.store.Dispatch([]string{"agent-view", mesh, request.Actor}, false, now)
-		if err != nil {
-			return nil, err
-		}
-		view := result.(protocol.AgentView)
-		if previous == nil && request.EvaluatorKey != "" && request.EvaluatorKey == view.EvaluatorKey &&
-			view.Frame.HasVerifiedReliability && !request.FreezeAuthority {
-			reliability = protocol.CalibrateVoice(view.Frame.VerifiedReliabilityBP,
-				view.Beat-view.Frame.LastOutcomeBeat, false, 0)
+		if request.EvaluatorKey != "" && request.EvaluatorKey == view.EvaluatorKey {
+			// A staged reading can inform deliberation. Its authority changes only
+			// after a signed decision records it in the replicated journal.
+			reliability = 5000
+			if view.Frame.HasVerifiedReliability {
+				reliability = protocol.CalibrateVoice(view.Frame.VerifiedReliabilityBP,
+					view.Beat-view.Frame.LastOutcomeBeat, false, 0)
+			}
 		}
 		if request.FreezeAuthority {
-			reliability = 5000
+			previous, reliability = nil, 5000
 		}
 		if view.Beat != request.Beat || view.Decided {
 			return nil, fmt.Errorf("decision slot unavailable")
@@ -129,10 +140,13 @@ func (n *node) native(args []string, now time.Time) (any, error) {
 		g = nativeGrant{Mesh: mesh, Session: session, Actor: request.Actor, Target: request.Target,
 			Beat: view.Beat, ClosesUnixMS: view.ClosesUnixMS, Observation: request.Observation, RequireJudgment: request.RequireJudgment, FreezeAuthority: request.FreezeAuthority,
 			Mission: request.Mission, PreviousOutcome: previous, EvaluatorKey: request.EvaluatorKey,
-			VoiceReliabilityBP: reliability, Alternatives: request.Alternatives}
+			VoiceReliabilityBP: reliability, Alternatives: request.Alternatives, AlternativesOnly: request.AlternativesOnly}
 		if request.InlineObservation && request.RequireJudgment {
 			g.Observed = true
-			g.PrivateOptions = map[string]string{g.Observation.Label: ""}
+			g.PrivateOptions = map[string]string{}
+			if !g.AlternativesOnly {
+				g.PrivateOptions[g.Observation.Label] = ""
+			}
 			for _, label := range g.Alternatives {
 				g.PrivateOptions[label] = ""
 			}
@@ -172,14 +186,17 @@ func (n *node) native(args []string, now time.Time) (any, error) {
 			if view.Beat != g.Beat || view.Decided {
 				return nil, fmt.Errorf("decision slot unavailable")
 			}
-			g.PrivateOptions = map[string]string{g.Observation.Label: ""}
+			g.PrivateOptions = map[string]string{}
+			if !g.AlternativesOnly {
+				g.PrivateOptions[g.Observation.Label] = ""
+			}
 			for _, label := range g.Alternatives {
 				g.PrivateOptions[label] = ""
 			}
 
 			for _, ref := range view.Inventory {
 				label := view.Labels[view.Known[ref]]
-				if label != "" && g.PrivateOptions[label] == "" {
+				if existing, allowed := g.PrivateOptions[label]; label != "" && existing == "" && (allowed || !g.AlternativesOnly) {
 					g.PrivateOptions[label] = ref
 				}
 			}
@@ -193,7 +210,11 @@ func (n *node) native(args []string, now time.Time) (any, error) {
 			labels = append(labels, label)
 		}
 		sort.Strings(labels)
-		return map[string]any{"observation": g.Observation, "available_labels": labels, "empty_label_abstains": true, "previous_verification": g.PreviousOutcome}, nil
+		previous := g.PreviousOutcome
+		if g.FreezeAuthority {
+			previous = nil
+		}
+		return map[string]any{"observation": g.Observation, "available_labels": labels, "empty_label_abstains": true, "previous_verification": previous}, nil
 	case "native-deliberate":
 		if len(args) != 5 {
 			return nil, fmt.Errorf("private judgment unavailable")
@@ -245,6 +266,13 @@ func (n *node) native(args []string, now time.Time) (any, error) {
 				id := string(rune('D' + index))
 				g.Options[id] = agents.ReportLabel(g.Options["C"], g.Target, label, "llm-authorized", view)
 			}
+			if g.AlternativesOnly {
+				delete(g.Options, "A")
+				delete(g.Options, "B")
+			}
+			if !g.FreezeAuthority {
+				g.SourceReliabilityBP = view.SourceReliabilityBP
+			}
 			g.VoiceLabel, g.ProposalAttached = "", false
 			if len(view.Voice.Scores) > 0 {
 				leading := view.Voice.Scores[0]
@@ -272,7 +300,7 @@ func (n *node) native(args []string, now time.Time) (any, error) {
 			if g.EvaluatorKey != "" && !g.FreezeAuthority {
 				g.Weight = min(10000, g.Weight*g.VoiceReliabilityBP/5000)
 			}
-			if g.EvaluatorKey != "" && view.EvaluatorKey == g.EvaluatorKey && g.PreviousOutcome != nil &&
+			if !g.FreezeAuthority && g.EvaluatorKey != "" && view.EvaluatorKey == g.EvaluatorKey && g.PreviousOutcome != nil &&
 				g.PreviousOutcome.Attestation != nil {
 				action := g.PreviousOutcome.Action
 				result, err := n.store.Dispatch([]string{"outcome-applied", mesh, action}, false, now)
@@ -309,9 +337,13 @@ func (n *node) native(args []string, now time.Time) (any, error) {
 		for id, candidate := range g.Options {
 			options[id] = candidate.Output
 		}
-		return map[string]any{"view": g.ViewID, "beat": g.Beat, "closes_unix_ms": g.ClosesUnixMS,
+		reply := map[string]any{"view": g.ViewID, "beat": g.Beat, "closes_unix_ms": g.ClosesUnixMS,
 			"observation": g.Observation, "voice_label": g.VoiceLabel, "voice_weight_bp": g.Weight, "choices": options,
-			"judgment_eligible_on_publication": g.ProposalAttached, "verification_task": g.Task, "verified_voice_reliability_bp": g.VoiceReliabilityBP}, nil
+			"judgment_eligible_on_publication": g.ProposalAttached, "verification_task": g.Task, "verified_voice_reliability_bp": g.VoiceReliabilityBP}
+		if !g.FreezeAuthority && len(g.SourceReliabilityBP) > 0 {
+			reply["source_reliability_bp"] = g.SourceReliabilityBP
+		}
+		return reply, nil
 	case "native-verify":
 		if len(args) != 6 || expired || n.paused() || g.Choice != "" || g.ViewID == "" ||
 			g.ViewID != args[4] || g.Task == nil || g.Task.ID != args[5] {
@@ -320,6 +352,9 @@ func (n *node) native(args []string, now time.Time) (any, error) {
 		g.TaskSelected = true
 		return map[string]any{"staged": g.Task.ID}, save()
 	case "native-signal":
+		if g.AlternativesOnly {
+			return nil, fmt.Errorf("signal unavailable for a restricted alternatives grant")
+		}
 		if len(args) != 4 || g.Turn == "" {
 			return nil, fmt.Errorf("bind the native turn before signaling")
 		}

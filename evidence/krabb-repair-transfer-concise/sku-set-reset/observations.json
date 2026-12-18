@@ -1,0 +1,50 @@
+{
+  "anna": [
+    {
+      "Label": "repair",
+      "ConfidenceBP": 7500,
+      "Alternatives": [
+        "sku-a",
+        "sku-b"
+      ],
+      "Repair": {
+        "issue": "sku-set",
+        "requirement": "Trim leading zeroes, then keep the first occurrence of each numeric SKU. All-zero codes become 0.",
+        "examples": [
+          [
+            "31",
+            "09"
+          ]
+        ],
+        "candidates": {
+          "sku-a": "def repair(items):\n    return list(dict.fromkeys(v.lstrip('0') or '0' for v in items))\n",
+          "sku-b": "def repair(items):\n    return [v.lstrip('0') or '0' for v in dict.fromkeys(items)]\n"
+        }
+      }
+    }
+  ],
+  "bruno": [
+    {
+      "Label": "repair",
+      "ConfidenceBP": 7500,
+      "Alternatives": [
+        "sku-b",
+        "sku-a"
+      ],
+      "Repair": {
+        "issue": "sku-set",
+        "requirement": "Trim leading zeroes, then keep the first occurrence of each numeric SKU. All-zero codes become 0.",
+        "examples": [
+          [
+            "31",
+            "09"
+          ]
+        ],
+        "candidates": {
+          "sku-b": "def repair(items):\n    return [v.lstrip('0') or '0' for v in dict.fromkeys(items)]\n",
+          "sku-a": "def repair(items):\n    return list(dict.fromkeys(v.lstrip('0') or '0' for v in items))\n"
+        }
+      }
+    }
+  ]
+}

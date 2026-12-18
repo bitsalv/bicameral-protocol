@@ -65,11 +65,12 @@ func GenerateKey(path string) (string, error) {
 // AgentView contains the actor's recent exchange evidence and cited voice.
 type AgentView struct {
 	LocalView
-	Frame        AgentFrame
-	Known        map[string]string
-	Labels       map[string]string
-	VoicePolicy  string `json:",omitempty"`
-	EvaluatorKey string `json:",omitempty"`
+	Frame               AgentFrame
+	Known               map[string]string
+	Labels              map[string]string
+	VoicePolicy         string         `json:",omitempty"`
+	EvaluatorKey        string         `json:",omitempty"`
+	SourceReliabilityBP map[string]int `json:",omitempty"`
 }
 
 type Store struct {
@@ -155,6 +156,12 @@ func (s Store) Dispatch(args []string, stopped bool, now time.Time) (any, error)
 			}
 			for _, score := range v.Voice.Scores {
 				limited.Labels[score.Symbol] = result.Symbols[score.Symbol]
+			}
+			if verified := result.SourceReliability[args[2]]; len(verified) > 0 {
+				limited.SourceReliabilityBP = make(map[string]int, len(verified))
+				for actor, source := range verified {
+					limited.SourceReliabilityBP[actor] = CalibrateVoice(source.ScoreBP, v.Beat-source.LastOutcomeBeat, false, 0)
+				}
 			}
 			return limited, nil
 		}

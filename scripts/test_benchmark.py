@@ -1,4 +1,5 @@
 """Regression checks for the benchmark's reproducible inputs and offline scoring."""
+import sys
 import unittest
 import time
 from pathlib import Path
@@ -7,7 +8,7 @@ from tempfile import TemporaryDirectory
 from compare_native_trials import estimate
 from native_trial_inputs import generate
 from krabb_direct_baselines import capture_report
-from run_native_campaign import balanced_order
+from run_native_campaign import balanced_order, run_block
 from krabb_native_swarm import LocalSensors
 from score_native_trial import score
 
@@ -38,6 +39,15 @@ class BenchmarkTests(unittest.TestCase):
         trial["rows"].append(trial["rows"][-1])
         with self.assertRaises(ValueError):
             score(trial, truth)
+
+    def test_recovery_separates_onset_from_confirmation(self):
+        members = [{"ID": "anna"}, {"ID": "bruno"}]
+        truth = dict(states=["west", "east", "east", "east"], reversal=1)
+        rows = [dict(actor=member["ID"], beat=beat, disposition="published", answer=label)
+                for beat, label in enumerate(truth["states"]) for member in members]
+        result = score(dict(arm="G", manifest={"Members": members}, rows=rows), truth)
+        self.assertEqual(result["recovery_beats"], 1)
+        self.assertEqual(result["recovery_confirmed_beats"], 3)
 
     def test_signed_report_follows_its_origin(self):
         source = dict(ID="one",Actor="anna",To="bruno",Beat=0,Label="east",Learned="")
@@ -83,6 +93,21 @@ class BenchmarkTests(unittest.TestCase):
         self.assertEqual(set(orders),{"FG","GF"})
         self.assertEqual(orders[0],orders[2])
         self.assertEqual(orders[1],orders[3])
+
+    def test_campaign_timeout_reaches_a_detached_block(self):
+        with TemporaryDirectory() as work:
+            marker = Path(work) / "stopped"
+            program = """import signal, sys, time
+from pathlib import Path
+def stop(signum, frame):
+    Path(sys.argv[1]).write_text('interrupted')
+    raise SystemExit(0)
+signal.signal(signal.SIGINT, stop)
+time.sleep(30)
+"""
+            with self.assertRaisesRegex(TimeoutError, "campaign wall budget"):
+                run_block([sys.executable, "-c", program, marker], 1)
+            self.assertEqual(marker.read_text(), "interrupted")
 
     def test_seed_based_intervals_do_not_use_slots_as_repeats(self):
         self.assertIsNone(estimate([.25],2026)["interval"])

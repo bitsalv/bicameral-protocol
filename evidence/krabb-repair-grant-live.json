@@ -1,0 +1,10 @@
+{
+  "denied_generic_observation": true,
+  "denied_copy_choice": true,
+  "denied_out_of_scope_signal": true,
+  "denied_writes_preserved_journal": true,
+  "inline_and_explicit_observation_checked": true,
+  "independent_signature_checks": 2,
+  "approved_patch": "e1d1001720f8c2a73670ae586f08d948d71817e008ac2a231f8665fb04201c4f",
+  "signed_pass": "ef4504b15f1dc3713f4f167213525b9f1214e11e6080fb99704f6e039305d605"
+}

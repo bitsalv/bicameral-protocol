@@ -18,8 +18,8 @@ def sha(path):
 
 
 @contextmanager
-def peer(binary, directory):
-    instance = "migration-" + uuid.uuid4().hex[:8]
+def peer(binary, directory, instance=None):
+    instance = instance or "migration-" + uuid.uuid4().hex[:8]
     env = dict(os.environ, BICAMERAL_INSTANCE=instance)
     with subprocess.Popen([binary, "serve"], cwd=directory, env=env,
                           stdout=subprocess.PIPE, text=True) as server:

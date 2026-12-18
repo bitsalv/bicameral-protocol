@@ -1,0 +1,60 @@
+{
+  "anna": [
+    {
+      "Label": "repair",
+      "ConfidenceBP": 7500,
+      "Alternatives": [
+        "address-b",
+        "address-a"
+      ],
+      "Repair": {
+        "issue": "address-list",
+        "requirement": "Trim and lowercase each address, then keep the first instance of each nonempty result.",
+        "examples": [
+          [
+            "A@x",
+            "B@x"
+          ]
+        ],
+        "candidates": {
+          "address-b": "def repair(items):\n    return list(dict.fromkeys(v.strip().lower() for v in items if v.strip()))\n",
+          "address-a": "def repair(items):\n    return [v.strip().lower() for v in dict.fromkeys(items) if v.strip()]\n"
+        },
+        "past_verified_outcome": {
+          "requirement": "Trim surrounding whitespace before deduplication. Retain the first unique nonempty tag.",
+          "chosen_patch": "def repair(tags):\n    return [t.strip() for t in dict.fromkeys(tags) if t.strip()]\n",
+          "acceptance": "rejected"
+        }
+      }
+    }
+  ],
+  "bruno": [
+    {
+      "Label": "repair",
+      "ConfidenceBP": 7500,
+      "Alternatives": [
+        "address-b",
+        "address-a"
+      ],
+      "Repair": {
+        "issue": "address-list",
+        "requirement": "Trim and lowercase each address, then keep the first instance of each nonempty result.",
+        "examples": [
+          [
+            "A@x",
+            "B@x"
+          ]
+        ],
+        "candidates": {
+          "address-b": "def repair(items):\n    return list(dict.fromkeys(v.strip().lower() for v in items if v.strip()))\n",
+          "address-a": "def repair(items):\n    return [v.strip().lower() for v in dict.fromkeys(items) if v.strip()]\n"
+        },
+        "past_verified_outcome": {
+          "requirement": "Trim surrounding whitespace before deduplication. Retain the first unique nonempty tag.",
+          "chosen_patch": "def repair(tags):\n    return list(dict.fromkeys(t.strip() for t in tags if t.strip()))\n",
+          "acceptance": "accepted"
+        }
+      }
+    }
+  ]
+}

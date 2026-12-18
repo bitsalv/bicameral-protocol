@@ -105,3 +105,29 @@ when a proof is verified.
 
 See the [independently generated example](../protocol/testdata/rotation.json)
 and [substituted signature vector](../protocol/testdata/rotation-invalid.json).
+
+## Membership transition proof
+
+The experimental offline membership proof has `Previous`, `Successor`,
+`Approvals` and `Admissions`. A successor has a later epoch. It carries the
+same clock profile, seed, voice policy and evaluator key. An existing actor
+keeps its key. A new actor cannot take a key from the previous manifest.
+Changing a retained actor's public key uses the separate rotation proof.
+
+For each `Actor`, encode the compact JSON array
+`["membership-transition/0.1", previousMind, successorMind, actor, role]`
+and sign it with Ed25519. The role string is `"approve"` for a previous
+member or `"admit"` for a new member. Both arrays are sorted by actor and
+reject duplicate signers. A valid proof has more than two-thirds of the
+previous manifest's actors approving and a possession signature from every
+new member. A two-member group consequently needs both approvals.
+
+Verify with `bin/protocol-replay --verify-membership PROOF.json`. This is a
+candidate rule for peers that explicitly provision a new epoch. It signs
+the exact same pair of manifest identities on every device. Peers still
+need their own policy for competing successor proofs or unavailable keys.
+Historical records stay in the previous ledger with their original mind ID.
+Operators provision the successor and manage rollback locally.
+
+See the [independently signed proof](../protocol/testdata/membership.json) and
+the [live epoch swap](../evidence/krabb-membership-live.json).

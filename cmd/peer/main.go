@@ -37,6 +37,16 @@ func (n *node) Dispatch(args []string) (any, error) {
 	}
 	return n.store.Dispatch(args, n.paused(), now)
 }
+func (n *node) dispatchModel(args []string) (any, error) {
+	if len(args) > 0 {
+		switch args[0] {
+		case "native-observe", "native-judge", "native-deliberate", "native-signal", "native-verify", "native-listen", "native-decide":
+			return n.Dispatch(args)
+		}
+	}
+	return nil, fmt.Errorf("operation unavailable on the model socket")
+}
+
 func (n *node) ApplyShared(mesh string, batch []protocol.Event, actors []string) (int, error) {
 	n.Lock()
 	defer n.Unlock()
@@ -51,24 +61,34 @@ func serve(networkConfig string) error {
 	ctx, cancel := signal.NotifyContext(context.Background(), os.Interrupt, syscall.SIGTERM)
 	defer cancel()
 	n := node{ctx: ctx, store: protocol.NewPeerStore("meshes", "mesh-keys")}
-	if networkConfig == "" {
-		return local.Serve(ctx, path, n.Dispatch)
+	errs := make(chan error, 2)
+	services := 0
+	if networkConfig != "" {
+		cfg, err := peernet.Load(networkConfig)
+		if err != nil {
+			return err
+		}
+		services++
+		go func() {
+			errs <- peernet.Run(ctx, cfg, &n)
+			cancel()
+		}()
 	}
-	cfg, err := peernet.Load(networkConfig)
-	if err != nil {
-		return err
+	if restricted := os.Getenv("BICAMERAL_NATIVE_SOCKET"); restricted != "" {
+		services++
+		go func() {
+			errs <- local.ServeRestricted(ctx, restricted, n.dispatchModel)
+			cancel()
+		}()
 	}
-	networkDone := make(chan error, 1)
-	go func() {
-		networkDone <- peernet.Run(ctx, cfg, &n)
-		cancel()
-	}()
-	localErr := local.Serve(ctx, path, n.Dispatch)
+	result := local.Serve(ctx, path, n.Dispatch)
 	cancel()
-	if networkErr := <-networkDone; networkErr != nil {
-		return networkErr
+	for i := 0; i < services; i++ {
+		if err := <-errs; err != nil && result == nil {
+			result = err
+		}
 	}
-	return localErr
+	return result
 }
 func run(args []string) error {
 	if len(args) == 1 && args[0] == "serve" {

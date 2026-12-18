@@ -1,0 +1,33 @@
+{
+  "evaluator": "cff3cd474de5cd97bc16b88a1d6f3804b31da89da479bb6db89d9ce9e204adad",
+  "actors": {
+    "anna": {
+      "issue": "canonical-tags",
+      "requirement": "Trim surrounding whitespace before deduplication. Retain the first unique nonempty tag.",
+      "chosen_patch": "def repair(tags):\n    return [t.strip() for t in dict.fromkeys(tags) if t.strip()]\n",
+      "acceptance": "rejected",
+      "decision": "7a12bfc052001b965846ebf954dd8b0b9ff92c36b9fe6fe00b9de2cafed721b3",
+      "attestation": {
+        "Action": "7a12bfc052001b965846ebf954dd8b0b9ff92c36b9fe6fe00b9de2cafed721b3:97c2d71d1be849384b6f479275d545f5d6089fdf097d73ced4279f100a78b8ee",
+        "Label": "rejected",
+        "ConfidenceBP": 10000,
+        "MeasuredUnixMS": 1797541642999,
+        "Signature": "36b031310284ea8801b782ad717b04fab4211f4c0127b40f707fe0a849c21975f63cd3d8cc3f3230bc3945b25ae63e47609423381b87df82d6699e9df9054a02"
+      }
+    },
+    "bruno": {
+      "issue": "canonical-tags",
+      "requirement": "Trim surrounding whitespace before deduplication. Retain the first unique nonempty tag.",
+      "chosen_patch": "def repair(tags):\n    return list(dict.fromkeys(t.strip() for t in tags if t.strip()))\n",
+      "acceptance": "accepted",
+      "decision": "1fd01556bae3819409438e8fe38b13a5bcae8766ac0e72435a9c11aedddb76ec",
+      "attestation": {
+        "Action": "1fd01556bae3819409438e8fe38b13a5bcae8766ac0e72435a9c11aedddb76ec:97c2d71d1be849384b6f479275d545f5d6089fdf097d73ced4279f100a78b8ee",
+        "Label": "accepted",
+        "ConfidenceBP": 10000,
+        "MeasuredUnixMS": 1797541643075,
+        "Signature": "a6724fc8867b721f2d042c9c1cf6394bbd1ffd07bdab6bc8583457f79245c9a1e8a9f15dede3e5d143d50de767e140b9fbfde546fab08818687dfef9cbe57a07"
+      }
+    }
+  }
+}

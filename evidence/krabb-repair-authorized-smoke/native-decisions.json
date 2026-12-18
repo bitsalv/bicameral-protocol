@@ -1,0 +1,183 @@
+{
+  "arm": "F",
+  "manifest": {
+    "Version": "bicameral/0.1-slow",
+    "Seed": 5,
+    "PeriodMS": 50000,
+    "EpochUnixMS": 1797541574267,
+    "Members": [
+      {
+        "ID": "anna",
+        "Key": "2c833abce7c8e2ecb1367fd0351367be07a425d4b795f16be3c390438cdf3a8d"
+      },
+      {
+        "ID": "bruno",
+        "Key": "8966ce98fe7b264e5dca362fd596d4822dfc7a009fc0849b4a5beb0208f06c1c"
+      }
+    ],
+    "Edges": [
+      [
+        "anna",
+        "bruno"
+      ]
+    ]
+  },
+  "outage_observed": null,
+  "inference_usage": {
+    "anna": [
+      {
+        "route": "/api/chat",
+        "started_unix_ns": 1797541575475806000,
+        "num_predict_cap": 192,
+        "http_status": 200,
+        "prompt_eval_count": 4550,
+        "eval_count": 49,
+        "load_duration": 5222241625,
+        "prompt_eval_duration": 38479000,
+        "eval_duration": 1671639000,
+        "total_duration": 14196281542,
+        "stream_finished": true,
+        "finished_unix_ns": 1797541589692168000
+      },
+      {
+        "route": "/api/chat",
+        "started_unix_ns": 1797541590065449000,
+        "num_predict_cap": 192,
+        "http_status": 200,
+        "prompt_eval_count": 4866,
+        "eval_count": 81,
+        "load_duration": 1573375,
+        "prompt_eval_duration": 350084000,
+        "eval_duration": 2691835000,
+        "total_duration": 11136939667,
+        "stream_finished": true,
+        "finished_unix_ns": 1797541601203748000
+      },
+      {
+        "route": "/api/chat",
+        "started_unix_ns": 1797541601552445000,
+        "num_predict_cap": 192,
+        "http_status": 200,
+        "prompt_eval_count": 5034,
+        "eval_count": 11,
+        "load_duration": 2887167,
+        "prompt_eval_duration": 614257000,
+        "eval_duration": 344167000,
+        "total_duration": 1280002333,
+        "stream_finished": true,
+        "finished_unix_ns": 1797541602834195000
+      }
+    ],
+    "bruno": [
+      {
+        "route": "/api/chat",
+        "started_unix_ns": 1797541575618920000,
+        "num_predict_cap": 192,
+        "http_status": 200,
+        "prompt_eval_count": 4550,
+        "eval_count": 59,
+        "load_duration": 5098534833,
+        "prompt_eval_duration": 5304031000,
+        "eval_duration": 1838215000,
+        "total_duration": 12293614167,
+        "stream_finished": true,
+        "finished_unix_ns": 1797541587916996000
+      },
+      {
+        "route": "/api/chat",
+        "started_unix_ns": 1797541588458308000,
+        "num_predict_cap": 192,
+        "http_status": 200,
+        "prompt_eval_count": 4871,
+        "eval_count": 72,
+        "load_duration": 11390250,
+        "prompt_eval_duration": 6042329000,
+        "eval_duration": 2312380000,
+        "total_duration": 9646118041,
+        "stream_finished": true,
+        "finished_unix_ns": 1797541598106923000
+      },
+      {
+        "route": "/api/chat",
+        "started_unix_ns": 1797541598440291000,
+        "num_predict_cap": 192,
+        "http_status": 200,
+        "prompt_eval_count": 5027,
+        "eval_count": 1,
+        "load_duration": 2997958,
+        "prompt_eval_duration": 607586000,
+        "eval_duration": 1000,
+        "total_duration": 3416318125,
+        "stream_finished": true,
+        "finished_unix_ns": 1797541601860417000
+      }
+    ]
+  },
+  "rows": [
+    {
+      "actor": "anna",
+      "beat": 0,
+      "deadline_ms": 1797541624267,
+      "disposition": "published",
+      "elapsed_seconds": 29.106771,
+      "tool_calls": 2,
+      "receipt_seconds": 27.119206,
+      "event": {
+        "Actor": "anna",
+        "Beat": 0,
+        "Cut": [],
+        "ID": "c0a2a780a4024486966e3db9c390a2c989458c643aeee1635bd1d60433916d56",
+        "Kind": "decision",
+        "Label": "normalize-first",
+        "Learned": "",
+        "Meta": {
+          "Inventory": [],
+          "Proposal": ""
+        },
+        "Mind": "0d8385490dc13dafd115543320f00fc0973817aa5b63678db4f2b5457addecc9",
+        "Prev": "",
+        "Seq": 1,
+        "Signature": "1a9ce30471434b7f8725f2192103cc849ac21a6bd47bdf24fe744f0569c6056b04e156c75fcb658f1d07454065781308a18e33da97c1cd11749c795a950e2d08",
+        "To": "bruno"
+      }
+    },
+    {
+      "actor": "bruno",
+      "beat": 0,
+      "deadline_ms": 1797541624267,
+      "disposition": "published",
+      "elapsed_seconds": 28.2866,
+      "tool_calls": 2,
+      "receipt_seconds": 23.994398,
+      "event": {
+        "Actor": "bruno",
+        "Beat": 0,
+        "Cut": [],
+        "ID": "789bf2e22e975660ba768f9ac0d401a8bcc9a33c34e495951cb0057dfb302544",
+        "Kind": "decision",
+        "Label": "normalize-first",
+        "Learned": "",
+        "Meta": {
+          "Inventory": [],
+          "Proposal": ""
+        },
+        "Mind": "0d8385490dc13dafd115543320f00fc0973817aa5b63678db4f2b5457addecc9",
+        "Prev": "",
+        "Seq": 1,
+        "Signature": "3ac5c813f4898c24b28ad2d552f892c2883d64538afb87839230982ebc6b313d759ea5227f124d4355df467b5549b04740db038e009d1254f7a081f280522306",
+        "To": "anna"
+      }
+    }
+  ],
+  "dependencies": [],
+  "binary_sha256": {
+    "peer": "31abd69adeff29571c63865850186eacfe997230e658c1e29b70f1c9a9722db6",
+    "plugin": "f57959a4f500de9c3332d8fbc641474e5aa11b1f216be2503ca45ced1f5fe012"
+  },
+  "shared_public_events": 2,
+  "replay_agrees": true,
+  "signatures_verified": 2,
+  "model_decisions": 2,
+  "scheduled": 2,
+  "healthy_target_met": null
+}

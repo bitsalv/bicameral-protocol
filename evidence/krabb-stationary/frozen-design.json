@@ -1,0 +1,25 @@
+{
+  "seeds": [
+    73013
+  ],
+  "repeats": 1,
+  "arms": "F",
+  "actors": 2,
+  "beats": 4,
+  "clock_seed": 5,
+  "order_seed": 91973,
+  "noise_bp": 2500,
+  "scenario": "stationary",
+  "inference_budget": {
+    "calls_per_slot": 3,
+    "generated_per_call": 192
+  },
+  "wall_budget_seconds": 400,
+  "purpose": "Engineering smoke of decision churn while the underlying state stays fixed",
+  "primary_endpoint": "published label changes on each signed actor chain",
+  "secondary_endpoints": [
+    "coverage",
+    "scheduled accuracy",
+    "reflection"
+  ]
+}

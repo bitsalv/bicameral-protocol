@@ -1,0 +1,45 @@
+[
+  {
+    "seed": 73009,
+    "scheduled": 24,
+    "actors": [
+      {
+        "actor": "anna",
+        "signed_decisions": 12,
+        "signed_proposals": 10,
+        "agreements": 5,
+        "disagreements": 5,
+        "published_label_changes": 6,
+        "reflective_decisions": 7,
+        "transitions": [
+          {
+            "beat": 4,
+            "entered": true,
+            "dissonance_bp": 6570
+          },
+          {
+            "beat": 11,
+            "entered": false,
+            "dissonance_bp": 2514
+          }
+        ]
+      },
+      {
+        "actor": "bruno",
+        "signed_decisions": 12,
+        "signed_proposals": 9,
+        "agreements": 5,
+        "disagreements": 4,
+        "published_label_changes": 5,
+        "reflective_decisions": 3,
+        "transitions": [
+          {
+            "beat": 9,
+            "entered": true,
+            "dissonance_bp": 6481
+          }
+        ]
+      }
+    ]
+  }
+]

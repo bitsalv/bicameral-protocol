@@ -1,0 +1,170 @@
+{
+  "order_counts": {
+    "GF": 2,
+    "FG": 2
+  },
+  "post_hoc_sensor_reference": {
+    "scheduled": 48,
+    "correct": 33,
+    "post_reversal_slots": 24,
+    "post_reversal_correct": 17
+  },
+  "arms": [
+    {
+      "arm": "F",
+      "scheduled": 48,
+      "dispositions": {
+        "published": 48
+      },
+      "trials": [
+        {
+          "seed": 72313,
+          "repeat": 0,
+          "slots": 12,
+          "dispositions": {
+            "published": 12
+          },
+          "scheduled_accuracy": 0.5833333333333334,
+          "post_reversal_accuracy": 0.6666666666666666,
+          "recovery_fraction": 0,
+          "capped_recovery_beats": 3
+        },
+        {
+          "seed": 72319,
+          "repeat": 0,
+          "slots": 12,
+          "dispositions": {
+            "published": 12
+          },
+          "scheduled_accuracy": 0.6666666666666666,
+          "post_reversal_accuracy": 0.6666666666666666,
+          "recovery_fraction": 0,
+          "capped_recovery_beats": 3
+        },
+        {
+          "seed": 72337,
+          "repeat": 0,
+          "slots": 12,
+          "dispositions": {
+            "published": 12
+          },
+          "scheduled_accuracy": 0.75,
+          "post_reversal_accuracy": 0.6666666666666666,
+          "recovery_fraction": 0,
+          "capped_recovery_beats": 3
+        },
+        {
+          "seed": 72341,
+          "repeat": 0,
+          "slots": 12,
+          "dispositions": {
+            "published": 12
+          },
+          "scheduled_accuracy": 0.75,
+          "post_reversal_accuracy": 0.8333333333333334,
+          "recovery_fraction": 0,
+          "capped_recovery_beats": 3
+        }
+      ],
+      "inference": {
+        "admitted_calls": 144,
+        "budget_denied_calls": 0,
+        "observed_generation_violations": 0,
+        "prompt_tokens": 677329,
+        "generated_tokens": 5812,
+        "load_duration_ns": 1256286543,
+        "prompt_eval_duration_ns": 656088834997,
+        "eval_duration_ns": 336447192996,
+        "total_duration_ns": 1921357527883
+      },
+      "published_answers_vs_sensors": {
+        "matched": 46,
+        "changed": 2,
+        "corrected": 1,
+        "spoiled": 1
+      },
+      "recorded_stream_accounting_complete": true,
+      "tail_accounting_note": "A trial may end before a pending stream reaches the usage log.",
+      "median_published_receipt_seconds": 36.844507,
+      "timed_out_slot_late_completions_seconds": []
+    },
+    {
+      "arm": "G",
+      "scheduled": 48,
+      "dispositions": {
+        "published": 48
+      },
+      "trials": [
+        {
+          "seed": 72313,
+          "repeat": 0,
+          "slots": 12,
+          "dispositions": {
+            "published": 12
+          },
+          "scheduled_accuracy": 0.4166666666666667,
+          "post_reversal_accuracy": 0.5,
+          "recovery_fraction": 0,
+          "capped_recovery_beats": 3
+        },
+        {
+          "seed": 72319,
+          "repeat": 0,
+          "slots": 12,
+          "dispositions": {
+            "published": 12
+          },
+          "scheduled_accuracy": 0.5833333333333334,
+          "post_reversal_accuracy": 0.16666666666666666,
+          "recovery_fraction": 0,
+          "capped_recovery_beats": 3
+        },
+        {
+          "seed": 72337,
+          "repeat": 0,
+          "slots": 12,
+          "dispositions": {
+            "published": 12
+          },
+          "scheduled_accuracy": 0.8333333333333334,
+          "post_reversal_accuracy": 0.8333333333333334,
+          "recovery_fraction": 0,
+          "capped_recovery_beats": 3
+        },
+        {
+          "seed": 72341,
+          "repeat": 0,
+          "slots": 12,
+          "dispositions": {
+            "published": 12
+          },
+          "scheduled_accuracy": 0.5,
+          "post_reversal_accuracy": 0.16666666666666666,
+          "recovery_fraction": 0,
+          "capped_recovery_beats": 3
+        }
+      ],
+      "inference": {
+        "admitted_calls": 144,
+        "budget_denied_calls": 0,
+        "observed_generation_violations": 0,
+        "prompt_tokens": 610366,
+        "generated_tokens": 4071,
+        "load_duration_ns": 9851940751,
+        "prompt_eval_duration_ns": 544821819998,
+        "eval_duration_ns": 210892174998,
+        "total_duration_ns": 1458442443421
+      },
+      "published_answers_vs_sensors": {
+        "matched": 37,
+        "changed": 11,
+        "corrected": 3,
+        "spoiled": 8
+      },
+      "recorded_stream_accounting_complete": true,
+      "tail_accounting_note": "A trial may end before a pending stream reaches the usage log.",
+      "median_published_receipt_seconds": 30.2909425,
+      "timed_out_slot_late_completions_seconds": []
+    }
+  ]
+}

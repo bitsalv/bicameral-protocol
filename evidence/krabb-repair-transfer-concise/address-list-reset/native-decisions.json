@@ -1,0 +1,89 @@
+{
+  "arm": "F",
+  "manifest": {
+    "Version": "bicameral/0.1-slow",
+    "Seed": 5,
+    "PeriodMS": 50000,
+    "EpochUnixMS": 1797536602722,
+    "Members": [
+      {
+        "ID": "anna",
+        "Key": "8940e59023a17b1d1eb1e542df2957e44c79730f47de803a7a5f4209143d7825"
+      },
+      {
+        "ID": "bruno",
+        "Key": "144cf38f8badf5acf2093ced21707cd4f7eeebe56308034ee5c9f74268dd9de4"
+      }
+    ],
+    "Edges": [
+      [
+        "anna",
+        "bruno"
+      ]
+    ]
+  },
+  "outage_observed": null,
+  "inference_usage": {
+    "anna": [
+      {
+        "route": "/api/chat",
+        "started_unix_ns": 1797536605681214000,
+        "num_predict_cap": 192,
+        "http_status": 200,
+        "prompt_eval_count": 4557,
+        "eval_count": 38,
+        "load_duration": 3190292,
+        "prompt_eval_duration": 537660000,
+        "eval_duration": 980017584000,
+        "total_duration": 26489790334,
+        "stream_finished": true,
+        "finished_unix_ns": 1797537853152635000
+      }
+    ],
+    "bruno": [
+      {
+        "route": "/api/chat",
+        "started_unix_ns": 1797536605055778000,
+        "num_predict_cap": 192,
+        "http_status": 200,
+        "prompt_eval_count": 4557,
+        "eval_count": 45,
+        "load_duration": 111381042,
+        "prompt_eval_duration": 262695146000,
+        "eval_duration": 4098783000,
+        "total_duration": 21745492792,
+        "stream_finished": true,
+        "finished_unix_ns": 1797536872512614000
+      }
+    ]
+  },
+  "rows": [
+    {
+      "actor": "anna",
+      "beat": 0,
+      "deadline_ms": 1797536652722,
+      "disposition": "missed",
+      "elapsed_seconds": 1251.254275,
+      "tool_calls": 0
+    },
+    {
+      "actor": "bruno",
+      "beat": 0,
+      "deadline_ms": 1797536652722,
+      "disposition": "missed",
+      "elapsed_seconds": 270.791358,
+      "tool_calls": 0
+    }
+  ],
+  "dependencies": [],
+  "binary_sha256": {
+    "peer": "a5fb6e2b241e9da7ff1da5348ec86c2f89f935417fa0a05e6278d88e87f46ebd",
+    "plugin": "12ecb2c54a24a3e66cab1a587c9756bb2b4dc32ae53aa1626fbe74715656a2a8"
+  },
+  "shared_public_events": 0,
+  "replay_agrees": true,
+  "signatures_verified": 0,
+  "model_decisions": 0,
+  "scheduled": 2,
+  "healthy_target_met": null
+}

@@ -50,6 +50,10 @@ func TestSegmentedSnapshotSurpassesLegacyLimit(t *testing.T) {
 	if err != nil || !reflect.DeepEqual(expected, state) {
 		t.Fatal("segmented replay diverged", err)
 	}
+	checkpoint, err := CreateBackupCheckpoint(path)
+	if err != nil || checkpoint.Events != len(b.Events) || checkpoint.Heads["anna"] != b.Events[len(b.Events)-1].ID {
+		t.Fatal("checkpoint did not preserve the verified segmented history", checkpoint, err)
+	}
 	files, err := os.ReadDir(path + ".segments")
 	if err != nil || len(files) != len(b.Events)/segmentSize {
 		t.Fatal(len(files), err)
@@ -107,6 +111,29 @@ func BenchmarkSegmentedSnapshotLoad(b *testing.B) {
 				}
 			}
 		})
+	}
+}
+
+func BenchmarkSegmentedSnapshotAppendAtLimit(b *testing.B) {
+	bundle := signedSegmentedBundle(b, segmentedEvents)
+	previous := Bundle{Manifest: bundle.Manifest, Events: bundle.Events[:segmentedEvents-1]}
+	root := b.TempDir()
+	store := NewPeerStore(root, "")
+	b.ReportAllocs()
+	b.ResetTimer()
+	for i := 0; i < b.N; i++ {
+		b.StopTimer()
+		path := filepath.Join(root, "mesh.json")
+		if err := os.RemoveAll(path + ".segments"); err != nil {
+			b.Fatal(err)
+		}
+		if err := store.save(path, previous); err != nil {
+			b.Fatal(err)
+		}
+		b.StartTimer()
+		if err := store.save(path, bundle); err != nil {
+			b.Fatal(err)
+		}
 	}
 }
 

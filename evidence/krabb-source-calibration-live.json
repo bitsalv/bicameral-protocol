@@ -1,0 +1,27 @@
+{
+  "source_reliability": {
+    "anna": {
+      "bruno": {
+        "ScoreBP": 3750,
+        "LastOutcomeBeat": 2,
+        "Evaluations": 1
+      },
+      "carla": {
+        "ScoreBP": 6250,
+        "LastOutcomeBeat": 4,
+        "Evaluations": 1
+      }
+    }
+  },
+  "local_view_reliability_bp": {
+    "bruno": 4090,
+    "carla": 6125
+  },
+  "view_beat": 5,
+  "scoped_native_view_matches": true,
+  "frozen_view_hides_feedback": true,
+  "foreign_evaluator_rejected": true,
+  "outcomes_replicated": 2,
+  "replay_matches": true,
+  "signing": "independent Node fixture"
+}

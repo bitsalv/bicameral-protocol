@@ -6,6 +6,9 @@ import (
 	"fmt"
 	"io"
 	"net"
+	"os"
+	"path/filepath"
+	"syscall"
 	"time"
 )
 
@@ -16,6 +19,38 @@ func Serve(ctx context.Context, path string, dispatch func([]string) (any, error
 	if err != nil {
 		return err
 	}
+	return serveListener(ctx, listener, path, dispatch)
+}
+
+// ServeRestricted exposes a group-only socket in an operator-owned directory.
+// Only the process owner can create, move or replace endpoints in that directory.
+func ServeRestricted(ctx context.Context, path string, dispatch func([]string) (any, error)) error {
+	if !filepath.IsAbs(path) {
+		return fmt.Errorf("restricted socket needs an absolute path")
+	}
+	info, err := os.Lstat(filepath.Dir(path))
+	if err != nil {
+		return err
+	}
+	stat := info.Sys().(*syscall.Stat_t)
+	if !info.IsDir() || info.Mode().Perm() != 0710 || int(stat.Uid) != os.Geteuid() {
+		return fmt.Errorf("restricted socket directory must be peer-owned with mode 0710")
+	}
+	listener, err := net.Listen("unix", path)
+	if err != nil {
+		return err
+	}
+	defer listener.Close()
+	if err := os.Chown(path, -1, int(stat.Gid)); err != nil {
+		return err
+	}
+	if err := os.Chmod(path, 0660); err != nil {
+		return err
+	}
+	return serveListener(ctx, listener, path, dispatch)
+}
+
+func serveListener(ctx context.Context, listener net.Listener, path string, dispatch func([]string) (any, error)) error {
 	defer listener.Close()
 	stop := context.AfterFunc(ctx, func() { listener.Close() })
 	defer stop()

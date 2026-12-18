@@ -1,0 +1,16 @@
+[
+  {
+    "arm": "F",
+    "seed": 72341,
+    "repeat": 0,
+    "trial": "arm-F.json",
+    "truth": "truth.json"
+  },
+  {
+    "arm": "G",
+    "seed": 72341,
+    "repeat": 0,
+    "trial": "arm-G.json",
+    "truth": "truth.json"
+  }
+]

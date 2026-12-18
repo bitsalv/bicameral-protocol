@@ -10,6 +10,32 @@ from math import log2
 from pathlib import Path
 
 
+
+def decision_index(trial):
+    events = {row["event"]["ID"]: row["event"] for row in trial["rows"] if "event" in row}
+    events.update({event["ID"]: event for event in trial.get("dependencies", [])})
+    return events
+
+
+def published_answer(arm, row, events):
+    if arm in ("A", "B", "C", "G"):
+        answer = row["answer"]
+        if answer not in ("east", "west"):
+            raise ValueError("unknown control output label")
+        return answer, None
+    event = row["event"]
+    if event["Actor"] != row["actor"] or event["Beat"] != row["beat"] or not event["To"]:
+        raise ValueError("published event does not match the slot")
+    seen = set()
+    while event["Learned"]:
+        if event["ID"] in seen or event["Learned"] not in events:
+            raise ValueError("invalid or missing symbol ancestry")
+        seen.add(event["ID"])
+        event = events[event["Learned"]]
+    if not event["Label"]:
+        raise ValueError("missing symbol label")
+    return event["Label"], event["ID"]
+
 def score(trial, truth):
     states = truth["states"]
     actors = {member["ID"] for member in trial["manifest"]["Members"]}
@@ -19,8 +45,7 @@ def score(trial, truth):
     expected = {(actor, beat) for actor in actors for beat in range(len(states))}
     if set(rows) != expected or len(rows) != len(trial["rows"]):
         raise ValueError("slot table must contain each scheduled actor and beat exactly once")
-    events = {row["event"]["ID"]: row["event"] for row in rows.values() if "event" in row}
-    events.update({event["ID"]: event for event in trial.get("dependencies", [])})
+    events = decision_index(trial)
     classes, correct, outcomes = Counter(), Counter(), Counter()
     committed = hits = 0
     labels, origins = Counter(), Counter()
@@ -34,24 +59,9 @@ def score(trial, truth):
             classes[state] += 1
             if disposition != "published":
                 continue
-            if trial.get("arm") in ("A", "B", "C", "G"):
-                answer = row["answer"]
-                if answer not in ("east", "west"):
-                    raise ValueError("unknown control output label")
-            else:
-                event = row["event"]
-                if event["Actor"] != actor or event["Beat"] != beat or not event["To"]:
-                    raise ValueError("published event does not match the slot")
-                seen = set()
-                while event["Learned"]:
-                    if event["ID"] in seen or event["Learned"] not in events:
-                        raise ValueError("invalid or missing symbol ancestry")
-                    seen.add(event["ID"])
-                    event = events[event["Learned"]]
-                answer = event["Label"]
-                origins[event["ID"]] += 1
-            if not answer:
-                raise ValueError("missing symbol label")
+            answer, origin = published_answer(trial.get("arm"), row, events)
+            if origin is not None:
+                origins[origin] += 1
             labels[answer] += 1
             committed += 1
             answers[answer] += 1
@@ -79,13 +89,18 @@ def score(trial, truth):
                    per_beat=per_beat)
     if "inference_usage" in trial:
         calls = [call for records in trial["inference_usage"].values() for call in records]
-        complete = [call for call in calls if call.get("stream_finished") and
+        admitted = [call for call in calls if not call.get("budget_denied")]
+        complete = [call for call in admitted if call.get("stream_finished") and
                     "prompt_eval_count" in call and "eval_count" in call]
         summary["inference"] = dict(
             recorded_calls=len(calls), calls_with_token_counts=len(complete),
+            admitted_calls=len(admitted), budget_denied_calls=len(calls) - len(admitted),
+            observed_generation_violations=sum(
+                call["eval_count"] > call.get("num_predict_cap", call["eval_count"])
+                for call in complete),
             prompt_tokens=sum(call["prompt_eval_count"] for call in complete),
             generated_tokens=sum(call["eval_count"] for call in complete),
-            token_accounting_complete=len(calls) == len(complete),
+            token_accounting_complete=len(admitted) == len(complete),
         )
     reversals = truth.get("reversals", [truth["reversal"]] if "reversal" in truth else [])
     if reversals != sorted(set(reversals)) or any(
@@ -104,6 +119,7 @@ def score(trial, truth):
                 delay = row["beat"] - reversal - 1
                 break
         recovery.append(dict(reversal=reversal, recovery_beats=delay, recovery_horizon=end-reversal,
+                             recovery_confirmed_beats=delay + 2 if delay is not None else None,
                              recovery_observed=delay is not None, first_correct_after_reversal=first))
     if recovery:
         summary["recoveries"] = recovery

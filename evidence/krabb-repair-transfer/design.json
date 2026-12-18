@@ -1,0 +1,33 @@
+{
+  "model": "gemma4:latest",
+  "model_digest": "c6eb396dbd5992bbe3f5cdb947e8bbc0ee413d7c17e2beaae69f5d569cf982eb",
+  "artifacts": {
+    "bin/bicameral-peer": "a5fb6e2b241e9da7ff1da5348ec86c2f89f935417fa0a05e6278d88e87f46ebd",
+    "plugin/bin/krabb-plugin-bicameral": "12ecb2c54a24a3e66cab1a587c9756bb2b4dc32ae53aa1626fbe74715656a2a8",
+    "scripts/krabb_native_swarm.py": "daa6b791e7dee51a036e663c67847c23cb501c16be0c77e219aa7b5b85a979c3",
+    "scripts/ollama_meter.py": "1678eb0fc959d7d4fcca3e4e2e4323417f2b8ced5ce7f90df2aebabb4247572f"
+  },
+  "training_digest": "3885bae4e9aa29c6e8b67fe062973ee59e5e3c746cd7ed1e0be30ec56b1d2d2e",
+  "period_ms": 50000,
+  "purpose": "exploratory retention feasibility",
+  "cases": [
+    {
+      "seed": 128679,
+      "issue": "address-list",
+      "order": [
+        "reset",
+        "retained"
+      ]
+    },
+    {
+      "seed": 128681,
+      "issue": "sku-set",
+      "order": [
+        "retained",
+        "reset"
+      ]
+    }
+  ],
+  "calls_per_actor": 3,
+  "generated_per_call": 192
+}

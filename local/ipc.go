@@ -62,6 +62,15 @@ func call(instance, socket string, args []string) (any, error) {
 	if err != nil {
 		return nil, err
 	}
+	return callSocket(path, args)
+}
+
+// CallNative uses the explicitly provisioned restricted adapter socket.
+func CallNative(path string, args []string) (any, error) {
+	return callSocket(path, args)
+}
+
+func callSocket(path string, args []string) (any, error) {
 	c, err := net.DialTimeout("unix", path, time.Second)
 	if err != nil {
 		return nil, err

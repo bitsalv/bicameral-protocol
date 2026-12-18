@@ -1,0 +1,40 @@
+{
+  "action": "78fa87f06e679d5edc8ba1b7d93bb7d926d68ef88634e56a2e32be9b971f0b5e:91775a72a93dae2127f1222a7fadfcd6e0ab39a5be62b7f41cd3a81e2a58a78b",
+  "missing_observation_slot_handled": true,
+  "paused_submission_rejected": true,
+  "peer_restarted": true,
+  "same_signed_ticket_reused": true,
+  "repeat_emitted_no_outcome": true,
+  "outcome": {
+    "Action": "78fa87f06e679d5edc8ba1b7d93bb7d926d68ef88634e56a2e32be9b971f0b5e:91775a72a93dae2127f1222a7fadfcd6e0ab39a5be62b7f41cd3a81e2a58a78b",
+    "Observation": {
+      "Label": "west",
+      "ConfidenceBP": 9900
+    },
+    "RecordedUnixMS": 1797534521313,
+    "Attestation": {
+      "Action": "78fa87f06e679d5edc8ba1b7d93bb7d926d68ef88634e56a2e32be9b971f0b5e:91775a72a93dae2127f1222a7fadfcd6e0ab39a5be62b7f41cd3a81e2a58a78b",
+      "Label": "west",
+      "ConfidenceBP": 9900,
+      "MeasuredUnixMS": 1797534521156,
+      "Signature": "feb5284e5d15ffa8a05c65d940afbe7a465a0a79261f9b4e4453011d826a564023ca454401bde966b0270684ff116f49db2cc341645e8c30d10f1ea961c6500d"
+    }
+  },
+  "checkpoint": {
+    "verified": {
+      "Version": "peer-backup/0.1",
+      "Mind": "d7ae20f2155f1984afcf7d4f8589e460b8a2e0cb3a1d1d4eebed008ff57144cb",
+      "Events": 2,
+      "Heads": {
+        "anna": "78fa87f06e679d5edc8ba1b7d93bb7d926d68ef88634e56a2e32be9b971f0b5e",
+        "bruno": "bbb2350d690cc6ff7e94b519040e68782573d4774fe0a1a609c5d40809742c4e"
+      },
+      "Projection": "db38cfe6a853e89e72bb7a033fbe1e241b6e523ac826f5ef7654606dd7ee5bfa",
+      "GrantCount": 1,
+      "GrantRecords": "bdae66512ffe1da11fc78c0f8cab7cbf0b2204d1e505fc4ec28f64b71e3a6538"
+    },
+    "pending_grant_verified": true,
+    "subsequent_outcome_changes_checkpoint": true,
+    "missing_grant_rejected": true
+  }
+}

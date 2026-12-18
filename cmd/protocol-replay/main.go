@@ -31,7 +31,7 @@ func checkKeys(d *json.Decoder, depth int) error {
 				return fmt.Errorf("invalid or duplicate JSON key %v", key)
 			}
 			switch name {
-			case "Manifest", "Events", "Previous", "Successor", "PreviousSignature", "SuccessorSignature", "Version", "Seed", "EpochUnixMS", "PeriodMS", "Members", "Edges", "VoicePolicy", "EvaluatorKey", "Outcome", "Decision", "Task", "Attestation", "Action", "ConfidenceBP", "MeasuredUnixMS",
+			case "Manifest", "Events", "Previous", "Successor", "PreviousSignature", "SuccessorSignature", "Approvals", "Admissions", "Version", "Seed", "EpochUnixMS", "PeriodMS", "Members", "Edges", "VoicePolicy", "EvaluatorKey", "Outcome", "Decision", "Task", "Attestation", "Action", "ConfidenceBP", "MeasuredUnixMS",
 				"ID", "Key", "Mind", "Actor", "Kind", "Seq", "Beat", "Prev", "To", "Label", "Learned", "Cut", "Signature", "Meta", "Inventory", "Proposal":
 			default:
 				return fmt.Errorf("unknown JSON key %q", name)
@@ -54,7 +54,7 @@ func checkKeys(d *json.Decoder, depth int) error {
 	return err
 }
 
-func verifyRotation(path string) error {
+func verifyTransition(path string, membership bool) error {
 	f, err := os.Open(path)
 	if err != nil {
 		return err
@@ -66,19 +66,28 @@ func verifyRotation(path string) error {
 		return err
 	}
 	if len(raw) > limit {
-		return fmt.Errorf("rotation proof exceeds size limit")
+		return fmt.Errorf("transition proof exceeds size limit")
 	}
 	if err := checkKeys(json.NewDecoder(bytes.NewReader(raw)), 0); err != nil {
 		return err
 	}
 	dec := json.NewDecoder(bytes.NewReader(raw))
 	dec.DisallowUnknownFields()
-	var rotation protocol.Rotation
-	if err := dec.Decode(&rotation); err != nil {
-		return err
+	if membership {
+		var transition protocol.MembershipTransition
+		if err := decodeProof(dec, &transition); err != nil {
+			return err
+		}
+		if err := transition.Verify(); err != nil {
+			return err
+		}
+		return json.NewEncoder(os.Stdout).Encode(map[string]any{
+			"Approvals": len(transition.Approvals), "Admissions": len(transition.Admissions),
+			"PreviousMind": transition.Previous.ID(), "SuccessorMind": transition.Successor.ID(), "Verified": true})
 	}
-	if err := dec.Decode(new(json.RawMessage)); err != io.EOF {
-		return fmt.Errorf("expected exactly one rotation proof")
+	var rotation protocol.Rotation
+	if err := decodeProof(dec, &rotation); err != nil {
+		return err
 	}
 	if err := rotation.Verify(); err != nil {
 		return err
@@ -88,11 +97,37 @@ func verifyRotation(path string) error {
 		"SuccessorMind": rotation.Successor.ID(), "Verified": true})
 }
 
+func decodeProof(dec *json.Decoder, proof any) error {
+	if err := dec.Decode(proof); err != nil {
+		return err
+	}
+	if err := dec.Decode(new(json.RawMessage)); err != io.EOF {
+		return fmt.Errorf("expected exactly one transition proof")
+	}
+	return nil
+}
+
 func run() error {
 	if len(os.Args) == 3 && os.Args[1] == "--verify-rotation" {
-		return verifyRotation(os.Args[2])
+		return verifyTransition(os.Args[2], false)
+	}
+	if len(os.Args) == 3 && os.Args[1] == "--verify-membership" {
+		return verifyTransition(os.Args[2], true)
 	}
 
+	if len(os.Args) == 3 && os.Args[1] == "--create-checkpoint" {
+		checkpoint, err := protocol.CreateBackupCheckpoint(os.Args[2])
+		if err != nil {
+			return err
+		}
+		return json.NewEncoder(os.Stdout).Encode(checkpoint)
+	}
+	if len(os.Args) == 4 && os.Args[1] == "--verify-checkpoint" {
+		if err := protocol.VerifyBackupCheckpoint(os.Args[2], os.Args[3]); err != nil {
+			return err
+		}
+		return json.NewEncoder(os.Stdout).Encode(map[string]bool{"Verified": true})
+	}
 	if len(os.Args) == 3 && os.Args[1] == "--snapshot" {
 		state, err := protocol.ReplaySnapshot(os.Args[2])
 		if err != nil {
@@ -101,7 +136,7 @@ func run() error {
 		return json.NewEncoder(os.Stdout).Encode(state)
 	}
 	if len(os.Args) != 2 {
-		return fmt.Errorf("usage: protocol-replay BUNDLE.json | --snapshot INDEX.json | --verify-rotation PROOF.json")
+		return fmt.Errorf("usage: protocol-replay BUNDLE.json | --snapshot INDEX.json | --verify-rotation PROOF.json | --verify-membership PROOF.json | --create-checkpoint INDEX.json | --verify-checkpoint INDEX.json CHECKPOINT.json")
 	}
 	f, err := os.Open(os.Args[1])
 	if err != nil {

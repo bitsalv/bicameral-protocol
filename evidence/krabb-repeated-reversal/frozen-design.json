@@ -1,0 +1,26 @@
+{
+  "seeds": [
+    73009
+  ],
+  "repeats": 1,
+  "arms": "F",
+  "actors": 2,
+  "beats": 12,
+  "clock_seed": 5,
+  "order_seed": 91973,
+  "noise_bp": 2500,
+  "scenario": "repeated",
+  "inference_budget": {
+    "calls_per_slot": 3,
+    "generated_per_call": 192
+  },
+  "wall_budget_seconds": 850,
+  "purpose": "Engineering durability pilot with three environmental reversals and bounded inference",
+  "primary_endpoint": "recovery after each scheduled reversal",
+  "secondary_endpoints": [
+    "coverage",
+    "receipt latency",
+    "model budget usage",
+    "signed replay"
+  ]
+}

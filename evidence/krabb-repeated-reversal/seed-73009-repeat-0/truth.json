@@ -1,0 +1,24 @@
+{
+  "states": [
+    "east",
+    "east",
+    "east",
+    "west",
+    "west",
+    "west",
+    "east",
+    "east",
+    "east",
+    "west",
+    "west",
+    "west"
+  ],
+  "reversals": [
+    3,
+    6,
+    9
+  ],
+  "scenario": "repeated",
+  "seed": 73009,
+  "reversal": 3
+}

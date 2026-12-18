@@ -52,15 +52,16 @@ type Bundle struct {
 	Events   []Event
 }
 type Result struct {
-	Mind        string
-	Events      []string
-	Inboxes     map[string][]string
-	Voices      map[string]Voice
-	Symbols     map[string]string
-	Emissions   map[string]string
-	Metaweights map[string]int
-	Frames      map[string]AgentFrame
-	Outcomes    map[string]string `json:",omitempty"`
+	Mind              string
+	Events            []string
+	Inboxes           map[string][]string
+	Voices            map[string]Voice
+	Symbols           map[string]string
+	Emissions         map[string]string
+	Metaweights       map[string]int
+	Frames            map[string]AgentFrame
+	Outcomes          map[string]string                       `json:",omitempty"`
+	SourceReliability map[string]map[string]SourceReliability `json:",omitempty"`
 }
 type Voice struct {
 	ID     string

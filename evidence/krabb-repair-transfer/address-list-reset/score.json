@@ -1,0 +1,35 @@
+{
+  "exit": 1,
+  "accepted": 0,
+  "scheduled": 2,
+  "published": 0,
+  "receipt_seconds": [],
+  "inference": {
+    "recorded_calls": 4,
+    "prompt_tokens": 18869,
+    "generated_tokens": 434,
+    "streams_with_counts": 4
+  },
+  "rows": [
+    {
+      "actor": "anna",
+      "beat": 0,
+      "issue": "address-list",
+      "patch": "",
+      "approved": false,
+      "accepted": false,
+      "checks_passed": 0,
+      "checks_scheduled": 2
+    },
+    {
+      "actor": "bruno",
+      "beat": 0,
+      "issue": "address-list",
+      "patch": "",
+      "approved": false,
+      "accepted": false,
+      "checks_passed": 0,
+      "checks_scheduled": 2
+    }
+  ]
+}

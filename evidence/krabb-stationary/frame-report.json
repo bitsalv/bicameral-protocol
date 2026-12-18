@@ -1,0 +1,28 @@
+[
+  {
+    "seed": 73013,
+    "scheduled": 8,
+    "actors": [
+      {
+        "actor": "anna",
+        "signed_decisions": 4,
+        "signed_proposals": 1,
+        "agreements": 0,
+        "disagreements": 1,
+        "published_label_changes": 0,
+        "reflective_decisions": 0,
+        "transitions": []
+      },
+      {
+        "actor": "bruno",
+        "signed_decisions": 4,
+        "signed_proposals": 1,
+        "agreements": 1,
+        "disagreements": 0,
+        "published_label_changes": 2,
+        "reflective_decisions": 0,
+        "transitions": []
+      }
+    ]
+  }
+]

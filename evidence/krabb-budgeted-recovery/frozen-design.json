@@ -1,0 +1,30 @@
+{
+  "seeds": [
+    72313,
+    72319,
+    72337,
+    72341
+  ],
+  "repeats": 1,
+  "arms": "FG",
+  "actors": 2,
+  "beats": 6,
+  "clock_seed": 5,
+  "order_seed": 91973,
+  "order_strategy": "balanced",
+  "noise_bp": 2500,
+  "scenario": "reversal",
+  "inference_budget": {
+    "calls_per_slot": 3,
+    "generated_per_call": 192
+  },
+  "wall_budget_seconds": 3200,
+  "purpose": "Exploratory paired replication with counterbalanced order and common provider ceilings",
+  "primary_endpoint": "post-reversal accuracy across scheduled slots",
+  "secondary_endpoints": [
+    "sustained recovery",
+    "coverage",
+    "receipt latency",
+    "provider usage"
+  ]
+}

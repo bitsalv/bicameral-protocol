@@ -25,7 +25,8 @@ func nativeTools() []M {
 
 	empty := M{"type": "object", "properties": M{"purpose": M{"type": "string"}}, "additionalProperties": false}
 	tools := []M{{"name": "bicameral_rules", "description": "Read the rules for choosing a Bicameral Protocol action.", "schema": empty}}
-	if os.Getenv("BICAMERAL_NATIVE_INSTANCE") == "" || os.Getenv("BICAMERAL_NATIVE_MESH") == "" {
+	if (os.Getenv("BICAMERAL_NATIVE_INSTANCE") == "" && os.Getenv("BICAMERAL_NATIVE_SOCKET") == "") ||
+		os.Getenv("BICAMERAL_NATIVE_MESH") == "" {
 		return tools
 	}
 	return append(tools,
@@ -53,7 +54,8 @@ func nativeCall(method string, raw json.RawMessage) (M, error) {
 		Host      hostContext
 	}
 	instance, mesh := os.Getenv("BICAMERAL_NATIVE_INSTANCE"), os.Getenv("BICAMERAL_NATIVE_MESH")
-	if os.Getenv("BICAMERAL_BENCHMARK_CAPTURE") == "1" || instance == "" || mesh == "" || json.Unmarshal(raw, &p) != nil || p.Host.Session == "" || p.Host.Turn == "" {
+	socket := os.Getenv("BICAMERAL_NATIVE_SOCKET")
+	if os.Getenv("BICAMERAL_BENCHMARK_CAPTURE") == "1" || (instance == "" && socket == "") || mesh == "" || json.Unmarshal(raw, &p) != nil || p.Host.Session == "" || p.Host.Turn == "" {
 		return nil, fmt.Errorf("native tool unavailable for this context")
 	}
 	args := []string{"native-listen", mesh, p.Host.Session, p.Host.Turn}
@@ -107,7 +109,13 @@ func nativeCall(method string, raw json.RawMessage) (M, error) {
 			}
 		}
 	}
-	result, err := local.CallPeer(instance, args)
+	var result any
+	var err error
+	if socket != "" {
+		result, err = local.CallNative(socket, args)
+	} else {
+		result, err = local.CallPeer(instance, args)
+	}
 	if err != nil {
 		return nil, err
 	}

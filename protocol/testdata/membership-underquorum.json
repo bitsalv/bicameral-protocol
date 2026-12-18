@@ -1,0 +1,94 @@
+{
+  "Previous": {
+    "Version": "bicameral/0.1",
+    "Seed": 42,
+    "EpochUnixMS": 1800000000000,
+    "PeriodMS": 4500,
+    "Members": [
+      {
+        "ID": "anna",
+        "Key": "43562a0b4b43128596fdcd7fcf35c856f18c621ba13943d32e87e5cee610c67e"
+      },
+      {
+        "ID": "bruno",
+        "Key": "47ae5b5a0819a6ed53556db389f300f99da7db01095be25f0f8c1d1c600aa13f"
+      },
+      {
+        "ID": "carla",
+        "Key": "f671770cf5b8ebc5dbfa40d03ea96572792915970c0fc8a72d547dee5e7fa8be"
+      },
+      {
+        "ID": "dario",
+        "Key": "a31c1f68752a6c78d374acdca07a145e17850376072c63c30717084d185ea13f"
+      }
+    ],
+    "Edges": [
+      [
+        "anna",
+        "bruno"
+      ],
+      [
+        "anna",
+        "carla"
+      ],
+      [
+        "carla",
+        "dario"
+      ]
+    ]
+  },
+  "Successor": {
+    "Version": "bicameral/0.1",
+    "Seed": 42,
+    "EpochUnixMS": 1800000004500,
+    "PeriodMS": 4500,
+    "Members": [
+      {
+        "ID": "anna",
+        "Key": "43562a0b4b43128596fdcd7fcf35c856f18c621ba13943d32e87e5cee610c67e"
+      },
+      {
+        "ID": "bruno",
+        "Key": "47ae5b5a0819a6ed53556db389f300f99da7db01095be25f0f8c1d1c600aa13f"
+      },
+      {
+        "ID": "carla",
+        "Key": "f671770cf5b8ebc5dbfa40d03ea96572792915970c0fc8a72d547dee5e7fa8be"
+      },
+      {
+        "ID": "elena",
+        "Key": "4d091c38ec502f8ed9deb4148804a7303368b02e9e1c5ba071d49245d4f577bc"
+      }
+    ],
+    "Edges": [
+      [
+        "anna",
+        "bruno"
+      ],
+      [
+        "anna",
+        "carla"
+      ],
+      [
+        "carla",
+        "elena"
+      ]
+    ]
+  },
+  "Approvals": [
+    {
+      "Actor": "anna",
+      "Signature": "717c72c06fc715622fde69397bdab932e389772f9912bcca20d6363835b2a18f807cbeb4617bd795ce5805a7dd7a31f70f6a25f86a676d420b513dea603f6302"
+    },
+    {
+      "Actor": "bruno",
+      "Signature": "5b63686f15ecf65cea2a151308f26c841f8d1e02b7ddc44fbb0052060fc184d69ea6ed3e05b6710657427467603ac7757d848111d05254004aa3d3a1518ecf0e"
+    }
+  ],
+  "Admissions": [
+    {
+      "Actor": "elena",
+      "Signature": "a087c3b29b8b4f77c8866036c8d1ed5eff8f23acc69f56310763f31f51086efd275981c86a6fa9812bd138b3ca7b7de55ad20e2e8fed140ba4780ea49db25e04"
+    }
+  ]
+}

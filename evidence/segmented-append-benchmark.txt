@@ -1,0 +1,7 @@
+goos: darwin
+goarch: arm64
+pkg: bicameral-protocol/protocol
+cpu: Apple M5
+BenchmarkSegmentedSnapshotAppendAtLimit 	       3	  44348611 ns/op	 7797600 B/op	     556 allocs/op
+PASS
+ok  	bicameral-protocol/protocol	2.000s

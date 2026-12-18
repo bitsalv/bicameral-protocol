@@ -1,0 +1,15 @@
+{
+  "proof": {
+    "Admissions": 1,
+    "Approvals": 3,
+    "PreviousMind": "174c96297a9f5e9f2a71829ca302958087c31ddb3eb2a66e529f6fa326d466ae",
+    "SuccessorMind": "f8397d5992f7c5688eeebe0c9fd11bf5d8bd387594f5fd72217b76ef4d8e7de1",
+    "Verified": true
+  },
+  "removed_actor": "dario",
+  "admitted_actor": "elena",
+  "previous_event": "a6bc144888590d063c7ca1fcfc859ad2a454f6dcba3ef6c1e2f8f0138c7f91c5",
+  "successor_event": "af87e2a7717d81e8034f3b90e814ee44d433953e57b48c211fac74770d31b16e",
+  "signed_cross_epoch_import_rejected": true,
+  "fixtures_verified": true
+}

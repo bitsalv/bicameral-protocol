@@ -1,0 +1,13 @@
+{
+  "issue": "canonical-tags",
+  "seed": 128683,
+  "arms": [
+    "no-feedback"
+  ],
+  "actors": 2,
+  "period_ms": 50000,
+  "calls_per_actor": 3,
+  "generated_per_call": 192,
+  "concise_prompt": true,
+  "approved_alternatives_only": true
+}

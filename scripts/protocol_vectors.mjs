@@ -136,6 +136,11 @@ for (const [name, profile, policy] of [
   const signed = event({ Actor: "anna", Kind: "decision", Seq: 1, Beat: 0,
     To: "bruno", Label: "east" }, mindID(manifest));
   write(name, { Manifest: manifest, Events: [signed] });
+  if (name === "clock-staggered") {
+    const future = event({Actor:"bruno", Kind:"decision", Seq:1, Beat:0,
+                          To:"anna", Label:"west"}, mindID(manifest));
+    write("clock-staggered-delayed-event", {Manifest: manifest, Events: [future]});
+  }
 }
 
 
@@ -166,6 +171,21 @@ write("calibration", {Manifest:calibrationManifest,Events:[calibrated,dependent,
 write("calibration-invalid", {Manifest:calibrationManifest,Events:[invalidOutcome,emitted,dependent]});
 write("calibration-duplicate", {Manifest:calibrationManifest,Events:[duplicateOutcome,calibrated,dependent,emitted]});
 
+const otherOrigin = event({Actor:"carla", Kind:"decision", Seq:1, Beat:2,
+                           To:"anna", Label:"east"}, calibrationMind);
+const secondAudit = event({Actor:"anna", Kind:"decision", Seq:3, Beat:3,
+                           Prev:calibrated.ID, Cut:[otherOrigin.ID]}, calibrationMind);
+const secondTask = hash(Buffer.from("fixture-source-task"));
+const positive = {Action: secondAudit.ID+":"+secondTask, Label:"east", ConfidenceBP:10000,
+                  MeasuredUnixMS:calibrationManifest.EpochUnixMS + 3*calibrationManifest.PeriodMS};
+positive.Signature = sign(null, bytes(["sensor-outcome/0.1", positive.Action, positive.Label,
+    positive.ConfidenceBP, positive.MeasuredUnixMS]), evaluator).toString("hex");
+const secondCalibration = event({Actor:"anna", Kind:"decision", Seq:4, Beat:4,
+    Prev:secondAudit.ID, To:"bruno", Label:"east",
+    Outcome:{Decision:secondAudit.ID, Task:secondTask, Attestation:positive}}, calibrationMind);
+write("calibration-sources", {Manifest:calibrationManifest,
+    Events:[secondCalibration,otherOrigin,calibrated,emitted,secondAudit,dependent]});
+
 const wideManifest = { ...Manifest, Version: "bicameral/0.1-segmented", PeriodMS: Manifest.PeriodMS * 10 };
 const wideMind = mindID(wideManifest);
 const wideEvents = [];
@@ -192,3 +212,34 @@ rotation.SuccessorSignature = sign(null, bytes(["key-rotation/0.1",Mind,mindID(s
   replacement).toString("hex");
 write("rotation",rotation);
 write("rotation-invalid",{...rotation,SuccessorSignature:rotation.PreviousSignature});
+
+// A quorum of previous actors approves replacing Dario with Elena.
+// Elena proves possession of her new signing key, under an independent role.
+const joiner = createPrivateKey({
+  key: Buffer.from("302e020100300506032b657004220420" + hash(Buffer.from("public-conformance-key:elena")), "hex"),
+  format: "der", type: "pkcs8",
+});
+const membershipSuccessor = {
+  ...Manifest,
+  EpochUnixMS: Manifest.EpochUnixMS + Manifest.PeriodMS,
+  Members: [...Manifest.Members.slice(0, 3), {
+    ID: "elena", Key: createPublicKey(joiner).export({format:"der", type:"spki"}).subarray(-32).toString("hex"),
+  }],
+  Edges: [["anna", "bruno"], ["anna", "carla"], ["carla", "elena"]],
+};
+const membershipSignature = (Actor, role, key) => {
+  const body = bytes(["membership-transition/0.1", Mind, mindID(membershipSuccessor), Actor, role]);
+  return {Actor, Signature: sign(null, body, key).toString("hex")};
+};
+const membership = {
+  Previous: Manifest,
+  Successor: membershipSuccessor,
+  Approvals: actors.slice(0, 3).map(actor => membershipSignature(actor, "approve", keys.get(actor))),
+  Admissions: [membershipSignature("elena", "admit", joiner)],
+};
+write("membership", membership);
+write("membership-underquorum", {...membership, Approvals: membership.Approvals.slice(0, 2)});
+write("membership-without-admission", {...membership, Admissions: []});
+write("membership-duplicate-approval", {...membership, Approvals: [
+  membership.Approvals[0], membership.Approvals[0], membership.Approvals[1],
+]});

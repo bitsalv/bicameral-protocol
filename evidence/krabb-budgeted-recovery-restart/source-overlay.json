@@ -1,0 +1,14 @@
+{
+  "revision": "37642741bae66c4cdb91710fc5288e763041c581",
+  "overlays": [
+    "scripts/run_native_campaign.py",
+    "scripts/score_native_trial.py"
+  ],
+  "archive_sha256": "334a888ceb35ebd28f152a5fc8685294ce921b84a659bccaaeeb78d45da9dfec",
+  "host_binary_sha256": {
+    "krabb": "eba5d3100162fc8887e4c643cd59496bfc5ff24e4d98c7b08f8788d0a5a77d39",
+    "daemon": "7e9085d839d240db5b0c3854f18a95e592d1301582dfa8aae70fe739f7f7f027",
+    "ollama": "2e2ddc07e5911dda320a589fa75aaf8efd3088ad1dd52df3c7192b7e9ab4b970",
+    "tui": "471beb94f22b484e7f776ad577cd5107ae8450ad05b93514769ab369d6a6e2aa"
+  }
+}

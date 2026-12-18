@@ -1,19 +1,81 @@
-# Bicameral Protocol · Implementation plan for Sol 6.2
-
-**Planning baseline · 16 December 2026**
-
-**First deliverable** — A verifiable native Krabb turn in which an agent can disagree with its neighborhood, choose independently and commit exactly one signed decision while its beat is open.
+# Bicameral Protocol · Implementation roadmap
 
 The research question is whether a distributed memory can generate useful work and regulate its own influence as conditions change. Krabb owns agent sessions, inference, tool policy and execution. Each Bicameral peer owns its clock calculation, signing authority, evidence and local projection. Each agent contributes to a voice that it later experiences as external guidance. No process has to speak for the entire swarm.
 
 Use this document for engineering order and [the experiment plan](benchmark-plan.md) for claims, controls and measurements. See [implementation status](implementation-status.md) for tested components and open gates. Version numbers below are proposed milestones. Keep plugin releases, wire versions and experimental variants separately identifiable.
 
-## Start here
+## Active roadmap · 18 December 2026
 
-1. Work from the **local working tree** of `bicameral-protocol` on `codex/native-krabb-v015`. At review time HEAD was `5b582164fb542845f10ce8fc462e4f795aed4642`. The branch has tracked modifications and untracked sources, including `agents/`, `cmd/agent/`, native checks and these plans. Checking out HEAD alone loses that work. Inspect `git status -sb`, `git diff` and untracked files. Preserve the current tree before switching branches. Compare the older private tree and the published English documentation before importing anything. Avoid publishing local runtime state, credentials, personal paths or unrelated documentation changes.
+**Next deliverable** — A paired native Krabb experiment that can distinguish useful reliance on a collective voice from simply repeating a private reading. Start with R0 and R1. The earlier v0.15–v0.19 sections remain engineering specifications and acceptance history. This sequence takes precedence over their original scheduling. R0–R6 are work packages, independent of wire and release numbering.
+
+The bicameral organization and inherited metaweights express one hypothesis. The private position makes revision observable. The symbol carries a history of deference. Reflection and verified outcomes may help revise that history. The claim requires observing the whole path from evidence to later action, including cases where accepting advice helps. See the [prospective design](benchmark-plan.md#prospective-study), [status ledger](implementation-status.md) and companion Metaweights research map, edition 2026-12-18. Literature identifiers below refer to that edition. Direct links in the design keep this plan usable independently.
+
+### Evidence that changed the order
+
+| Observed locally | Consequence for the next build |
+|---|---|
+| [Paired campaign](../evidence/krabb-budgeted-recovery-restart/resource-report.json) scored 17/24 after reversal versus 10/24 with staged reports. A direct reading also scored 17/24. | Require private-agent, direct-reading and vote controls. Measure both help and harm before scaling. |
+| [Frame report](../evidence/krabb-budgeted-recovery-restart/frame-report.json) shows reflection, while 46/48 outputs matched private readings. | Verify that a weight changes the action under controlled conflict. A frame transition alone is insufficient. |
+| Four paired seeds, all net advantage in F-first blocks, roughly 43% more generated tokens. | Cross order within seeds and compare utility at measured budgets. |
+| Three post-change beats gave one possible qualifying recovery window. | Observe twenty post-change opportunities and distinguish environmental reversal from adviser drift. |
+| [Repair pilots](benchmark-plan.md#retained-feedback-with-the-corrected-grant) yielded identical choices and 3/4 accepted in each arm. | Establish a useful disagreement mechanism before expanding task generation. Test persistent journals on unseen issues. |
+
+### R0 · Reproduce and instrument
+
+- Pin the source plus any overlay, model digest, host, adapter, manifests, prompts, tool schemas, privileges and scorer. Recompute the completed restart dataset with the [existing report commands](benchmark-plan.md#budgeted-recovery-replication). Retain interrupted and excluded trials under their original names.
+- Extend [trial scoring](../scripts/score_native_trial.py), [frame reporting](../scripts/report_native_frames.py) and [campaign reports](../scripts/report_budgeted_campaign.py) with a per-slot audit of raw reading, actual provisional choice, visible alternatives, eligible origins and age, displayed authority, final answer, disposition, delayed outcome and resource receipts. Explicitly mark unavailable fields in old traces. Keep private judgments in consented local evaluation records. Export redacted aggregates or synthetic signed fixtures.
+- Test missing judgments, conflicts, ties, duplicate ancestry, late publication, deliberate pass, timeout, hidden truth and wrong order. Run Go race/vet, independent Node conformance and Python discovery. Verify the replay can be recomputed without inference.
+
+**Exit** — Reproduce the historical counts including the seven lagged coincidences. Every slot has a unique disposition. No future, foreign or hidden observation enters a decision. A mismatch blocks the study until explained.
+
+### R1 · Measure the decision mechanism
+
+- Add an isolated experiment profile to [native grants](../cmd/peer/native.go), [model options](../agents/llm.go) and [the native launcher](../scripts/krabb_native_swarm.py). Preserve signed production semantics. Bind the experiment version to a run and keep replay verification separate from treatment presentation.
+- Ensure both private and advised answers are available in every planned conflict probe. Match the tool sequence and answer encoding across conditions. Randomize menu position, mask source prestige and log the rendered view. Include identical-view repeats to estimate model variability.
+- Run the [cross-source probe](benchmark-plan.md#cross-source-probe) using real Krabb inference, a fresh recipient session per fork and distinct peer homes. Keep actor keys and grants outside the model. Separate a change in rendered authority from a change in behavior.
+
+**Exit** — Produce matched views, signed decisions, independent replay and a report of helpful and harmful switches. If the weight never reaches the model, repair the adapter. If it reaches the model but influence is unresolved, check precision, order and interface comprehension on excluded probes. Do not tune against held-out outcomes. If a sufficiently precise null rules out useful influence, narrow the paper and pause expansion of that mechanism.
+
+### R2 · Calibrate advice under drift
+
+- Extend [the stream generator](../scripts/native_trial_inputs.py) and [campaign runner](../scripts/run_native_campaign.py) for five actors, source-by-time reliability, independent truth and source schedules, delayed attestations and matched resource blocks. Keep the evaluator outside Krabb homes. Use peer-local verification of outcomes. One evaluation key is a declared trust assumption, never a global scheduler.
+- Verify [outcome attribution](../protocol/outcome.go) under missing checks, repeated symbols, distinct symbols derived from one sensor, stale results and a deliberately biased evaluator. Expose eligible origin scores consistently. Test explicit versions of aggregate-only and source-aware advice separately.
+- Start with one excluded five-agent capacity trial. Advance to the paired drift and stationary pilots only after cancellation, coverage and cost checks. Preserve outages in the report.
+
+**Exit** — Show a complete exposure-to-outcome trace and comparison against a delayed source tracker. Where confidence is observational only, label it accordingly. If a simple tracker explains performance, keep the simpler comparator in every subsequent proposal.
+
+### R3 · Establish collective value
+
+Run the [held-out comparison](benchmark-plan.md#held-out-decision) on complementary information, misleading majorities, source drift and a stationary control. Compare independent Krabb, private vote, staged reports, memory, adaptive tracking and the complete protocol. Run secondary interventions on inheritance, reflection, verified feedback, topology and pulse only under a declared budget. Test initially unassigned tokens separately before claiming emergent meaning.
+
+**Exit** — Deliver seed-level tables, intervals, risk–coverage and cost curves, failed runs, source attribution and a reproducible negative or positive conclusion. Preservation without amplification supports a narrower resilience claim only if the corresponding margin and control test pass.
+
+### R4 · Let disagreement propose useful work
+
+Replace the single [recheck template](../agents/verification_task.go) in an opt-in profile with typed, bounded proposals. Each names its mission, triggering signed evidence, falsifiable question, allowed action, expected observation, expiry, cost and deduplication key. Krabb enforces tool policy. A peer can decline, pass or request a second check. Local budgets and expiry prevent recursive work from keeping the swarm busy indefinitely. No proposal can grant permissions.
+
+**Exit** — Compare eligible task generation against matched fixed queues, retained verbal feedback and reset journals on previously unseen defects. Test idle operation, hostile text, duplicate proposals across a partition, evaluator failure, rollback and a hard stop. Report independently accepted outcomes per budget. Keep bounded selection, generated patches and transfer as distinct results.
+
+### R5 · Operational reliability in parallel
+
+Start cancellation work with R0. Before a long campaign, demonstrate that a stalled provider either terminates or stays charged against an enforced concurrency and spend limit until completion. Test process interruption with a pending signed receipt. Validate Linux UID isolation, startup after clock skew, partition, rejoin and authenticated replay on separate physical hosts. Run staged 1 h, 24 h and 72 h soaks only after the prior stage meets frozen memory, queue, disk and latency limits. Record peak RSS, tail latency, backlog, bytes, missed beats and post-stop activity.
+
+Exercise verified checkpoint restore, bounded replay and lagging-peer catch-up before enabling pruning. Test competing membership successors and fail closed on ambiguous transitions while preserving both histories for operator resolution. No forced global winner. Keep clock anchoring deferred under the [existing rule](#deferred-option--external-pulse).
+
+**Exit** — A second operator can restart from documented evidence and reproduce the fault matrix. Demonstrate bounded resources and explain unavailable operations under partitions. Retain the previous profile and a tested rollback path.
+
+### R6 · Reproduction and Krabb decision
+
+Freeze an English release bundle containing exact source, sanitized fixtures, independent verifier, cost ledger, model and host compatibility, install and rollback instructions, and a one-page maintainer report. Have another operator repeat the frozen design on a separate deployment, then repeat with another model family. Update the paper with nulls, failures, measurement uncertainty and departures from plan. Apply the [interoperability checklist](interop-checklist.md) and v1.0 criteria below.
+
+**Decision** — Offer an integration candidate only if the deployment gates pass and a useful advantage survives the declared controls, cost ceiling and independent replication. If gains are task-specific, scope the plugin accordingly. If the effect disappears, publish the boundary and retain the reproducible research profile. Official adoption remains with Krabb maintainers.
+
+## Working tree and verification
+
+1. Work from the **local working tree** of `bicameral-protocol` on `codex/native-krabb-v015`. The December review used local changes on top of `3764274`. Preserve tracked and untracked work, including incomplete runs. Review diffs and sanitize private artifacts before sharing.
 2. Record a reviewable baseline revision of the intended source, sanitized fixtures and required scripts. Retain the public English README and reconcile version claims. Verify from a clean checkout after the baseline commit. Keep the historical lab, local mind and distributed mesh as distinct execution paths. Target the signed mesh for new native functionality.
 3. Run the existing checks below. Record the platform, toolchain, Git revision and dirty status, plugin lock versions, model digest, effective endpoint, access policy and timings. Use a disposable test home and each peer's own fresh key directory. Never point the installer at a primary home. The live LLM script installs the plugin in the selected home.
-4. Implement **15A through 15D** in order. Land each as a separately reviewable change with evidence. Stop expanding scope if permissions, timing or duplicate commits invalidate a gate. Diagnose and fix that gate first. The first end-to-end milestone is the two-peer pilot, before the larger benchmark.
+4. Start R0 and check unresolved earlier gates in the status ledger. Use offline evidence before starting an inference campaign.
 
 ```sh
 make test
@@ -28,7 +90,7 @@ python3 scripts/docker_agents.py
 
 `make test` builds the WASI worker and Go binaries, runs the race detector and runs vet. The conformance script requires Node. The Docker pilot uses Go rules. Use separate evidence files per run, including failed attempts. Do not silently downgrade an LLM arm to the reference policy.
 
-## What has been demonstrated
+## Historical baseline and subsequent evidence
 
 | Path | Evidence and scope |
 |---|---|
@@ -37,7 +99,7 @@ python3 scripts/docker_agents.py
 | Signed distributed decisions | [Two Alpine peers](../evidence/docker-agents-live.json) recorded ten decisions from a Go policy. The 9/10 versus 8/10 comparison uses a fixed trace and sensor baseline. |
 | Model choice with signing | [One warm turn](../evidence/krabb-llm-live.json) used Krabb ask, Ollama and a Go runner. Node checked the resulting signature and a modified event was rejected. The model was instructed to return a letter without tools. The script tested tool framing separately. |
 | Native tool dispatch | [Session](../evidence/krabb-native-session.json) and [repeat](../evidence/krabb-native-repeat.json) show the model calling bicameral_rules through the daemon and receiving its text. Both are read-only demonstrations. |
-| Missing evidence | A native model read and commit in one authorized turn, self-generated dissent, a two-agent native run, independent outcome learning, and a controlled performance advantage. |
+| Later native evidence | [Native turns and dissent](native-decision.md), 38/40 two-agent decisions and [verified feedback](verification-and-retention.md) establish feasibility. The incremental value of inherited authority remains open. |
 
 The historical test used Krabb 0.1.1 with the official Ollama and TUI plugins. The provider ran against `http://127.0.0.1:11434` via `KRABB_OLLAMA_HOST`. Check [the recorded digest](../evidence/v015-baseline.json) for Gemma 4, local GGUF, 8B, Q4_K_M. The mutable tag is `gemma4:latest`. Confirm the digest before and after each run. The test daemon used a 32,768-token override, disabled thinking and an 8,000-second inference admission ceiling. Its TUI owner used the broader loose preset in a dedicated home. Re-evaluate the narrowest workable policy before enabling writes. Record the effective tool list. Keep the provider explicitly local and fail if it is unavailable. Loopback inside an Alpine container refers to that container. For the first live run, co-locate each Krabb host with its peer and Unix socket in isolated environments. A macOS run with two homes and independent peers is a valid integration pilot. Report a shared Ollama server and shared host clock as shared dependencies. Run the Alpine transport test separately until equivalent Linux binaries and connectivity are verified.
 
@@ -49,9 +111,10 @@ flowchart LR
     Input[Sensor or asynchronous signal] --> Wake
     Wake --> K[Krabb session]
     Ledger[Signed local evidence] --> V[Local voice and sensitivity]
-    V --> Context[Bound observation and voice]
-    Context --> K
-    K --> Choice[Private proposal and enacted choice]
+    K --> J[Private judgment or abstention]
+    J --> Context[Reveal authorized voice]
+    V --> Context
+    Context --> Choice[Enacted choice or pass]
     Choice --> Peer[Peer validates and signs]
     Peer --> Ledger
     Peer <-->|Selective replication| Other[Neighbor peer]

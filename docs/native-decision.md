@@ -78,3 +78,15 @@ peer was offline for most of beat 0. Bruno signed during the outage. After
 Anna's peer resumed, both agents signed beat 1 and both peers reconstructed
 the same histories for the three published decisions. The harness marked
 Anna's offline slot unverified because its local control socket was unavailable.
+
+The [clock fault run](../evidence/krabb-clock-fault-live.json) put an
+independently signed future event in the source snapshot. The receiving
+peer encountered it over mutual TLS after the global epoch and before the
+actor's staggered opening. It rejected the early transfer and admitted the
+same event around 575 ms after the opening. The peer projections then matched.
+This exercises admission with an early signed event on one host. Physical-clock
+drift remains to measure.
+
+```sh
+python3 scripts/mesh_outcome_live.py --clock-fault
+```

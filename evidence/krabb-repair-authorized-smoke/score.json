@@ -1,0 +1,38 @@
+{
+  "exit": 0,
+  "accepted": 2,
+  "scheduled": 2,
+  "published": 2,
+  "receipt_seconds": [
+    27.119206,
+    23.994398
+  ],
+  "inference": {
+    "recorded_calls": 6,
+    "prompt_tokens": 28898,
+    "generated_tokens": 273,
+    "streams_with_counts": 6
+  },
+  "rows": [
+    {
+      "actor": "anna",
+      "beat": 0,
+      "issue": "canonical-tags",
+      "patch": "normalize-first",
+      "approved": true,
+      "accepted": true,
+      "checks_passed": 3,
+      "checks_scheduled": 3
+    },
+    {
+      "actor": "bruno",
+      "beat": 0,
+      "issue": "canonical-tags",
+      "patch": "normalize-first",
+      "approved": true,
+      "accepted": true,
+      "checks_passed": 3,
+      "checks_scheduled": 3
+    }
+  ]
+}

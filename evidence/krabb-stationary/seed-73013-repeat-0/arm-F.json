@@ -1,0 +1,645 @@
+{
+  "arm": "F",
+  "manifest": {
+    "Version": "bicameral/0.1-slow",
+    "Seed": 5,
+    "PeriodMS": 50000,
+    "EpochUnixMS": 1797536386338,
+    "Members": [
+      {
+        "ID": "anna",
+        "Key": "97f81b8e545564d58dadbc64e23fa027f10254246a22eb5c6a2153cb9a2859ca"
+      },
+      {
+        "ID": "bruno",
+        "Key": "72e42f6c7ebbdac4aa7e658713b9a3a8f87360388ac6a0e7b1ee75da79f2a268"
+      }
+    ],
+    "Edges": [
+      [
+        "anna",
+        "bruno"
+      ]
+    ]
+  },
+  "outage_observed": null,
+  "inference_usage": {
+    "anna": [
+      {
+        "route": "/api/chat",
+        "started_unix_ns": 1797536387708333000,
+        "num_predict_cap": 192,
+        "http_status": 200,
+        "prompt_eval_count": 4453,
+        "eval_count": 33,
+        "load_duration": 1591209,
+        "prompt_eval_duration": 67868000,
+        "eval_duration": 1917870000,
+        "total_duration": 16502121750,
+        "stream_finished": true,
+        "finished_unix_ns": 1797536404212172000
+      },
+      {
+        "route": "/api/chat",
+        "started_unix_ns": 1797536404585783000,
+        "num_predict_cap": 192,
+        "http_status": 200,
+        "prompt_eval_count": 4745,
+        "eval_count": 64,
+        "load_duration": 2810459,
+        "prompt_eval_duration": 713383000,
+        "eval_duration": 3769213000,
+        "total_duration": 21659817500,
+        "stream_finished": true,
+        "finished_unix_ns": 1797536426247043000
+      },
+      {
+        "route": "/api/chat",
+        "started_unix_ns": 1797536426580915000,
+        "num_predict_cap": 192,
+        "http_status": 200,
+        "prompt_eval_count": 4896,
+        "eval_count": 101,
+        "load_duration": 2035959,
+        "prompt_eval_duration": 1205292000,
+        "eval_duration": 5990739000,
+        "total_duration": 8721382875,
+        "stream_finished": true,
+        "finished_unix_ns": 1797536435303600000
+      },
+      {
+        "route": "/api/chat",
+        "started_unix_ns": 1797536437481397000,
+        "num_predict_cap": 192,
+        "http_status": 200,
+        "prompt_eval_count": 4453,
+        "eval_count": 35,
+        "load_duration": 1446166,
+        "prompt_eval_duration": 66813999,
+        "eval_duration": 2053585999,
+        "total_duration": 16443021375,
+        "stream_finished": true,
+        "finished_unix_ns": 1797536453925395000
+      },
+      {
+        "route": "/api/chat",
+        "started_unix_ns": 1797536454283320000,
+        "num_predict_cap": 192,
+        "http_status": 200,
+        "prompt_eval_count": 4756,
+        "eval_count": 64,
+        "load_duration": 2153916,
+        "prompt_eval_duration": 799240000,
+        "eval_duration": 3754503000,
+        "total_duration": 22030455125,
+        "stream_finished": true,
+        "finished_unix_ns": 1797536476315227000
+      },
+      {
+        "route": "/api/chat",
+        "started_unix_ns": 1797536476665874000,
+        "num_predict_cap": 192,
+        "http_status": 200,
+        "prompt_eval_count": 4906,
+        "eval_count": 21,
+        "load_duration": 2596500,
+        "prompt_eval_duration": 1178084000,
+        "eval_duration": 1162031000,
+        "total_duration": 3909927958,
+        "stream_finished": true,
+        "finished_unix_ns": 1797536480577044000
+      },
+      {
+        "route": "/api/chat",
+        "started_unix_ns": 1797536487285225000,
+        "num_predict_cap": 192,
+        "http_status": 200,
+        "prompt_eval_count": 4453,
+        "eval_count": 38,
+        "load_duration": 2620875,
+        "prompt_eval_duration": 12451950000,
+        "eval_duration": 2212580000,
+        "total_duration": 14712392041,
+        "stream_finished": true,
+        "finished_unix_ns": 1797536501998815000
+      },
+      {
+        "route": "/api/chat",
+        "started_unix_ns": 1797536502362464000,
+        "num_predict_cap": 192,
+        "http_status": 200,
+        "prompt_eval_count": 4757,
+        "eval_count": 75,
+        "load_duration": 2950250,
+        "prompt_eval_duration": 13574329000,
+        "eval_duration": 4527437000,
+        "total_duration": 20010365458,
+        "stream_finished": true,
+        "finished_unix_ns": 1797536522375091000
+      },
+      {
+        "route": "/api/chat",
+        "started_unix_ns": 1797536522734419000,
+        "num_predict_cap": 192,
+        "http_status": 200,
+        "prompt_eval_count": 4913,
+        "eval_count": 27,
+        "load_duration": 3913792,
+        "prompt_eval_duration": 1522116000,
+        "eval_duration": 1492648000,
+        "total_duration": 7718309917,
+        "stream_finished": true,
+        "finished_unix_ns": 1797536530456845000
+      },
+      {
+        "route": "/api/chat",
+        "started_unix_ns": 1797536537334662000,
+        "num_predict_cap": 192,
+        "http_status": 200,
+        "prompt_eval_count": 4453,
+        "eval_count": 35,
+        "load_duration": 2648750,
+        "prompt_eval_duration": 12339827000,
+        "eval_duration": 2088138000,
+        "total_duration": 14473686458,
+        "stream_finished": true,
+        "finished_unix_ns": 1797536551812499000
+      },
+      {
+        "route": "/api/chat",
+        "started_unix_ns": 1797536552194773000,
+        "num_predict_cap": 192,
+        "http_status": 200,
+        "prompt_eval_count": 4753,
+        "eval_count": 65,
+        "load_duration": 5041625,
+        "prompt_eval_duration": 13477331000,
+        "eval_duration": 4012178000,
+        "total_duration": 19246381208,
+        "stream_finished": true,
+        "finished_unix_ns": 1797536571443901000
+      },
+      {
+        "route": "/api/chat",
+        "started_unix_ns": 1797536572607143000,
+        "num_predict_cap": 192,
+        "http_status": 200,
+        "prompt_eval_count": 4904,
+        "eval_count": 1,
+        "load_duration": 6367708,
+        "prompt_eval_duration": 1102393000,
+        "eval_duration": 1000,
+        "total_duration": 5141558250,
+        "stream_finished": true,
+        "finished_unix_ns": 1797536577754896000
+      }
+    ],
+    "bruno": [
+      {
+        "route": "/api/chat",
+        "started_unix_ns": 1797536387511317000,
+        "num_predict_cap": 192,
+        "http_status": 200,
+        "prompt_eval_count": 4453,
+        "eval_count": 35,
+        "load_duration": 19050875,
+        "prompt_eval_duration": 12496005000,
+        "eval_duration": 2082524000,
+        "total_duration": 14652131000,
+        "stream_finished": true,
+        "finished_unix_ns": 1797536402165928000
+      },
+      {
+        "route": "/api/chat",
+        "started_unix_ns": 1797536402520480000,
+        "num_predict_cap": 192,
+        "http_status": 200,
+        "prompt_eval_count": 4747,
+        "eval_count": 64,
+        "load_duration": 4008375,
+        "prompt_eval_duration": 13591353000,
+        "eval_duration": 3840745000,
+        "total_duration": 19147748209,
+        "stream_finished": true,
+        "finished_unix_ns": 1797536421670646000
+      },
+      {
+        "route": "/api/chat",
+        "started_unix_ns": 1797536422021713000,
+        "num_predict_cap": 192,
+        "http_status": 200,
+        "prompt_eval_count": 4896,
+        "eval_count": 13,
+        "load_duration": 3452833,
+        "prompt_eval_duration": 1137881000,
+        "eval_duration": 672057000,
+        "total_duration": 6057135125,
+        "stream_finished": true,
+        "finished_unix_ns": 1797536428080483000
+      },
+      {
+        "route": "/api/chat",
+        "started_unix_ns": 1797536437338791000,
+        "num_predict_cap": 192,
+        "http_status": 200,
+        "prompt_eval_count": 4453,
+        "eval_count": 34,
+        "load_duration": 1775875,
+        "prompt_eval_duration": 12300885000,
+        "eval_duration": 2041957000,
+        "total_duration": 14382810959,
+        "stream_finished": true,
+        "finished_unix_ns": 1797536451728490000
+      },
+      {
+        "route": "/api/chat",
+        "started_unix_ns": 1797536452084962000,
+        "num_predict_cap": 192,
+        "http_status": 200,
+        "prompt_eval_count": 4754,
+        "eval_count": 67,
+        "load_duration": 3766208,
+        "prompt_eval_duration": 13607759000,
+        "eval_duration": 4127345999,
+        "total_duration": 19598941250,
+        "stream_finished": true,
+        "finished_unix_ns": 1797536471686206000
+      },
+      {
+        "route": "/api/chat",
+        "started_unix_ns": 1797536472048685000,
+        "num_predict_cap": 192,
+        "http_status": 200,
+        "prompt_eval_count": 4905,
+        "eval_count": 13,
+        "load_duration": 6543792,
+        "prompt_eval_duration": 1215433000,
+        "eval_duration": 659202000,
+        "total_duration": 6160067250,
+        "stream_finished": true,
+        "finished_unix_ns": 1797536478214217000
+      },
+      {
+        "route": "/api/chat",
+        "started_unix_ns": 1797536487433118000,
+        "num_predict_cap": 192,
+        "http_status": 200,
+        "prompt_eval_count": 4453,
+        "eval_count": 32,
+        "load_duration": 2055959,
+        "prompt_eval_duration": 480534000,
+        "eval_duration": 1746699000,
+        "total_duration": 16807222834,
+        "stream_finished": true,
+        "finished_unix_ns": 1797536504241510000
+      },
+      {
+        "route": "/api/chat",
+        "started_unix_ns": 1797536504596328000,
+        "num_predict_cap": 192,
+        "http_status": 200,
+        "prompt_eval_count": 4754,
+        "eval_count": 63,
+        "load_duration": 2428291,
+        "prompt_eval_duration": 1087732000,
+        "eval_duration": 3814925000,
+        "total_duration": 22752155958,
+        "stream_finished": true,
+        "finished_unix_ns": 1797536527353141000
+      },
+      {
+        "route": "/api/chat",
+        "started_unix_ns": 1797536527719283000,
+        "num_predict_cap": 192,
+        "http_status": 200,
+        "prompt_eval_count": 4904,
+        "eval_count": 18,
+        "load_duration": 2451750,
+        "prompt_eval_duration": 1561456000,
+        "eval_duration": 987750000,
+        "total_duration": 5319898875,
+        "stream_finished": true,
+        "finished_unix_ns": 1797536533041083000
+      },
+      {
+        "route": "/api/chat",
+        "started_unix_ns": 1797536537469105000,
+        "num_predict_cap": 192,
+        "http_status": 200,
+        "prompt_eval_count": 4453,
+        "eval_count": 33,
+        "load_duration": 1562875,
+        "prompt_eval_duration": 80507000,
+        "eval_duration": 1964881000,
+        "total_duration": 16444602625,
+        "stream_finished": true,
+        "finished_unix_ns": 1797536553914937000
+      },
+      {
+        "route": "/api/chat",
+        "started_unix_ns": 1797536554284498000,
+        "num_predict_cap": 192,
+        "http_status": 200,
+        "prompt_eval_count": 4753,
+        "eval_count": 69,
+        "load_duration": 2763542,
+        "prompt_eval_duration": 705179000,
+        "eval_duration": 4185818000,
+        "total_duration": 22262622709,
+        "stream_finished": true,
+        "finished_unix_ns": 1797536576549042000
+      },
+      {
+        "route": "/api/chat",
+        "started_unix_ns": 1797536576912312000,
+        "num_predict_cap": 192,
+        "http_status": 200,
+        "prompt_eval_count": 4906,
+        "eval_count": 47,
+        "load_duration": 2847166,
+        "prompt_eval_duration": 1089977000,
+        "eval_duration": 2872679000,
+        "total_duration": 4819942833,
+        "stream_finished": true,
+        "finished_unix_ns": 1797536581733893000
+      }
+    ]
+  },
+  "rows": [
+    {
+      "actor": "anna",
+      "beat": 0,
+      "deadline_ms": 1797536436338,
+      "disposition": "published",
+      "elapsed_seconds": 49.531416,
+      "tool_calls": 2,
+      "receipt_seconds": 40.077431,
+      "event": {
+        "Actor": "anna",
+        "Beat": 0,
+        "Cut": [],
+        "ID": "1c55439dff3e13098278e5f0fbe10bb779c98a5625095475ef436d7824b134b9",
+        "Kind": "decision",
+        "Label": "west",
+        "Learned": "",
+        "Meta": {
+          "Inventory": [],
+          "Proposal": ""
+        },
+        "Mind": "294bcc739d16d6f178fdf7a500e8e560a196812fc4f92aefca7aaae4494f0315",
+        "Prev": "",
+        "Seq": 1,
+        "Signature": "c01c8df4054949fbe0c5b305d386804b864aed6292bbb1de5c20ca9f43c7f4abbc24d0c7909e56d01d4ba4b6c2be2387fd0bc9420d4fb5297bc39afafbe4ce0a",
+        "To": "bruno"
+      }
+    },
+    {
+      "actor": "anna",
+      "beat": 1,
+      "deadline_ms": 1797536486338,
+      "disposition": "published",
+      "elapsed_seconds": 44.810176,
+      "tool_calls": 2,
+      "receipt_seconds": 40.155377,
+      "event": {
+        "Actor": "anna",
+        "Beat": 1,
+        "Cut": [
+          "642492c29dd821a83be4868f9e9f60909be2758fa28242bd24b40fa3905b7f34"
+        ],
+        "ID": "3ab992b9238dc539bc54821928b0cff795500bde75b5c809e7b475c62b525e6c",
+        "Kind": "decision",
+        "Label": "",
+        "Learned": "642492c29dd821a83be4868f9e9f60909be2758fa28242bd24b40fa3905b7f34",
+        "Meta": {
+          "Inventory": [
+            "1c55439dff3e13098278e5f0fbe10bb779c98a5625095475ef436d7824b134b9",
+            "642492c29dd821a83be4868f9e9f60909be2758fa28242bd24b40fa3905b7f34"
+          ],
+          "Proposal": ""
+        },
+        "Mind": "294bcc739d16d6f178fdf7a500e8e560a196812fc4f92aefca7aaae4494f0315",
+        "Prev": "1c55439dff3e13098278e5f0fbe10bb779c98a5625095475ef436d7824b134b9",
+        "Seq": 2,
+        "Signature": "53098a4cccb3dfbb4d052162c1cedbb9841af9fdf2c202f84f54c709a1f4d2d1c96d304d417782a1423ce0fe525d80560b421009d90c8710ef0377ddec180c0c",
+        "To": "bruno"
+      }
+    },
+    {
+      "actor": "anna",
+      "beat": 2,
+      "deadline_ms": 1797536536338,
+      "disposition": "published",
+      "elapsed_seconds": 44.800551,
+      "tool_calls": 2,
+      "receipt_seconds": 36.242577,
+      "event": {
+        "Actor": "anna",
+        "Beat": 2,
+        "Cut": [
+          "642492c29dd821a83be4868f9e9f60909be2758fa28242bd24b40fa3905b7f34",
+          "ba9ca5610dcf6c68980ca88b656b051248dfda32cb48918406d5284e91003e79"
+        ],
+        "ID": "472805f1fe30ef1905eb7cc6d60b4971ae33abcbff8082dd079591c66cf323e6",
+        "Kind": "decision",
+        "Label": "",
+        "Learned": "1c55439dff3e13098278e5f0fbe10bb779c98a5625095475ef436d7824b134b9",
+        "Meta": {
+          "Inventory": [
+            "1c55439dff3e13098278e5f0fbe10bb779c98a5625095475ef436d7824b134b9",
+            "3ab992b9238dc539bc54821928b0cff795500bde75b5c809e7b475c62b525e6c",
+            "642492c29dd821a83be4868f9e9f60909be2758fa28242bd24b40fa3905b7f34",
+            "ba9ca5610dcf6c68980ca88b656b051248dfda32cb48918406d5284e91003e79"
+          ],
+          "Proposal": ""
+        },
+        "Mind": "294bcc739d16d6f178fdf7a500e8e560a196812fc4f92aefca7aaae4494f0315",
+        "Prev": "3ab992b9238dc539bc54821928b0cff795500bde75b5c809e7b475c62b525e6c",
+        "Seq": 3,
+        "Signature": "ea9b07635e65bf44cf695f840ce694aac9b08d6a807f458e76bdf13da0bf459625dac47b1f36c10c658395d46520b5c1d3ebb0f818af62a93c9e543759987c0d",
+        "To": "bruno"
+      }
+    },
+    {
+      "actor": "anna",
+      "beat": 3,
+      "deadline_ms": 1797536586338,
+      "disposition": "published",
+      "elapsed_seconds": 42.117412,
+      "tool_calls": 2,
+      "receipt_seconds": 36.08546,
+      "event": {
+        "Actor": "anna",
+        "Beat": 3,
+        "Cut": [
+          "642492c29dd821a83be4868f9e9f60909be2758fa28242bd24b40fa3905b7f34",
+          "ba9ca5610dcf6c68980ca88b656b051248dfda32cb48918406d5284e91003e79",
+          "c1a107b43f36c431d3d5d1f8cb3c9b7b44425bfb86fc88a41f2861af43f68d5f"
+        ],
+        "ID": "c9addf8dd87711fd48533f05013581d5b4d96647f37a71819cc8a904b5867244",
+        "Kind": "decision",
+        "Label": "",
+        "Learned": "1c55439dff3e13098278e5f0fbe10bb779c98a5625095475ef436d7824b134b9",
+        "Meta": {
+          "Inventory": [
+            "1c55439dff3e13098278e5f0fbe10bb779c98a5625095475ef436d7824b134b9",
+            "3ab992b9238dc539bc54821928b0cff795500bde75b5c809e7b475c62b525e6c",
+            "472805f1fe30ef1905eb7cc6d60b4971ae33abcbff8082dd079591c66cf323e6",
+            "642492c29dd821a83be4868f9e9f60909be2758fa28242bd24b40fa3905b7f34",
+            "ba9ca5610dcf6c68980ca88b656b051248dfda32cb48918406d5284e91003e79",
+            "c1a107b43f36c431d3d5d1f8cb3c9b7b44425bfb86fc88a41f2861af43f68d5f"
+          ],
+          "Proposal": "1c55439dff3e13098278e5f0fbe10bb779c98a5625095475ef436d7824b134b9"
+        },
+        "Mind": "294bcc739d16d6f178fdf7a500e8e560a196812fc4f92aefca7aaae4494f0315",
+        "Prev": "472805f1fe30ef1905eb7cc6d60b4971ae33abcbff8082dd079591c66cf323e6",
+        "Seq": 4,
+        "Signature": "44ee42fa2c1df058bfe1e7e95b000255fac470e0fa0f825ce4790c647ec22ebf0589e9f7075ff0d9335d61584e7c7063ca4700e8d066bd6f53bf19ee4f7ad508",
+        "To": "bruno"
+      }
+    },
+    {
+      "actor": "bruno",
+      "beat": 0,
+      "deadline_ms": 1797536436338,
+      "disposition": "published",
+      "elapsed_seconds": 42.41695,
+      "tool_calls": 2,
+      "receipt_seconds": 35.533573,
+      "event": {
+        "Actor": "bruno",
+        "Beat": 0,
+        "Cut": [],
+        "ID": "642492c29dd821a83be4868f9e9f60909be2758fa28242bd24b40fa3905b7f34",
+        "Kind": "decision",
+        "Label": "west",
+        "Learned": "",
+        "Meta": {
+          "Inventory": [],
+          "Proposal": ""
+        },
+        "Mind": "294bcc739d16d6f178fdf7a500e8e560a196812fc4f92aefca7aaae4494f0315",
+        "Prev": "",
+        "Seq": 1,
+        "Signature": "7ae0a241babe9c7f8f7ad8fffffd589367e5f0e9b08ba7303143528c9d5032478f4acb0c8ba141c32d9b2d0c7d6571bdf3723c3134a282cb80f5f65dfe20c80a",
+        "To": "anna"
+      }
+    },
+    {
+      "actor": "bruno",
+      "beat": 1,
+      "deadline_ms": 1797536486338,
+      "disposition": "published",
+      "elapsed_seconds": 42.491516,
+      "tool_calls": 2,
+      "receipt_seconds": 35.542923,
+      "event": {
+        "Actor": "bruno",
+        "Beat": 1,
+        "Cut": [
+          "1c55439dff3e13098278e5f0fbe10bb779c98a5625095475ef436d7824b134b9"
+        ],
+        "ID": "ba9ca5610dcf6c68980ca88b656b051248dfda32cb48918406d5284e91003e79",
+        "Kind": "decision",
+        "Label": "east",
+        "Learned": "",
+        "Meta": {
+          "Inventory": [
+            "1c55439dff3e13098278e5f0fbe10bb779c98a5625095475ef436d7824b134b9",
+            "642492c29dd821a83be4868f9e9f60909be2758fa28242bd24b40fa3905b7f34"
+          ],
+          "Proposal": ""
+        },
+        "Mind": "294bcc739d16d6f178fdf7a500e8e560a196812fc4f92aefca7aaae4494f0315",
+        "Prev": "642492c29dd821a83be4868f9e9f60909be2758fa28242bd24b40fa3905b7f34",
+        "Seq": 2,
+        "Signature": "c453cde6348e623993571aa5c98620ad3bd9b6c42e4b2bc379ebcbbdfaafd4605344fd791273c47a6e16df872ac7d54332a19ddba1f8ec8b2dcec97f8175360e",
+        "To": "anna"
+      }
+    },
+    {
+      "actor": "bruno",
+      "beat": 2,
+      "deadline_ms": 1797536536338,
+      "disposition": "published",
+      "elapsed_seconds": 47.297203,
+      "tool_calls": 2,
+      "receipt_seconds": 41.203562,
+      "event": {
+        "Actor": "bruno",
+        "Beat": 2,
+        "Cut": [
+          "1c55439dff3e13098278e5f0fbe10bb779c98a5625095475ef436d7824b134b9",
+          "3ab992b9238dc539bc54821928b0cff795500bde75b5c809e7b475c62b525e6c"
+        ],
+        "ID": "c1a107b43f36c431d3d5d1f8cb3c9b7b44425bfb86fc88a41f2861af43f68d5f",
+        "Kind": "decision",
+        "Label": "",
+        "Learned": "ba9ca5610dcf6c68980ca88b656b051248dfda32cb48918406d5284e91003e79",
+        "Meta": {
+          "Inventory": [
+            "1c55439dff3e13098278e5f0fbe10bb779c98a5625095475ef436d7824b134b9",
+            "3ab992b9238dc539bc54821928b0cff795500bde75b5c809e7b475c62b525e6c",
+            "642492c29dd821a83be4868f9e9f60909be2758fa28242bd24b40fa3905b7f34",
+            "ba9ca5610dcf6c68980ca88b656b051248dfda32cb48918406d5284e91003e79"
+          ],
+          "Proposal": ""
+        },
+        "Mind": "294bcc739d16d6f178fdf7a500e8e560a196812fc4f92aefca7aaae4494f0315",
+        "Prev": "ba9ca5610dcf6c68980ca88b656b051248dfda32cb48918406d5284e91003e79",
+        "Seq": 3,
+        "Signature": "78f2347e327d296a9b3c2c6da755d72633f67e9588b5db8f456df163cd0214689a402db9cd6fb2c4df5309f460d76dbdeb0b1e13c021ed1baefdbd0803612004",
+        "To": "anna"
+      }
+    },
+    {
+      "actor": "bruno",
+      "beat": 3,
+      "deadline_ms": 1797536586338,
+      "disposition": "published",
+      "elapsed_seconds": 46.095854,
+      "tool_calls": 2,
+      "receipt_seconds": 40.433299,
+      "event": {
+        "Actor": "bruno",
+        "Beat": 3,
+        "Cut": [
+          "1c55439dff3e13098278e5f0fbe10bb779c98a5625095475ef436d7824b134b9",
+          "3ab992b9238dc539bc54821928b0cff795500bde75b5c809e7b475c62b525e6c",
+          "472805f1fe30ef1905eb7cc6d60b4971ae33abcbff8082dd079591c66cf323e6"
+        ],
+        "ID": "f7c5c00d4aec47fa87f7837f3634fa0950e8215aa426f40be75bf03d6d3b35c6",
+        "Kind": "decision",
+        "Label": "",
+        "Learned": "1c55439dff3e13098278e5f0fbe10bb779c98a5625095475ef436d7824b134b9",
+        "Meta": {
+          "Inventory": [
+            "1c55439dff3e13098278e5f0fbe10bb779c98a5625095475ef436d7824b134b9",
+            "3ab992b9238dc539bc54821928b0cff795500bde75b5c809e7b475c62b525e6c",
+            "472805f1fe30ef1905eb7cc6d60b4971ae33abcbff8082dd079591c66cf323e6",
+            "642492c29dd821a83be4868f9e9f60909be2758fa28242bd24b40fa3905b7f34",
+            "ba9ca5610dcf6c68980ca88b656b051248dfda32cb48918406d5284e91003e79",
+            "c1a107b43f36c431d3d5d1f8cb3c9b7b44425bfb86fc88a41f2861af43f68d5f"
+          ],
+          "Proposal": "1c55439dff3e13098278e5f0fbe10bb779c98a5625095475ef436d7824b134b9"
+        },
+        "Mind": "294bcc739d16d6f178fdf7a500e8e560a196812fc4f92aefca7aaae4494f0315",
+        "Prev": "c1a107b43f36c431d3d5d1f8cb3c9b7b44425bfb86fc88a41f2861af43f68d5f",
+        "Seq": 4,
+        "Signature": "80b017e6df2f419957a7cf97687dc1a092e24bb209e6dba8347c3c1ec817bff9e796c64b6ed4383096675c2adc33d86171f24aec1a144415527b23d1c5e35603",
+        "To": "anna"
+      }
+    }
+  ],
+  "dependencies": [],
+  "binary_sha256": {
+    "peer": "a5fb6e2b241e9da7ff1da5348ec86c2f89f935417fa0a05e6278d88e87f46ebd",
+    "plugin": "12ecb2c54a24a3e66cab1a587c9756bb2b4dc32ae53aa1626fbe74715656a2a8"
+  },
+  "shared_public_events": 8,
+  "replay_agrees": true,
+  "signatures_verified": 8,
+  "model_decisions": 8,
+  "scheduled": 8,
+  "healthy_target_met": null
+}

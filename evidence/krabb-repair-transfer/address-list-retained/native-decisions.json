@@ -1,0 +1,105 @@
+{
+  "arm": "F",
+  "manifest": {
+    "Version": "bicameral/0.1-slow",
+    "Seed": 5,
+    "PeriodMS": 50000,
+    "EpochUnixMS": 1797535591684,
+    "Members": [
+      {
+        "ID": "anna",
+        "Key": "51ad97cc357fa0952e6cfe30af25c9fdd4153a77b084c69f04d49579b053d928"
+      },
+      {
+        "ID": "bruno",
+        "Key": "02771357b9e8f093106fcbbabb784d879712ae11f4ac4e267e9a44bfe58ea6e9"
+      }
+    ],
+    "Edges": [
+      [
+        "anna",
+        "bruno"
+      ]
+    ]
+  },
+  "outage_observed": null,
+  "inference_usage": {
+    "anna": [
+      {
+        "route": "/api/chat",
+        "started_unix_ns": 1797535593026478000,
+        "num_predict_cap": 192,
+        "http_status": 200,
+        "prompt_eval_count": 4635,
+        "eval_count": 151,
+        "load_duration": 1667541,
+        "prompt_eval_duration": 453979000,
+        "eval_duration": 8187173000,
+        "total_duration": 26554937333,
+        "stream_finished": true,
+        "finished_unix_ns": 1797535619583417000
+      }
+    ],
+    "bruno": [
+      {
+        "route": "/api/chat",
+        "started_unix_ns": 1797535592789834000,
+        "num_predict_cap": 192,
+        "http_status": 200,
+        "prompt_eval_count": 4635,
+        "eval_count": 111,
+        "load_duration": 4642708,
+        "prompt_eval_duration": 11857182000,
+        "eval_duration": 6106093000,
+        "total_duration": 18019830792,
+        "stream_finished": true,
+        "finished_unix_ns": 1797535610815821000
+      },
+      {
+        "route": "/api/chat",
+        "started_unix_ns": 1797535611207317000,
+        "num_predict_cap": 192,
+        "http_status": 200,
+        "prompt_eval_count": 4887,
+        "eval_count": 192,
+        "load_duration": 7240958,
+        "prompt_eval_duration": 12586318000,
+        "eval_duration": 10512848000,
+        "total_duration": 31530743791,
+        "stream_finished": true,
+        "finished_unix_ns": 1797535642748152000
+      }
+    ]
+  },
+  "rows": [
+    {
+      "actor": "anna",
+      "beat": 0,
+      "deadline_ms": 1797535641684,
+      "disposition": "missed",
+      "conversation_timeout": true,
+      "elapsed_seconds": 50.979831,
+      "tool_calls": 0
+    },
+    {
+      "actor": "bruno",
+      "beat": 0,
+      "deadline_ms": 1797535641684,
+      "disposition": "missed",
+      "conversation_timeout": true,
+      "elapsed_seconds": 51.308341,
+      "tool_calls": 0
+    }
+  ],
+  "dependencies": [],
+  "binary_sha256": {
+    "peer": "a5fb6e2b241e9da7ff1da5348ec86c2f89f935417fa0a05e6278d88e87f46ebd",
+    "plugin": "12ecb2c54a24a3e66cab1a587c9756bb2b4dc32ae53aa1626fbe74715656a2a8"
+  },
+  "shared_public_events": 0,
+  "replay_agrees": true,
+  "signatures_verified": 0,
+  "model_decisions": 0,
+  "scheduled": 2,
+  "healthy_target_met": null
+}

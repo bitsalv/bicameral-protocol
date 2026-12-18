@@ -1,0 +1,52 @@
+{
+  "Event": {
+    "Actor": "anna",
+    "Beat": 0,
+    "Cut": [],
+    "ID": "a166204afd41291108a2cd6b655a83cf906c8f3ef68375b032749cc05d4132dc",
+    "Kind": "decision",
+    "Label": "east",
+    "Learned": "",
+    "Meta": {
+      "Inventory": [],
+      "Proposal": ""
+    },
+    "Mind": "78816ef7f76f6a925fcb3440603a8422eca970b958e3eca4554e89d6b47c1c95",
+    "Prev": "",
+    "Seq": 1,
+    "Signature": "3070396383eb58c6505c9efe0000004da07cdd47fc81cd49a40e1a48279f49935d5e3d2f1ea5735a214a58c36d30eabd02017364ea90cce6ac043417f8678002",
+    "To": "bruno"
+  },
+  "Manifest": {
+    "Edges": [
+      [
+        "anna",
+        "bruno"
+      ]
+    ],
+    "EpochUnixMS": 1797533746127,
+    "Members": [
+      {
+        "ID": "anna",
+        "Key": "c2decd2400bdd3be3d178c1d42d9f7087b64eac443ae2a899b995cc105c9227a"
+      },
+      {
+        "ID": "bruno",
+        "Key": "2048ee9a0e6e6a40e25d979ebca43b57842a1e5ed74fb9b1bb43dbf4c3c3eb6b"
+      }
+    ],
+    "PeriodMS": 50000,
+    "Seed": 5,
+    "Version": "bicameral/0.1-slow"
+  },
+  "adapter_uid": 65533,
+  "group_socket_outsider_blocked": true,
+  "key_read_blocked": true,
+  "operator_socket_blocked": true,
+  "outsider_uid": 65532,
+  "raw_operator_command_blocked": true,
+  "signing_peer_uid": 65534,
+  "unprovisioned_session_blocked": true,
+  "signed_decision_verified": true,
+  "environment": "colima-linux-guest"
+}

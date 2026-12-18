@@ -37,7 +37,7 @@ def recovery_metrics(result, actor_count):
         post_reversal_accuracy=correct / slots,
         recovery_fraction=mean(r["recovery_observed"] for r in recoveries),
         capped_recovery_beats=mean(
-            r["recovery_beats"] if r["recovery_observed"] else r["recovery_horizon"]
+            r["recovery_confirmed_beats"] if r["recovery_observed"] else r["recovery_horizon"]
             for r in recoveries),
     )
 

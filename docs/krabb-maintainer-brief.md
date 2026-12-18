@@ -32,13 +32,21 @@ actor slots. Median receipt times were about 14 and 36 seconds respectively.
 The fixed recovery study compares Bicameral with a stronger control that
 records a private provisional answer before returning ordinary neighbor
 reports. Both require two tool stages. The task measures recovery after
-a hidden reversal in a supplied label space. Across three seeds, Bicameral
-scored 15/18 after the reversal and the control scored 9/18. Both sustained
-recovery in the same one seed. Median receipt times were 36.17 and 28.37
-seconds. The control ran first in every pair. A separate metered smoke
-recorded more provider-reported tokens for Bicameral at the same call count.
+a hidden reversal in a supplied label space. In a counterbalanced run on
+four new seeds under common provider caps, Bicameral scored 17/24 after the
+reversal and the control scored 10/24. No seed met sustained recovery in
+either arm. A post-hoc direct-sensor reference scored 17/24 as well.
+Median receipt times were 36.84 and 30.29 seconds. Both arms
+made 144 chat calls. Bicameral generated 5,812 tokens and the control
+generated 4,071. The descriptive interval for the paired accuracy gain
+includes zero.
 In a bounded software repair fixture, one of six scheduled slots produced
-an accepted patch. Four slots missed their deadlines. See the
+an accepted patch. Four slots missed their deadlines. Follow-up trials on
+new defects yielded one generic signed report in eight slots and zero
+publications with a revised prompt. Neither run delivered a candidate for
+acceptance testing. With the candidate set enforced at the peer, a
+subsequent counterbalanced run published in all eight slots. Retained
+feedback and reset each accepted three of four patches. See the
 [benchmark protocol and results](benchmark-plan.md).
 
 ## Integration gate
